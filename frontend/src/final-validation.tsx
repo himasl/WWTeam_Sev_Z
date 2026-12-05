@@ -79,7 +79,7 @@ export function CriticalSupplies({data,labels={}}:{data:unknown;labels?:Record<s
   if(policy.policy!=='criticality_v1')return null;
   const sites=Object.entries(object(policy.sites));
   return <Panel className="stage7-panel" title="Критические поставки" icon={<Flag size={18}/>}
-    actions={<Status tone="warn">Приоритет по запасам</Status>}>
+    actions={<Status tone="warn">Приоритет по запасам · модель</Status>}>
     <div className="stage7-summary">
       <div><small>Доступный бюджет перевозок</small><strong data-testid="priority-budget">{formatNumber(policy.budget_rub,'₽')}</strong></div>
       <div><small>Ранее понесённые расходы</small><strong>{formatNumber(policy.sunk_rub,'₽')}</strong></div>
@@ -98,7 +98,7 @@ export function CriticalSupplies({data,labels={}}:{data:unknown;labels?:Record<s
         <div>Запас покрывает {row.cover_reaches_horizon?'горизонт':row.days_of_cover===null?'не применимо':formatNumber(row.days_of_cover,'сут.')}</div>
         <div><CalendarClock size={15}/> Модельная нехватка {row.first_deficit_date?formatDate(row.first_deficit_date):
           row.first_deficit_day==null?'в горизонте не выявлена':formatNumber(row.first_deficit_day,'день')}</div>
-        <p className="muted">{explanations.length?explanations.join(' · '):'Запаса хватит до поставки.'}</p>
+        <p className="muted">{explanations.length?explanations.join(' · '):'Для этого расчёта причина не указана.'}</p>
         {row.deficit_before_candidate_t!==null&&<div>До ближайшего слота {formatNumber(row.deficit_before_candidate_t,'т')} недоотпуска без поступлений</div>}
         {listed.length>0&&<details><summary>Доступные кандидатные маршруты ({listed.length})</summary>
           <ul>{listed.map(route=><li key={string(route.route_id)}>{string(route.route_id)} · тик {formatNumber(route.arrival_tick_latest)}
@@ -158,7 +158,7 @@ export function RunEconomics({runId,alternative,verifiedIds}:{runId:string;alter
   const modes:Record<string,string>={
     matched_service_cost_comparison:'Одинаковый уровень доставки',
     planned_reliability_tradeoff:'Доплата за модельную надёжность',
-    service_changed_no_savings_claim:'Уровень доставки изменился',
+    service_changed_no_savings_claim:'Уровень доставки изменился · экономия не подтверждена',
   };
   return <details className="stage7-details" open={!!data}>
     <summary>Экономика проверенных вариантов</summary>
@@ -230,7 +230,7 @@ export function EconomicsV2() {
   const fraction=number(threshold.required_avoided_fraction);
   const assumptions=Array.isArray(row.line_items)?row.line_items.map(object):[];
   return <Panel className="stage7-panel" title="Экономика пилота" icon={<Coins size={18}/>}
-    actions={<Status tone="warn">По допущениям</Status>}>
+    actions={<Status tone="warn">Сценарные допущения</Status>}>
     {query.isError?<ErrorState error={query.error} retry={()=>void query.refetch()}/>:query.isPending?<Load/>:
       query.data?.schema!=='zavoz.economics.v2'?<Empty title="Версия расчёта недоступна"/>:<>
         <div className="panel-controls stage7-controls">
@@ -248,7 +248,7 @@ export function EconomicsV2() {
           <div><small>Расходы к предотвращению</small><strong>{formatNumber(threshold.required_avoided_expenses_rub,'₽')}</strong></div>
           <div><small>Доля для безубыточности</small><strong>{fraction===null?'Не применимо':formatNumber(fraction*100,'%')}</strong></div>
         </div>
-        {row.conditional_net_effect_rub!=null&&<p>Эффект при наличии свободной мощности и спроса {formatNumber(row.conditional_net_effect_rub,'₽')}.</p>}
+        {row.conditional_net_effect_rub!=null&&<p>Условный эффект при высвобожденной мощности и оплачиваемом спросе {formatNumber(row.conditional_net_effect_rub,'₽')}.</p>}
         {threshold.achievable_from_pool===false&&<InfoNote>Предотвратимого пула на этих условиях для безубыточности недостаточно.</InfoNote>}
         <div className="table-wrap"><table aria-label="Разложение чистого эффекта"><tbody>
           {Object.entries(object(row.breakdown)).map(([id,value])=><tr key={id}><th>{components[id]??id}</th><td>{formatNumber(value,'₽')}</td></tr>)}
@@ -257,7 +257,7 @@ export function EconomicsV2() {
           <ul>{assumptions.map(item=><li key={string(item.id)}>{string(item.label)} · {string(object(item.evidence).status)} · {string(object(item.evidence).source)}</li>)}</ul>
         </details>}
         <Sensitivity data={query.data.sensitivity}/>
-        <p className="muted">Для оценки окупаемости нужны фактические платежи.</p>
+        <p className="muted">Фактические платежи и окупаемость неизвестны.</p>
       </>}
   </Panel>;
 }

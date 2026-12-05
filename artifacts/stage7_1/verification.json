@@ -1,0 +1,143 @@
+{
+  "baseline_git": "4e183e96e5ce9c9f0eb592f7fe801a37d353170e",
+  "reference_stage7_sha256": "08c67eb4c3f4c975f06bd6ba8780233721124b51980f90c62d8ded5e6d4425eb",
+  "clean_archive_browser": {
+    "pass": 16,
+    "fail": 0,
+    "skip": 0,
+    "exit": 0
+  },
+  "clean_archive_python": {
+    "pass": 189,
+    "fail": 0,
+    "skip": 0,
+    "exit": 0
+  },
+  "clean_archive_frontend_unit": {
+    "pass": 8,
+    "fail": 0,
+    "skip": 0,
+    "exit": 0
+  },
+  "baseline_layout": {
+    "pass": 1,
+    "exit": 0,
+    "source": "fresh working copy of tracked Git baseline"
+  },
+  "frontend_exit": {
+    "npm_ci_offline": 0,
+    "typecheck": 0,
+    "lint": 0,
+    "build": 0
+  },
+  "http_exit": {
+    "verify_stage7": 0,
+    "verify_service_stage5_stage51": 0,
+    "verify_multicarrier_direct_macos": 1,
+    "verify_multicarrier_reporting_adapter_macos": 0
+  },
+  "historical_upgrade": "blocked: Stage 5.1 archive or source root not supplied",
+  "openapi": {
+    "sha256": "ea01defcf6aaa03c32fe2c8f17f17f6790bbe60d8e773bfacc623584e7946e48",
+    "operations": 48,
+    "legacy_preserved": 41,
+    "stage7_added": 7
+  },
+  "sqlite": {
+    "lorp": "ok",
+    "demo_river_b": "ok"
+  },
+  "browser_network": "LORP workflow blocked all non-loopback requests and asserted zero attempted",
+  "profiles": {
+    "lorp_early": {
+      "delivered_t": 40.0,
+      "on_time_t": 40.0,
+      "shortage_t": 0.0,
+      "transport_cost_rub": 316000.0,
+      "loaded_transport_legs": 4.0,
+      "fleet_load_factor": 0.7380952380952381
+    },
+    "demo_early": {
+      "delivered_t": 14.0,
+      "on_time_t": 14.0,
+      "shortage_t": 0.0,
+      "transport_cost_rub": 13220.0,
+      "loaded_transport_legs": 2.0,
+      "fleet_load_factor": 1.0
+    },
+    "demo_normal": {
+      "delivered_t": 14.0,
+      "on_time_t": 14.0,
+      "shortage_t": 0.0,
+      "transport_cost_rub": 10580.0,
+      "loaded_transport_legs": 2.0,
+      "fleet_load_factor": 0.875
+    },
+    "demo_closed": {
+      "delivered_t": 0.0,
+      "on_time_t": 0.0,
+      "shortage_t": 14.0,
+      "transport_cost_rub": 0.0,
+      "loaded_transport_legs": 0.0,
+      "fleet_load_factor": null
+    },
+    "lorp_72000": {
+      "weight": 1,
+      "controllable_rub": 70500,
+      "activation_rub": 0,
+      "variable_rub": 70500,
+      "sunk_rub": 180000,
+      "budget_rub": 72000,
+      "unused_rub": 1500,
+      "critical_shortage_t": 18,
+      "total_shortage_t": 32,
+      "receivers": {
+        "severny": {
+          "on_time_t": 1,
+          "delivered_t": 1,
+          "shortage_t": 14,
+          "reserve_gap_t_days": 0,
+          "contract_gap_t": 17,
+          "minimum_stock_t": 0
+        },
+        "ust-kuiga": {
+          "on_time_t": 7,
+          "delivered_t": 7,
+          "shortage_t": 18,
+          "reserve_gap_t_days": 0,
+          "contract_gap_t": 15,
+          "minimum_stock_t": 0
+        }
+      }
+    },
+    "demo_4720": {
+      "weight": 1.0,
+      "controllable_rub": 4720,
+      "activation_rub": 0,
+      "variable_rub": 4720,
+      "sunk_rub": 0,
+      "budget_rub": 4720,
+      "unused_rub": 0,
+      "critical_shortage_t": 7,
+      "total_shortage_t": 13,
+      "receivers": {
+        "b1": {
+          "on_time_t": 4,
+          "delivered_t": 4,
+          "shortage_t": 7,
+          "reserve_gap_t_days": 0,
+          "contract_gap_t": 4,
+          "minimum_stock_t": 0
+        },
+        "b2": {
+          "on_time_t": 0,
+          "delivered_t": 0,
+          "shortage_t": 6,
+          "reserve_gap_t_days": 0,
+          "contract_gap_t": 6,
+          "minimum_stock_t": 0
+        }
+      }
+    }
+  }
+}

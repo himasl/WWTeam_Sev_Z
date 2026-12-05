@@ -1,0 +1,2734 @@
+{
+  "schema": "zavoz.stage9.1.corridor-economics.v1",
+  "status": "assumption_based",
+  "currency": "RUB",
+  "scope": "ЛОРП / коридор Яны",
+  "operationally_authorized": false,
+  "replay": {
+    "status": "MODEL_CALCULATED",
+    "snapshot_sha256": "27e4995203e4163701752824d61dc2965887d81740534f06f3accecad9163618",
+    "reference": "original after safety projection",
+    "reference_action": "stop",
+    "strategy": "multimodal_milp",
+    "spend_before_rub": 0,
+    "spend_after_rub": 55200,
+    "spend_after_by_mode_rub": {
+      "transfer": 5200,
+      "road": 50000
+    },
+    "additional_spend_rub": 55200,
+    "shortage_before_t": 10,
+    "shortage_after_t": 2,
+    "shortage_avoided_t": 8,
+    "break_even_disruption_rub_per_t": 6900.0,
+    "realized_net_effect_rub": null,
+    "sensitivity_status": "ASSUMPTION",
+    "sensitivity": [
+      {
+        "disruption_value_rub_per_t": 0,
+        "conditional_value_rub": 0,
+        "conditional_net_before_program_rub": -55200
+      },
+      {
+        "disruption_value_rub_per_t": 6900.0,
+        "conditional_value_rub": 55200.0,
+        "conditional_net_before_program_rub": 0.0
+      },
+      {
+        "disruption_value_rub_per_t": 12000,
+        "conditional_value_rub": 96000,
+        "conditional_net_before_program_rub": 40800
+      },
+      {
+        "disruption_value_rub_per_t": 18000,
+        "conditional_value_rub": 144000,
+        "conditional_net_before_program_rub": 88800
+      }
+    ],
+    "same_service_control": {
+      "strategies": [
+        "strong",
+        "multimodal_milp"
+      ],
+      "matched_service": true,
+      "service_each": {
+        "delivered_t": 8,
+        "on_time_t": 8,
+        "shortage_t": 2,
+        "contract_gap_t": 2
+      },
+      "cost_delta_rub": 0
+    },
+    "interpretation": "Synthetic operational inputs. Per-tonne values are sensitivity assumptions."
+  },
+  "shadow": {
+    "status": "ASSUMPTION",
+    "period_days": 90,
+    "implementation_cost_rub": 180000.0,
+    "operating_cost_rub": 106000.0,
+    "program_cost_rub": 286000.0,
+    "executed_recommendation_effect_rub": 0,
+    "projected_program_cash_flow_rub": -286000.0,
+    "observed_net_effect_rub": null,
+    "line_items": [
+      {
+        "id": "development",
+        "label": "Разработка и проверка",
+        "category": "implementation",
+        "before_quantity": 0,
+        "after_quantity": 10,
+        "rate_rub": 12000,
+        "applicability": 1,
+        "cap_rub": null,
+        "cost_basis": [
+          "development"
+        ],
+        "eligible_avoidable_pool": false,
+        "evidence": {
+          "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+          "status": "ASSUMPTION",
+          "as_of": "2026-12-05",
+          "unit": "чел.-день",
+          "period_days": 90,
+          "scope": "ЛОРП / коридор Яны",
+          "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+          "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+        },
+        "baseline_rub": 0,
+        "alternative_rub": 120000,
+        "net_effect_rub": -120000,
+        "modeled_avoided_cost_rub": null
+      },
+      {
+        "id": "training",
+        "label": "Обучение персонала",
+        "category": "implementation",
+        "before_quantity": 0,
+        "after_quantity": 2,
+        "rate_rub": 12000,
+        "applicability": 1,
+        "cap_rub": null,
+        "cost_basis": [
+          "training"
+        ],
+        "eligible_avoidable_pool": false,
+        "evidence": {
+          "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+          "status": "ASSUMPTION",
+          "as_of": "2026-12-05",
+          "unit": "чел.-день",
+          "period_days": 90,
+          "scope": "ЛОРП / коридор Яны",
+          "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+          "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+        },
+        "baseline_rub": 0,
+        "alternative_rub": 24000,
+        "net_effect_rub": -24000,
+        "modeled_avoided_cost_rub": null
+      },
+      {
+        "id": "integration",
+        "label": "Настройка обмена данными",
+        "category": "implementation",
+        "before_quantity": 0,
+        "after_quantity": 3,
+        "rate_rub": 12000,
+        "applicability": 1,
+        "cap_rub": null,
+        "cost_basis": [
+          "integration"
+        ],
+        "eligible_avoidable_pool": false,
+        "evidence": {
+          "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+          "status": "ASSUMPTION",
+          "as_of": "2026-12-05",
+          "unit": "чел.-день",
+          "period_days": 90,
+          "scope": "ЛОРП / коридор Яны",
+          "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+          "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+        },
+        "baseline_rub": 0,
+        "alternative_rub": 36000,
+        "net_effect_rub": -36000,
+        "modeled_avoided_cost_rub": null
+      },
+      {
+        "id": "servers",
+        "label": "Серверы и хранение данных",
+        "category": "recurring",
+        "before_quantity": 0,
+        "after_quantity": 3,
+        "rate_rub": 10000,
+        "applicability": 1,
+        "cap_rub": null,
+        "cost_basis": [
+          "servers"
+        ],
+        "eligible_avoidable_pool": false,
+        "evidence": {
+          "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+          "status": "ASSUMPTION",
+          "as_of": "2026-12-05",
+          "unit": "месяц",
+          "period_days": 90,
+          "scope": "ЛОРП / коридор Яны",
+          "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+          "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+        },
+        "baseline_rub": 0,
+        "alternative_rub": 30000,
+        "net_effect_rub": -30000,
+        "modeled_avoided_cost_rub": null
+      },
+      {
+        "id": "support",
+        "label": "Сопровождение и персонал",
+        "category": "recurring",
+        "before_quantity": 0,
+        "after_quantity": 4,
+        "rate_rub": 10000,
+        "applicability": 1,
+        "cap_rub": null,
+        "cost_basis": [
+          "support"
+        ],
+        "eligible_avoidable_pool": false,
+        "evidence": {
+          "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+          "status": "ASSUMPTION",
+          "as_of": "2026-12-05",
+          "unit": "чел.-день",
+          "period_days": 90,
+          "scope": "ЛОРП / коридор Яны",
+          "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+          "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+        },
+        "baseline_rub": 0,
+        "alternative_rub": 40000,
+        "net_effect_rub": -40000,
+        "modeled_avoided_cost_rub": null
+      },
+      {
+        "id": "field_visits",
+        "label": "Выезды специалистов",
+        "category": "recurring",
+        "before_quantity": 0,
+        "after_quantity": 2,
+        "rate_rub": 18000,
+        "applicability": 1,
+        "cap_rub": null,
+        "cost_basis": [
+          "field_visits"
+        ],
+        "eligible_avoidable_pool": false,
+        "evidence": {
+          "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+          "status": "ASSUMPTION",
+          "as_of": "2026-12-05",
+          "unit": "выезд",
+          "period_days": 90,
+          "scope": "ЛОРП / коридор Яны",
+          "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+          "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+        },
+        "baseline_rub": 0,
+        "alternative_rub": 36000,
+        "net_effect_rub": -36000,
+        "modeled_avoided_cost_rub": null
+      }
+    ]
+  },
+  "deployment": {
+    "status": "ASSUMPTION",
+    "methodology": "STAGE9_ECONOMICS_REPORT.md",
+    "basis": "Standalone budgets for the same corridor. The annual case includes year-one setup.",
+    "scenarios": {
+      "cautious": {
+        "pilot_90d": {
+          "period_days": 90,
+          "active_days": 90,
+          "season_start_day": 1,
+          "realization": 0.5,
+          "modeled_avoided_cost_rub": 30000.0,
+          "expected_avoided_cost_rub": 15000.0,
+          "implementation_cost_rub": 180000.0,
+          "operating_cost_rub": 106000.0,
+          "shadow_program_budget_rub": 286000.0,
+          "alternative_transport_cost_rub": 60000.0,
+          "incremental_cost_rub": 346000.0,
+          "expected_net_effect_rub": -331000.0,
+          "roi": -0.9566473988439307,
+          "payback_days": null,
+          "break_even": {
+            "required_avoided_cost_rub": 346000.0,
+            "required_realization": 11.533333333333333,
+            "achievable_at_full_realization": false
+          },
+          "line_items": [
+            {
+              "id": "development",
+              "label": "Разработка и проверка",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 10,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "development"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 120000,
+              "net_effect_rub": -120000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "training",
+              "label": "Обучение персонала",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 2,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "training"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 24000,
+              "net_effect_rub": -24000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "integration",
+              "label": "Настройка обмена данными",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 3,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "integration"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 36000,
+              "net_effect_rub": -36000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "servers",
+              "label": "Серверы и хранение данных",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 3,
+              "rate_rub": 10000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "servers"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "месяц",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 30000,
+              "net_effect_rub": -30000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "support",
+              "label": "Сопровождение и персонал",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 4,
+              "rate_rub": 10000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "support"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 40000,
+              "net_effect_rub": -40000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "field_visits",
+              "label": "Выезды специалистов",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 2,
+              "rate_rub": 18000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "field_visits"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "выезд",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 36000,
+              "net_effect_rub": -36000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "waiting",
+              "label": "Прямые расходы на простой",
+              "category": "incidental",
+              "before_quantity": 30.0,
+              "after_quantity": 22.5,
+              "rate_rub": 2000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "waiting"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "ч",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Отдельно оплачиваемое ожидание сверх тарифа рейса.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 60000.0,
+              "alternative_rub": 45000.0,
+              "net_effect_rub": 15000.0,
+              "modeled_avoided_cost_rub": 30000.0
+            },
+            {
+              "id": "emergency_service",
+              "label": "Аварийные закупки и обслуживание",
+              "category": "incidental",
+              "before_quantity": 1.0,
+              "after_quantity": 1.0,
+              "rate_rub": 100000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "emergency_service"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "событие",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Отдельная аварийная услуга. Транспорт, хранение и штрафы учитываются отдельно.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 100000.0,
+              "alternative_rub": 100000.0,
+              "net_effect_rub": 0.0,
+              "modeled_avoided_cost_rub": 0.0
+            },
+            {
+              "id": "storage",
+              "label": "Дополнительное хранение",
+              "category": "incidental",
+              "before_quantity": 10.0,
+              "after_quantity": 10.0,
+              "rate_rub": 1000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "storage"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "т·сут",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Дополнительные тонно-сутки вне оплаченной перевалки и тарифа рейса.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 10000.0,
+              "alternative_rub": 10000.0,
+              "net_effect_rub": 0.0,
+              "modeled_avoided_cost_rub": 0.0
+            },
+            {
+              "id": "penalties",
+              "label": "Гипотетические договорные штрафы",
+              "category": "contract",
+              "before_quantity": 0.0,
+              "after_quantity": 0.0,
+              "rate_rub": 25000,
+              "applicability": 1,
+              "cap_rub": 50000.0,
+              "cost_basis": [
+                "penalties"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "случай",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный предел 50 000 ₽ на 90 дней воздействия. Нужны договор, основание и подтверждение оплаты.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0.0,
+              "alternative_rub": 0.0,
+              "net_effect_rub": 0.0,
+              "modeled_avoided_cost_rub": 0.0
+            },
+            {
+              "id": "reserve_trip",
+              "label": "Дополнительный речной рейс",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 1.0,
+              "rate_rub": 40000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "reserve_trip"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "рейс",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Предельная стоимость дополнительного речного рейса с топливом.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 40000.0,
+              "net_effect_rub": -40000.0,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "transfer",
+              "label": "Перевалка на резервной цепочке",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 8.0,
+              "rate_rub": 1000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "transfer"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "т",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Погрузка и выгрузка. Хранение и рейсы оплачиваются отдельно.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 8000.0,
+              "net_effect_rub": -8000.0,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "alternative_truck",
+              "label": "Альтернативный автомобильный рейс",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 1.0,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "alternative_truck"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "рейс",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Условная ставка отдельного плеча с топливом. Доступность и ставку требуется подтвердить.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 12000.0,
+              "net_effect_rub": -12000.0,
+              "modeled_avoided_cost_rub": null
+            }
+          ],
+          "expected_net_effect_without_penalties_rub": -331000.0
+        },
+        "year_12m": {
+          "period_days": 365,
+          "active_days": 120,
+          "season_start_day": 61,
+          "realization": 0.5,
+          "modeled_avoided_cost_rub": 40000.0,
+          "expected_avoided_cost_rub": 20000.0,
+          "implementation_cost_rub": 252000.0,
+          "operating_cost_rub": 262000.0,
+          "shadow_program_budget_rub": null,
+          "alternative_transport_cost_rub": 80000.0,
+          "incremental_cost_rub": 594000.0,
+          "expected_net_effect_rub": -574000.0,
+          "roi": -0.9663299663299664,
+          "payback_days": null,
+          "break_even": {
+            "required_avoided_cost_rub": 594000.0,
+            "required_realization": 14.85,
+            "achievable_at_full_realization": false
+          },
+          "line_items": [
+            {
+              "id": "development",
+              "label": "Разработка и проверка",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 10,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "development"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 120000,
+              "net_effect_rub": -120000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "training",
+              "label": "Обучение персонала",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 2,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "training"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 24000,
+              "net_effect_rub": -24000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "integration",
+              "label": "Настройка обмена данными",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 3,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "integration"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 36000,
+              "net_effect_rub": -36000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "servers",
+              "label": "Серверы и хранение данных",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 12,
+              "rate_rub": 10000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "servers"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "месяц",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 120000,
+              "net_effect_rub": -120000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "support",
+              "label": "Сопровождение и персонал",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 7,
+              "rate_rub": 10000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "support"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 70000,
+              "net_effect_rub": -70000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "field_visits",
+              "label": "Выезды специалистов",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 4,
+              "rate_rub": 18000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "field_visits"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "выезд",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 72000,
+              "net_effect_rub": -72000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "annual_extension",
+              "label": "Расширение интеграции и контроля",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 6,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "annual_extension"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Доработка обмена и отчётности для годовой работы на Яне.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 72000,
+              "net_effect_rub": -72000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "waiting",
+              "label": "Прямые расходы на простой",
+              "category": "incidental",
+              "before_quantity": 40.0,
+              "after_quantity": 30.0,
+              "rate_rub": 2000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "waiting"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "ч",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Отдельно оплачиваемое ожидание сверх тарифа рейса.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 80000.0,
+              "alternative_rub": 60000.0,
+              "net_effect_rub": 20000.0,
+              "modeled_avoided_cost_rub": 40000.0
+            },
+            {
+              "id": "emergency_service",
+              "label": "Аварийные закупки и обслуживание",
+              "category": "incidental",
+              "before_quantity": 1.3333333333333333,
+              "after_quantity": 1.3333333333333333,
+              "rate_rub": 100000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "emergency_service"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "событие",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Отдельная аварийная услуга. Транспорт, хранение и штрафы учитываются отдельно.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 133333.3333333333,
+              "alternative_rub": 133333.3333333333,
+              "net_effect_rub": 0.0,
+              "modeled_avoided_cost_rub": 0.0
+            },
+            {
+              "id": "storage",
+              "label": "Дополнительное хранение",
+              "category": "incidental",
+              "before_quantity": 13.333333333333332,
+              "after_quantity": 13.333333333333332,
+              "rate_rub": 1000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "storage"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "т·сут",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Дополнительные тонно-сутки вне оплаченной перевалки и тарифа рейса.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 13333.333333333332,
+              "alternative_rub": 13333.333333333332,
+              "net_effect_rub": 0.0,
+              "modeled_avoided_cost_rub": 0.0
+            },
+            {
+              "id": "penalties",
+              "label": "Гипотетические договорные штрафы",
+              "category": "contract",
+              "before_quantity": 0.0,
+              "after_quantity": 0.0,
+              "rate_rub": 25000,
+              "applicability": 1,
+              "cap_rub": 66666.66666666666,
+              "cost_basis": [
+                "penalties"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "случай",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный предел 50 000 ₽ на 90 дней воздействия. Нужны договор, основание и подтверждение оплаты.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0.0,
+              "alternative_rub": 0.0,
+              "net_effect_rub": 0.0,
+              "modeled_avoided_cost_rub": 0.0
+            },
+            {
+              "id": "reserve_trip",
+              "label": "Дополнительный речной рейс",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 1.3333333333333333,
+              "rate_rub": 40000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "reserve_trip"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "рейс",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Предельная стоимость дополнительного речного рейса с топливом.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 53333.33333333333,
+              "net_effect_rub": -53333.33333333333,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "transfer",
+              "label": "Перевалка на резервной цепочке",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 10.666666666666666,
+              "rate_rub": 1000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "transfer"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "т",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Погрузка и выгрузка. Хранение и рейсы оплачиваются отдельно.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 10666.666666666666,
+              "net_effect_rub": -10666.666666666666,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "alternative_truck",
+              "label": "Альтернативный автомобильный рейс",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 1.3333333333333333,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "alternative_truck"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "рейс",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Условная ставка отдельного плеча с топливом. Доступность и ставку требуется подтвердить.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 16000.0,
+              "net_effect_rub": -16000.0,
+              "modeled_avoided_cost_rub": null
+            }
+          ],
+          "expected_net_effect_without_penalties_rub": -574000.0
+        }
+      },
+      "base": {
+        "pilot_90d": {
+          "period_days": 90,
+          "active_days": 90,
+          "season_start_day": 1,
+          "realization": 0.75,
+          "modeled_avoided_cost_rub": 165000.0,
+          "expected_avoided_cost_rub": 123750.0,
+          "implementation_cost_rub": 180000.0,
+          "operating_cost_rub": 106000.0,
+          "shadow_program_budget_rub": 286000.0,
+          "alternative_transport_cost_rub": 62000.0,
+          "incremental_cost_rub": 348000.0,
+          "expected_net_effect_rub": -224250.0,
+          "roi": -0.6443965517241379,
+          "payback_days": null,
+          "break_even": {
+            "required_avoided_cost_rub": 348000.0,
+            "required_realization": 2.109090909090909,
+            "achievable_at_full_realization": false
+          },
+          "line_items": [
+            {
+              "id": "development",
+              "label": "Разработка и проверка",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 10,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "development"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 120000,
+              "net_effect_rub": -120000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "training",
+              "label": "Обучение персонала",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 2,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "training"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 24000,
+              "net_effect_rub": -24000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "integration",
+              "label": "Настройка обмена данными",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 3,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "integration"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 36000,
+              "net_effect_rub": -36000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "servers",
+              "label": "Серверы и хранение данных",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 3,
+              "rate_rub": 10000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "servers"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "месяц",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 30000,
+              "net_effect_rub": -30000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "support",
+              "label": "Сопровождение и персонал",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 4,
+              "rate_rub": 10000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "support"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 40000,
+              "net_effect_rub": -40000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "field_visits",
+              "label": "Выезды специалистов",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 2,
+              "rate_rub": 18000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "field_visits"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "выезд",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 36000,
+              "net_effect_rub": -36000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "waiting",
+              "label": "Прямые расходы на простой",
+              "category": "incidental",
+              "before_quantity": 60.0,
+              "after_quantity": 37.5,
+              "rate_rub": 2000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "waiting"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "ч",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Отдельно оплачиваемое ожидание сверх тарифа рейса.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 120000.0,
+              "alternative_rub": 75000.0,
+              "net_effect_rub": 45000.0,
+              "modeled_avoided_cost_rub": 60000.0
+            },
+            {
+              "id": "emergency_service",
+              "label": "Аварийные закупки и обслуживание",
+              "category": "incidental",
+              "before_quantity": 2.0,
+              "after_quantity": 1.25,
+              "rate_rub": 100000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "emergency_service"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "событие",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Отдельная аварийная услуга. Транспорт, хранение и штрафы учитываются отдельно.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 200000.0,
+              "alternative_rub": 125000.0,
+              "net_effect_rub": 75000.0,
+              "modeled_avoided_cost_rub": 100000.0
+            },
+            {
+              "id": "storage",
+              "label": "Дополнительное хранение",
+              "category": "incidental",
+              "before_quantity": 10.0,
+              "after_quantity": 6.25,
+              "rate_rub": 1000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "storage"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "т·сут",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Дополнительные тонно-сутки вне оплаченной перевалки и тарифа рейса.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 10000.0,
+              "alternative_rub": 6250.0,
+              "net_effect_rub": 3750.0,
+              "modeled_avoided_cost_rub": 5000.0
+            },
+            {
+              "id": "penalties",
+              "label": "Гипотетические договорные штрафы",
+              "category": "contract",
+              "before_quantity": 0.0,
+              "after_quantity": 0.0,
+              "rate_rub": 25000,
+              "applicability": 1,
+              "cap_rub": 50000.0,
+              "cost_basis": [
+                "penalties"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "случай",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный предел 50 000 ₽ на 90 дней воздействия. Нужны договор, основание и подтверждение оплаты.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0.0,
+              "alternative_rub": 0.0,
+              "net_effect_rub": 0.0,
+              "modeled_avoided_cost_rub": 0.0
+            },
+            {
+              "id": "reserve_trip",
+              "label": "Дополнительный речной рейс",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 1.0,
+              "rate_rub": 40000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "reserve_trip"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "рейс",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Предельная стоимость дополнительного речного рейса с топливом.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 40000.0,
+              "net_effect_rub": -40000.0,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "transfer",
+              "label": "Перевалка на резервной цепочке",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 10.0,
+              "rate_rub": 1000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "transfer"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "т",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Погрузка и выгрузка. Хранение и рейсы оплачиваются отдельно.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 10000.0,
+              "net_effect_rub": -10000.0,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "alternative_truck",
+              "label": "Альтернативный автомобильный рейс",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 1.0,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "alternative_truck"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "рейс",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Условная ставка отдельного плеча с топливом. Доступность и ставку требуется подтвердить.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 12000.0,
+              "net_effect_rub": -12000.0,
+              "modeled_avoided_cost_rub": null
+            }
+          ],
+          "expected_net_effect_without_penalties_rub": -224250.0
+        },
+        "year_12m": {
+          "period_days": 365,
+          "active_days": 150,
+          "season_start_day": 61,
+          "realization": 0.75,
+          "modeled_avoided_cost_rub": 275000.0,
+          "expected_avoided_cost_rub": 206250.00000000003,
+          "implementation_cost_rub": 252000.0,
+          "operating_cost_rub": 262000.0,
+          "shadow_program_budget_rub": null,
+          "alternative_transport_cost_rub": 103333.33333333334,
+          "incremental_cost_rub": 617333.3333333334,
+          "expected_net_effect_rub": -411083.3333333334,
+          "roi": -0.665901727861771,
+          "payback_days": null,
+          "break_even": {
+            "required_avoided_cost_rub": 617333.3333333334,
+            "required_realization": 2.244848484848485,
+            "achievable_at_full_realization": false
+          },
+          "line_items": [
+            {
+              "id": "development",
+              "label": "Разработка и проверка",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 10,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "development"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 120000,
+              "net_effect_rub": -120000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "training",
+              "label": "Обучение персонала",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 2,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "training"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 24000,
+              "net_effect_rub": -24000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "integration",
+              "label": "Настройка обмена данными",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 3,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "integration"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 36000,
+              "net_effect_rub": -36000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "servers",
+              "label": "Серверы и хранение данных",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 12,
+              "rate_rub": 10000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "servers"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "месяц",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 120000,
+              "net_effect_rub": -120000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "support",
+              "label": "Сопровождение и персонал",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 7,
+              "rate_rub": 10000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "support"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 70000,
+              "net_effect_rub": -70000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "field_visits",
+              "label": "Выезды специалистов",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 4,
+              "rate_rub": 18000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "field_visits"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "выезд",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 72000,
+              "net_effect_rub": -72000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "annual_extension",
+              "label": "Расширение интеграции и контроля",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 6,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "annual_extension"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Доработка обмена и отчётности для годовой работы на Яне.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 72000,
+              "net_effect_rub": -72000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "waiting",
+              "label": "Прямые расходы на простой",
+              "category": "incidental",
+              "before_quantity": 100.0,
+              "after_quantity": 62.5,
+              "rate_rub": 2000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "waiting"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "ч",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Отдельно оплачиваемое ожидание сверх тарифа рейса.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 200000.0,
+              "alternative_rub": 125000.0,
+              "net_effect_rub": 75000.0,
+              "modeled_avoided_cost_rub": 100000.0
+            },
+            {
+              "id": "emergency_service",
+              "label": "Аварийные закупки и обслуживание",
+              "category": "incidental",
+              "before_quantity": 3.3333333333333335,
+              "after_quantity": 2.0833333333333335,
+              "rate_rub": 100000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "emergency_service"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "событие",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Отдельная аварийная услуга. Транспорт, хранение и штрафы учитываются отдельно.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 333333.3333333334,
+              "alternative_rub": 208333.33333333334,
+              "net_effect_rub": 125000.00000000003,
+              "modeled_avoided_cost_rub": 166666.6666666667
+            },
+            {
+              "id": "storage",
+              "label": "Дополнительное хранение",
+              "category": "incidental",
+              "before_quantity": 16.666666666666668,
+              "after_quantity": 10.416666666666668,
+              "rate_rub": 1000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "storage"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "т·сут",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Дополнительные тонно-сутки вне оплаченной перевалки и тарифа рейса.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 16666.666666666668,
+              "alternative_rub": 10416.666666666668,
+              "net_effect_rub": 6250.0,
+              "modeled_avoided_cost_rub": 8333.333333333334
+            },
+            {
+              "id": "penalties",
+              "label": "Гипотетические договорные штрафы",
+              "category": "contract",
+              "before_quantity": 0.0,
+              "after_quantity": 0.0,
+              "rate_rub": 25000,
+              "applicability": 1,
+              "cap_rub": 83333.33333333334,
+              "cost_basis": [
+                "penalties"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "случай",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный предел 50 000 ₽ на 90 дней воздействия. Нужны договор, основание и подтверждение оплаты.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0.0,
+              "alternative_rub": 0.0,
+              "net_effect_rub": 0.0,
+              "modeled_avoided_cost_rub": 0.0
+            },
+            {
+              "id": "reserve_trip",
+              "label": "Дополнительный речной рейс",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 1.6666666666666667,
+              "rate_rub": 40000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "reserve_trip"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "рейс",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Предельная стоимость дополнительного речного рейса с топливом.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 66666.66666666667,
+              "net_effect_rub": -66666.66666666667,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "transfer",
+              "label": "Перевалка на резервной цепочке",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 16.666666666666668,
+              "rate_rub": 1000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "transfer"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "т",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Погрузка и выгрузка. Хранение и рейсы оплачиваются отдельно.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 16666.666666666668,
+              "net_effect_rub": -16666.666666666668,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "alternative_truck",
+              "label": "Альтернативный автомобильный рейс",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 1.6666666666666667,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "alternative_truck"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "рейс",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Условная ставка отдельного плеча с топливом. Доступность и ставку требуется подтвердить.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 20000.0,
+              "net_effect_rub": -20000.0,
+              "modeled_avoided_cost_rub": null
+            }
+          ],
+          "expected_net_effect_without_penalties_rub": -411083.3333333334
+        }
+      },
+      "optimistic": {
+        "pilot_90d": {
+          "period_days": 90,
+          "active_days": 90,
+          "season_start_day": 1,
+          "realization": 0.95,
+          "modeled_avoided_cost_rub": 535000.0,
+          "expected_avoided_cost_rub": 508250.0,
+          "implementation_cost_rub": 180000.0,
+          "operating_cost_rub": 106000.0,
+          "shadow_program_budget_rub": 286000.0,
+          "alternative_transport_cost_rub": 102000.0,
+          "incremental_cost_rub": 388000.0,
+          "expected_net_effect_rub": 120250.0,
+          "roi": 0.30992268041237114,
+          "payback_days": 53.95503746877603,
+          "break_even": {
+            "required_avoided_cost_rub": 388000.0,
+            "required_realization": 0.7252336448598131,
+            "achievable_at_full_realization": true
+          },
+          "line_items": [
+            {
+              "id": "development",
+              "label": "Разработка и проверка",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 10,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "development"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 120000,
+              "net_effect_rub": -120000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "training",
+              "label": "Обучение персонала",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 2,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "training"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 24000,
+              "net_effect_rub": -24000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "integration",
+              "label": "Настройка обмена данными",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 3,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "integration"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 36000,
+              "net_effect_rub": -36000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "servers",
+              "label": "Серверы и хранение данных",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 3,
+              "rate_rub": 10000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "servers"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "месяц",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 30000,
+              "net_effect_rub": -30000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "support",
+              "label": "Сопровождение и персонал",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 4,
+              "rate_rub": 10000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "support"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 40000,
+              "net_effect_rub": -40000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "field_visits",
+              "label": "Выезды специалистов",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 2,
+              "rate_rub": 18000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "field_visits"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "выезд",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 36000,
+              "net_effect_rub": -36000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "waiting",
+              "label": "Прямые расходы на простой",
+              "category": "incidental",
+              "before_quantity": 120.0,
+              "after_quantity": 29.75,
+              "rate_rub": 2000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "waiting"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "ч",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Отдельно оплачиваемое ожидание сверх тарифа рейса.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 240000.0,
+              "alternative_rub": 59500.0,
+              "net_effect_rub": 180500.0,
+              "modeled_avoided_cost_rub": 190000.0
+            },
+            {
+              "id": "emergency_service",
+              "label": "Аварийные закупки и обслуживание",
+              "category": "incidental",
+              "before_quantity": 4.0,
+              "after_quantity": 1.1500000000000004,
+              "rate_rub": 100000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "emergency_service"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "событие",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Отдельная аварийная услуга. Транспорт, хранение и штрафы учитываются отдельно.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 400000.0,
+              "alternative_rub": 115000.00000000003,
+              "net_effect_rub": 285000.0,
+              "modeled_avoided_cost_rub": 300000.0
+            },
+            {
+              "id": "storage",
+              "label": "Дополнительное хранение",
+              "category": "incidental",
+              "before_quantity": 30.0,
+              "after_quantity": 11.0,
+              "rate_rub": 1000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "storage"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "т·сут",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Дополнительные тонно-сутки вне оплаченной перевалки и тарифа рейса.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 30000.0,
+              "alternative_rub": 11000.0,
+              "net_effect_rub": 19000.0,
+              "modeled_avoided_cost_rub": 20000.0
+            },
+            {
+              "id": "penalties",
+              "label": "Гипотетические договорные штрафы",
+              "category": "contract",
+              "before_quantity": 2.0,
+              "after_quantity": 1.05,
+              "rate_rub": 25000,
+              "applicability": 1,
+              "cap_rub": 50000.0,
+              "cost_basis": [
+                "penalties"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "случай",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный предел 50 000 ₽ на 90 дней воздействия. Нужны договор, основание и подтверждение оплаты.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 50000.0,
+              "alternative_rub": 26250.0,
+              "net_effect_rub": 23750.0,
+              "modeled_avoided_cost_rub": 25000.0
+            },
+            {
+              "id": "reserve_trip",
+              "label": "Дополнительный речной рейс",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 2.0,
+              "rate_rub": 40000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "reserve_trip"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "рейс",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Предельная стоимость дополнительного речного рейса с топливом.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 80000.0,
+              "net_effect_rub": -80000.0,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "transfer",
+              "label": "Перевалка на резервной цепочке",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 10.0,
+              "rate_rub": 1000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "transfer"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "т",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Погрузка и выгрузка. Хранение и рейсы оплачиваются отдельно.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 10000.0,
+              "net_effect_rub": -10000.0,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "alternative_truck",
+              "label": "Альтернативный автомобильный рейс",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 1.0,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "alternative_truck"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "рейс",
+                "period_days": 90,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Условная ставка отдельного плеча с топливом. Доступность и ставку требуется подтвердить.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 12000.0,
+              "net_effect_rub": -12000.0,
+              "modeled_avoided_cost_rub": null
+            }
+          ],
+          "expected_net_effect_without_penalties_rub": 96500.0
+        },
+        "year_12m": {
+          "period_days": 365,
+          "active_days": 180,
+          "season_start_day": 61,
+          "realization": 0.95,
+          "modeled_avoided_cost_rub": 1070000.0,
+          "expected_avoided_cost_rub": 1016500.0,
+          "implementation_cost_rub": 252000.0,
+          "operating_cost_rub": 262000.0,
+          "shadow_program_budget_rub": null,
+          "alternative_transport_cost_rub": 204000.0,
+          "incremental_cost_rub": 718000.0,
+          "expected_net_effect_rub": 298500.0,
+          "roi": 0.4157381615598886,
+          "payback_days": 137.72977416024298,
+          "break_even": {
+            "required_avoided_cost_rub": 718000.0,
+            "required_realization": 0.6710280373831776,
+            "achievable_at_full_realization": true
+          },
+          "line_items": [
+            {
+              "id": "development",
+              "label": "Разработка и проверка",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 10,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "development"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 120000,
+              "net_effect_rub": -120000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "training",
+              "label": "Обучение персонала",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 2,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "training"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 24000,
+              "net_effect_rub": -24000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "integration",
+              "label": "Настройка обмена данными",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 3,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "integration"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "docs/STAGE7_PILOT_2027.md#условный-бюджет-на-90-дней",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 36000,
+              "net_effect_rub": -36000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "servers",
+              "label": "Серверы и хранение данных",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 12,
+              "rate_rub": 10000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "servers"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "месяц",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 120000,
+              "net_effect_rub": -120000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "support",
+              "label": "Сопровождение и персонал",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 7,
+              "rate_rub": 10000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "support"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 70000,
+              "net_effect_rub": -70000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "field_visits",
+              "label": "Выезды специалистов",
+              "category": "recurring",
+              "before_quantity": 0,
+              "after_quantity": 4,
+              "rate_rub": 18000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "field_visits"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "выезд",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный объём работ или использования инфраструктуры за период.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 72000,
+              "net_effect_rub": -72000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "annual_extension",
+              "label": "Расширение интеграции и контроля",
+              "category": "implementation",
+              "before_quantity": 0,
+              "after_quantity": 6,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "annual_extension"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "чел.-день",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Доработка обмена и отчётности для годовой работы на Яне.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 72000,
+              "net_effect_rub": -72000,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "waiting",
+              "label": "Прямые расходы на простой",
+              "category": "incidental",
+              "before_quantity": 240.0,
+              "after_quantity": 59.5,
+              "rate_rub": 2000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "waiting"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "ч",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Отдельно оплачиваемое ожидание сверх тарифа рейса.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 480000.0,
+              "alternative_rub": 119000.0,
+              "net_effect_rub": 361000.0,
+              "modeled_avoided_cost_rub": 380000.0
+            },
+            {
+              "id": "emergency_service",
+              "label": "Аварийные закупки и обслуживание",
+              "category": "incidental",
+              "before_quantity": 8.0,
+              "after_quantity": 2.3000000000000007,
+              "rate_rub": 100000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "emergency_service"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "событие",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Отдельная аварийная услуга. Транспорт, хранение и штрафы учитываются отдельно.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 800000.0,
+              "alternative_rub": 230000.00000000006,
+              "net_effect_rub": 570000.0,
+              "modeled_avoided_cost_rub": 600000.0
+            },
+            {
+              "id": "storage",
+              "label": "Дополнительное хранение",
+              "category": "incidental",
+              "before_quantity": 60.0,
+              "after_quantity": 22.0,
+              "rate_rub": 1000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "storage"
+              ],
+              "eligible_avoidable_pool": true,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "т·сут",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Дополнительные тонно-сутки вне оплаченной перевалки и тарифа рейса.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 60000.0,
+              "alternative_rub": 22000.0,
+              "net_effect_rub": 38000.0,
+              "modeled_avoided_cost_rub": 40000.0
+            },
+            {
+              "id": "penalties",
+              "label": "Гипотетические договорные штрафы",
+              "category": "contract",
+              "before_quantity": 4.0,
+              "after_quantity": 2.1,
+              "rate_rub": 25000,
+              "applicability": 1,
+              "cap_rub": 100000.0,
+              "cost_basis": [
+                "penalties"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "случай",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Сценарный предел 50 000 ₽ на 90 дней воздействия. Нужны договор, основание и подтверждение оплаты.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 100000.0,
+              "alternative_rub": 52500.0,
+              "net_effect_rub": 47500.0,
+              "modeled_avoided_cost_rub": 50000.0
+            },
+            {
+              "id": "reserve_trip",
+              "label": "Дополнительный речной рейс",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 4.0,
+              "rate_rub": 40000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "reserve_trip"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "рейс",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Предельная стоимость дополнительного речного рейса с топливом.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 160000.0,
+              "net_effect_rub": -160000.0,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "transfer",
+              "label": "Перевалка на резервной цепочке",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 20.0,
+              "rate_rub": 1000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "transfer"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "т",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Погрузка и выгрузка. Хранение и рейсы оплачиваются отдельно.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 20000.0,
+              "net_effect_rub": -20000.0,
+              "modeled_avoided_cost_rub": null
+            },
+            {
+              "id": "alternative_truck",
+              "label": "Альтернативный автомобильный рейс",
+              "category": "transport",
+              "before_quantity": 0,
+              "after_quantity": 2.0,
+              "rate_rub": 12000,
+              "applicability": 1,
+              "cap_rub": null,
+              "cost_basis": [
+                "alternative_truck"
+              ],
+              "eligible_avoidable_pool": false,
+              "evidence": {
+                "source": "STAGE9_ECONOMICS_REPORT.md",
+                "status": "ASSUMPTION",
+                "as_of": "2026-12-05",
+                "unit": "рейс",
+                "period_days": 365,
+                "scope": "ЛОРП / коридор Яны",
+                "rationale": "Условная ставка отдельного плеча с топливом. Доступность и ставку требуется подтвердить.",
+                "uncertainty": "Ставки и объёмы для чувствительности. Нужна проверка по первичным данным."
+              },
+              "baseline_rub": 0,
+              "alternative_rub": 24000.0,
+              "net_effect_rub": -24000.0,
+              "modeled_avoided_cost_rub": null
+            }
+          ],
+          "expected_net_effect_without_penalties_rub": 251000.0
+        }
+      }
+    },
+    "scenario_labels": {
+      "cautious": "Осторожный",
+      "base": "Базовый",
+      "optimistic": "Оптимистичный"
+    },
+    "sensitivity": {
+      "reference_scenario": "base",
+      "realization": [
+        {
+          "value": 0,
+          "pilot_90d_net_rub": -348000.0,
+          "year_12m_net_rub": -617333.3333333334
+        },
+        {
+          "value": 0.25,
+          "pilot_90d_net_rub": -306750.0,
+          "year_12m_net_rub": -548583.3333333334
+        },
+        {
+          "value": 0.5,
+          "pilot_90d_net_rub": -265500.0,
+          "year_12m_net_rub": -479833.3333333334
+        },
+        {
+          "value": 0.75,
+          "pilot_90d_net_rub": -224250.0,
+          "year_12m_net_rub": -411083.3333333334
+        },
+        {
+          "value": 1,
+          "pilot_90d_net_rub": -183000.0,
+          "year_12m_net_rub": -342333.3333333334
+        }
+      ],
+      "annual_active_days": [
+        {
+          "value": 60,
+          "year_12m_net_rub": -472833.3333333334
+        },
+        {
+          "value": 90,
+          "year_12m_net_rub": -452250.0
+        },
+        {
+          "value": 120,
+          "year_12m_net_rub": -431666.6666666666
+        },
+        {
+          "value": 150,
+          "year_12m_net_rub": -411083.3333333334
+        },
+        {
+          "value": 180,
+          "year_12m_net_rub": -390500.0
+        }
+      ]
+    }
+  },
+  "observed_effect": {
+    "status": "UNAVAILABLE",
+    "net_effect_rub": null,
+    "roi": null,
+    "payback_days": null,
+    "reason": "Нет сопоставимых фактических рейсов, счетов, платежей и затрат внедрения ЛОРП.",
+    "source": "docs/STAGE7_PILOT_2027.md#данные-и-обработка-пропусков"
+  }
+}

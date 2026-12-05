@@ -90,7 +90,8 @@ export async function fetchJson<T>(path:string, token:string, options:ApiOptions
         const key=Array.isArray(loc)?loc.at(-1):null;
         return typeof key==='string' && key in known ? [known[key as keyof typeof known]] : [];
       }) : [];
-      throw new ApiError(response.status,Number.isFinite(wait) ? Math.min(120,Math.max(0,wait)) : 0,undefined,fields);
+      const message=path==='/stage91/prepare' && typeof detail==='string' ? detail : undefined;
+      throw new ApiError(response.status,Number.isFinite(wait) ? Math.min(120,Math.max(0,wait)) : 0,message,fields);
     }
     const value:unknown=await response.json().catch(() => null);
     if (!value || Array.isArray(value) || typeof value !== 'object') {
@@ -101,7 +102,7 @@ export async function fetchJson<T>(path:string, token:string, options:ApiOptions
     if (error instanceof ApiError) throw error;
     if (sessionSignal?.aborted || options.signal?.aborted) throw error;
     if (method === 'POST') {
-      throw new ApiError(0,0,'Нет подтверждения. Проверьте статус перед повтором.');
+      throw new ApiError(0,0,'Команда могла сохраниться. Проверьте статус перед повтором.');
     }
     throw new ApiError(0,0,timeout.aborted?'Сервер не ответил вовремя.':'Нет связи с локальным сервером.');
   }

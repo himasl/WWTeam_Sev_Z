@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" font-family="Arial, sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="78" y="30" font-size="18" font-weight="bold">Цена промедления: модельные результаты MILP</text>
+<text x="78" y="50" font-size="11" fill="#555">Синтетический график рейсов; ограничения глубины — Trend по бюллетеням ≤ D</text>
+<line x1="78" y1="70.0" x2="822" y2="70.0" stroke="#e5e7eb"/>
+<text x="70" y="74.0" text-anchor="end" font-size="10">29</text>
+<text x="830" y="74.0" font-size="10">226000</text>
+<line x1="78" y1="138.0" x2="822" y2="138.0" stroke="#e5e7eb"/>
+<text x="70" y="142.0" text-anchor="end" font-size="10">23</text>
+<text x="830" y="142.0" font-size="10">180800</text>
+<line x1="78" y1="206.0" x2="822" y2="206.0" stroke="#e5e7eb"/>
+<text x="70" y="210.0" text-anchor="end" font-size="10">17</text>
+<text x="830" y="210.0" font-size="10">135600</text>
+<line x1="78" y1="274.0" x2="822" y2="274.0" stroke="#e5e7eb"/>
+<text x="70" y="278.0" text-anchor="end" font-size="10">12</text>
+<text x="830" y="278.0" font-size="10">90400</text>
+<line x1="78" y1="342.0" x2="822" y2="342.0" stroke="#e5e7eb"/>
+<text x="70" y="346.0" text-anchor="end" font-size="10">6</text>
+<text x="830" y="346.0" font-size="10">45200</text>
+<line x1="78" y1="410.0" x2="822" y2="410.0" stroke="#e5e7eb"/>
+<text x="70" y="414.0" text-anchor="end" font-size="10">0</text>
+<text x="830" y="414.0" font-size="10">0</text>
+<text x="16" y="240.0" transform="rotate(-90 16 240.0)" text-anchor="middle" font-size="11">Дефицит, т (модель)</text>
+<text x="887" y="240.0" transform="rotate(90 887 240.0)" text-anchor="middle" font-size="11">Стоимость, ₽ (модель)</text>
+<text x="78.0" y="430" text-anchor="middle" font-size="11">0</text>
+<text x="264.0" y="430" text-anchor="middle" font-size="11">1</text>
+<text x="450.0" y="430" text-anchor="middle" font-size="11">2</text>
+<text x="636.0" y="430" text-anchor="middle" font-size="11">3</text>
+<text x="822.0" y="430" text-anchor="middle" font-size="11">4</text>
+<text x="450.0" y="450" text-anchor="middle" font-size="11">Задержка от первого ограничения (дни, модельный сценарий)</text>
+<polyline points="78.0,70.0 264.0,245.9 450.0,245.9 636.0,410.0 822.0,410.0" fill="none" stroke="#b42318" stroke-width="2.5"/>
+<polyline points="78.0,410.0 264.0,212.3 450.0,301.7 636.0,70.0 822.0,103.1" fill="none" stroke="#1d4ed8" stroke-width="2.5"/>
+<circle cx="78.0" cy="70.0" r="4" fill="#b42318"/>
+<circle cx="78.0" cy="410.0" r="4" fill="#1d4ed8"/>
+<circle cx="264.0" cy="245.9" r="4" fill="#b42318"/>
+<circle cx="264.0" cy="212.3" r="4" fill="#1d4ed8"/>
+<circle cx="450.0" cy="245.9" r="4" fill="#b42318"/>
+<circle cx="450.0" cy="301.7" r="4" fill="#1d4ed8"/>
+<circle cx="636.0" cy="410.0" r="4" fill="#b42318"/>
+<circle cx="636.0" cy="70.0" r="4" fill="#1d4ed8"/>
+<circle cx="822.0" cy="410.0" r="4" fill="#b42318"/>
+<circle cx="822.0" cy="103.1" r="4" fill="#1d4ed8"/>
+<line x1="78" y1="476" x2="98" y2="476" stroke="#b42318" stroke-width="2.5"/>
+<text x="104" y="480" font-size="10">дефицит, т — модель</text>
+<line x1="288" y1="476" x2="308" y2="476" stroke="#1d4ed8" stroke-width="2.5"/>
+<text x="314" y="480" font-size="10">стоимость, ₽ — модель по синтетическим тарифам</text>
+<text x="78" y="488" font-size="9" fill="#666">Факт глубин: бюллетени РЕЧ-22; календарное выравнивание и демо-флот/тарифы — синтетика/допущение.</text>
+</svg>

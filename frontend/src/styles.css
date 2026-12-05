@@ -87,6 +87,9 @@ small {font-size:var(--type-caption)}
 .context-select>svg {position:absolute;right:9px;bottom:12px;pointer-events:none;color:var(--muted)}
 .top-action {margin-left:auto;white-space:nowrap}
 .context-strip {display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:var(--type-caption);color:var(--muted);min-height:20px;margin-bottom:13px}
+.context-version {min-width:0}
+.context-version summary {color:var(--primary-dark)}
+.context-version[open] {flex-basis:100%}
 .context-strip .tag {font-size:var(--type-caption);min-height:20px}
 .page-content {max-width:1750px;margin:auto;padding:17px 25px 28px}
 .page-content>h1 {margin:0 0 15px}
@@ -191,6 +194,7 @@ details {line-height:var(--leading-body)}
 dialog {width:min(calc(100vw - 28px),525px);border:1px solid var(--border);border-radius:13px;color:var(--text);padding:19px;box-shadow:0 15px 44px #1a2c2840}
 dialog::backdrop {background:#172b24a9}
 dialog p,dialog .notice,dialog .field {margin:0 0 12px}
+.snapshot-file {overflow-wrap:anywhere}
 .dialog-actions {justify-content:flex-end;margin-top:15px}
 .skip {position:fixed;left:8px;top:8px;padding:8px;background:white;z-index:30;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
 .skip:focus {clip-path:none;width:auto;height:auto;padding:8px}

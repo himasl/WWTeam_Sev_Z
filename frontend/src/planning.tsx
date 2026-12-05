@@ -6,6 +6,8 @@ import type {ApiOptions, Schema} from './api';
 import { useApi, useApiQuery, useWorkspace } from './workspace';
 import { BudgetResult, CriticalSupplies, PriorityBudget, RunEconomics } from './final-validation';
 import { Empty, ErrorState, InfoNote, Load, Modal, Panel, Status } from './ui';
+import { SnapshotImport } from './snapshot-import';
+import { Stage9Replay } from './stage9';
 
 export const strategyNames:Record<string,string> = {
   fixed:'Исходный план', reactive:'После события', stock:'По остаткам', strong:'Сильная эвристика', milp:'Оптимизация MILP',
@@ -45,7 +47,7 @@ const metrics=[
   {id:'transport_cost_rub',title:'Расходы на перевозку',unit:'₽',Icon:Coins},
   {id:'on_time_t',title:'Доставка в срок',unit:'т',Icon:Truck},
   {id:'shortage_t',title:'Недоотпуск',unit:'т',Icon:Layers3},
-  {id:'fleet_load_factor',title:'Загрузка флота',unit:'%',Icon:Ship},
+  {id:'fleet_load_factor',title:'Загрузка активной мощности',unit:'%',Icon:Ship},
 ] as const;
 
 export function Comparison({baseline,variant,branch='',compact=false}:{baseline?:Schema['KPIReport']|null;variant?:Schema['KPIReport']|null;branch?:string;compact?:boolean}) {
@@ -182,7 +184,8 @@ export function Planning({switchForApproval}:{switchForApproval:(draft:string)=>
   const shortage=statValue(variantReport,'shortage_t',branchId);
 
   return <>
-    <div className="page-heading"><h1>Сценарии и согласование</h1></div>
+    <div className="page-heading"><h1>Сценарии и согласование</h1><SnapshotImport/></div>
+    <Stage9Replay/>
     <PriorityBudget/>
     <CriticalSupplies data={priority}/>
     <div className="planning-grid">
@@ -242,7 +245,7 @@ export function Planning({switchForApproval}:{switchForApproval:(draft:string)=>
             <Comparison baseline={items?.fixed} variant={variantReport} branch={branchId}/>
           </> : <Empty title={selected?.status==='rejected'?'Модельный план недоступен':'Нет проверенных показателей'}/>}
         {string(window.latest_calendar) && <p className="muted">Крайний срок модельной реакции · {formatDate(window.latest_calendar)}</p>}
-        {impact.data && object(impact.data.consequences).calibrated===false&&<InfoNote>Риск и сроки оценены по сценариям.</InfoNote>}
+        {impact.data && object(impact.data.consequences).calibrated===false&&<InfoNote>Риск и сроки условны при заданных весах.</InfoNote>}
         {changeRows.length>0&&<div className="plan-change-list">
           <h3>Изменения перевозок</h3>
           {changeRows.filter(row=>!branchId||row.scenario===branchId).map((row,idx)=><div className="plan-change" key={idx}>
@@ -273,7 +276,7 @@ export function Planning({switchForApproval}:{switchForApproval:(draft:string)=>
     </Panel>}
     <BudgetResult runId={match&&base&&priority?runId:null} selected={variant} branch={branchId}/>
     <Panel title="Проект корректировки" icon={<ClipboardCheck size={19}/>} className="approval-panel">
-      <InfoNote>Решение действует внутри демо. Допуск к навигации оформляется отдельно.</InfoNote>
+      <InfoNote>Внутренний проект прототипа. Разрешение на рейс оформляется отдельно.</InfoNote>
       {draftId&&readDraft.isPending&&<Load/>}
       {readDraft.isError&&<ErrorState error={readDraft.error} retry={()=>void readDraft.refetch()}/>}
       {draft&&<div className="state-box" data-draft-status={draft.status}>

@@ -239,6 +239,8 @@ def ingest(store, raw, actor):
         raise InvalidInput("days must be in 1..90")
     if not isinstance(p.get("version"), str) or not p["version"].strip():
         raise InvalidInput("version must be a nonempty string")
+    if p["version"].startswith("stage9:"):
+        raise InvalidInput("server-prepared forecast snapshots can be reproduced offline or rerun from history")
     if p.get("operational_policy") is not None:
         raise InvalidInput("operational policies use server-prepared immutable snapshots")
     if type(p.get("guard_reference", True)) is not bool:

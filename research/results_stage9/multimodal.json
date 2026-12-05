@@ -1,0 +1,604 @@
+{
+  "schema": "zavoz.stage9.multimodal-evidence.v1",
+  "operationally_authorized": false,
+  "source_cut": "2026-09-22",
+  "calendar_days_from_cut_to_notice": 3,
+  "operational_provenance": "SYNTHETIC",
+  "observations": [
+    {
+      "station_id": "yana-ust-kuyga",
+      "observation_date": "2026-09-20",
+      "published_date": "2026-09-20",
+      "value": 472,
+      "unit": "cm",
+      "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1981&file_id=1721",
+      "publication_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-20-09-2026",
+      "source_sha256": "2c9ad19b9039305d6272ba2e549c639c4e2355fbda977e6b50b20fc7b1e67e7d",
+      "datum": "station_gauge_zero_as_inferred_from_navigation_table",
+      "publication_precision": "day; bulletin clock timezone unspecified",
+      "provenance": "OBSERVED_PUBLIC"
+    },
+    {
+      "station_id": "yana-ust-kuyga",
+      "observation_date": "2026-09-21",
+      "published_date": "2026-09-21",
+      "value": 463,
+      "unit": "cm",
+      "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1983&file_id=1723",
+      "publication_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-21-09-2026",
+      "source_sha256": "fe93f45b031d44db81d7fadbc33f69bdc0e474b515decd12a065c0881fdc30e9",
+      "datum": "station_gauge_zero_as_inferred_from_navigation_table",
+      "publication_precision": "day; bulletin clock timezone unspecified",
+      "provenance": "OBSERVED_PUBLIC"
+    },
+    {
+      "station_id": "yana-ust-kuyga",
+      "observation_date": "2026-09-22",
+      "published_date": "2026-09-22",
+      "value": 453,
+      "unit": "cm",
+      "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1988&file_id=1728",
+      "publication_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-22-09-2026",
+      "source_sha256": "b61ddf5f9fa4eb162352973ed4227a2ffb6136107911500c0eb28299372870ad",
+      "datum": "station_gauge_zero_as_inferred_from_navigation_table",
+      "publication_precision": "day; bulletin clock timezone unspecified",
+      "provenance": "OBSERVED_PUBLIC"
+    }
+  ],
+  "forecast": {
+    "schema_version": "zavoz.stage9.forecast-point.v1",
+    "station_id": "yana-ust-kuyga",
+    "segment_id": "ust-kuyga-severny",
+    "issue_date": "2026-09-22",
+    "available_on": "2026-09-22",
+    "target_date": "2026-09-25",
+    "horizon_days": 3,
+    "water_level_cm": 424.5,
+    "fairway_depth_cm": null,
+    "ice_state": null,
+    "hazardous_ice_probability": null,
+    "status": "available",
+    "provenance": "MODEL_ON_PUBLIC_OBSERVATIONS",
+    "model_version": "local_drift.stage9.v1:59059a499e326a21",
+    "sources": [
+      "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1988&file_id=1728",
+      "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1983&file_id=1723",
+      "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1981&file_id=1721"
+    ]
+  },
+  "outcome_level": {
+    "station_id": "yana-ust-kuyga",
+    "observation_date": "2026-09-25",
+    "published_date": "2026-09-25",
+    "value": 430,
+    "unit": "cm",
+    "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2001&file_id=1745",
+    "publication_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-25-09-2026",
+    "source_sha256": "fe0b8b0e655d1104540d02f3a9d0985a2bfd1e2e5154d8d019b31d424f0d7b96",
+    "datum": "station_gauge_zero_as_inferred_from_navigation_table",
+    "publication_precision": "day; bulletin clock timezone unspecified",
+    "provenance": "OBSERVED_PUBLIC"
+  },
+  "official_outcome": {
+    "date": "2026-09-25",
+    "state": "draft_restriction",
+    "source": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2001&file_id=1745"
+  },
+  "original_as_planned": {
+    "verified": true,
+    "objective_levels": null,
+    "tonnes_received": 10,
+    "shortage_t": 0.0,
+    "transport_spend_rub": 24000,
+    "cost_by_mode": {
+      "river": 24000
+    },
+    "tonne_ticks": 10,
+    "resource_peak": {
+      "pump": 0
+    },
+    "assignments": [
+      {
+        "route": "original",
+        "cargo_t": 10,
+        "legs": [
+          {
+            "leg": "river",
+            "mode": "river",
+            "vehicle": "demo-barge",
+            "origin": "hub",
+            "destination": "receiver",
+            "depart_tick": 9,
+            "arrive_tick": 10,
+            "utilization": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "original_after_gate": {
+    "verified": true,
+    "objective_levels": null,
+    "tonnes_received": 0,
+    "shortage_t": 10.0,
+    "transport_spend_rub": 0,
+    "cost_by_mode": {},
+    "tonne_ticks": 0,
+    "resource_peak": {
+      "pump": 0
+    },
+    "assignments": []
+  },
+  "original_rejection_reason": "closed, unsupported or disconnected leg river",
+  "corrected_replay": {
+    "restrictions": [
+      {
+        "leg": "river",
+        "status": "closed",
+        "capacity_t": 0,
+        "reason": "unknown_depth_or_ice_for_transit",
+        "sources": [],
+        "draft_at_capacity_cm": null,
+        "draft_limit_cm": null
+      },
+      {
+        "leg": "winter",
+        "status": "closed",
+        "capacity_t": 0,
+        "reason": "prior_closure_or_incompatibility",
+        "sources": []
+      },
+      {
+        "leg": "road",
+        "status": "confirmed",
+        "capacity_t": 10,
+        "reason": "road_gross_weight",
+        "sources": [],
+        "draft_at_capacity_cm": null,
+        "draft_limit_cm": null
+      }
+    ],
+    "solution": {
+      "verified": true,
+      "objective_levels": [
+        "critical_worst",
+        "critical_shortage",
+        "worst",
+        "shortage",
+        "targets",
+        "cost",
+        "changes"
+      ],
+      "tonnes_received": 8,
+      "shortage_t": 2.0,
+      "transport_spend_rub": 55200,
+      "cost_by_mode": {
+        "transfer": 5200,
+        "road": 50000
+      },
+      "tonne_ticks": 24,
+      "resource_peak": {
+        "pump": 8
+      },
+      "assignments": [
+        {
+          "route": "road_transfer",
+          "cargo_t": 8,
+          "legs": [
+            {
+              "leg": "transfer",
+              "mode": "transfer",
+              "vehicle": null,
+              "origin": "hub",
+              "destination": "yard",
+              "depart_tick": 3,
+              "arrive_tick": 4,
+              "utilization": 0.8
+            },
+            {
+              "leg": "road",
+              "mode": "road",
+              "vehicle": "demo-truck-r",
+              "origin": "yard",
+              "destination": "receiver",
+              "depart_tick": 5,
+              "arrive_tick": 7,
+              "utilization": 0.8
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "modeled_economics": {
+    "avoided_disruption_rub": 96000.0,
+    "incremental_transport_rub": 55200,
+    "net_rub": 40800.0,
+    "assumed_rate_rub_per_t": 12000,
+    "confirmed_actual_rub": null
+  },
+  "scenario_checks": {
+    "normal": {
+      "restrictions": [
+        {
+          "leg": "river",
+          "status": "confirmed",
+          "capacity_t": 10,
+          "reason": "depth_envelope",
+          "sources": [
+            "synthetic demonstration envelope"
+          ],
+          "draft_at_capacity_cm": 155,
+          "draft_limit_cm": 170
+        },
+        {
+          "leg": "winter",
+          "status": "closed",
+          "capacity_t": 0,
+          "reason": "prior_closure_or_incompatibility",
+          "sources": []
+        },
+        {
+          "leg": "road",
+          "status": "closed",
+          "capacity_t": 0,
+          "reason": "prior_closure_or_incompatibility",
+          "sources": []
+        }
+      ],
+      "solution": {
+        "verified": true,
+        "objective_levels": [
+          "critical_worst",
+          "critical_shortage",
+          "worst",
+          "shortage",
+          "targets",
+          "cost",
+          "changes"
+        ],
+        "tonnes_received": 10,
+        "shortage_t": 0.0,
+        "transport_spend_rub": 24000,
+        "cost_by_mode": {
+          "river": 24000
+        },
+        "tonne_ticks": 10,
+        "resource_peak": {
+          "pump": 0
+        },
+        "assignments": [
+          {
+            "route": "original",
+            "cargo_t": 10,
+            "legs": [
+              {
+                "leg": "river",
+                "mode": "river",
+                "vehicle": "demo-barge",
+                "origin": "hub",
+                "destination": "receiver",
+                "depart_tick": 9,
+                "arrive_tick": 10,
+                "utilization": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "low_depth": {
+      "restrictions": [
+        {
+          "leg": "river",
+          "status": "confirmed",
+          "capacity_t": 5,
+          "reason": "depth_envelope",
+          "sources": [
+            "synthetic demonstration envelope"
+          ],
+          "draft_at_capacity_cm": 128,
+          "draft_limit_cm": 130
+        },
+        {
+          "leg": "winter",
+          "status": "confirmed",
+          "capacity_t": 10,
+          "reason": "road_gross_weight",
+          "sources": [],
+          "draft_at_capacity_cm": null,
+          "draft_limit_cm": null
+        },
+        {
+          "leg": "road",
+          "status": "closed",
+          "capacity_t": 0,
+          "reason": "prior_closure_or_incompatibility",
+          "sources": []
+        }
+      ],
+      "solution": {
+        "verified": true,
+        "objective_levels": [
+          "critical_worst",
+          "critical_shortage",
+          "worst",
+          "shortage",
+          "targets",
+          "cost",
+          "changes"
+        ],
+        "tonnes_received": 10,
+        "shortage_t": 0.0,
+        "transport_spend_rub": 44000,
+        "cost_by_mode": {
+          "river": 14000,
+          "transfer": 4000,
+          "winter-road": 26000
+        },
+        "tonne_ticks": 20,
+        "resource_peak": {
+          "pump": 5
+        },
+        "assignments": [
+          {
+            "route": "original",
+            "cargo_t": 5,
+            "legs": [
+              {
+                "leg": "river",
+                "mode": "river",
+                "vehicle": "demo-barge",
+                "origin": "hub",
+                "destination": "receiver",
+                "depart_tick": 9,
+                "arrive_tick": 10,
+                "utilization": 1.0
+              }
+            ]
+          },
+          {
+            "route": "winter_transfer",
+            "cargo_t": 5,
+            "legs": [
+              {
+                "leg": "transfer",
+                "mode": "transfer",
+                "vehicle": null,
+                "origin": "hub",
+                "destination": "yard",
+                "depart_tick": 3,
+                "arrive_tick": 4,
+                "utilization": 0.5
+              },
+              {
+                "leg": "winter",
+                "mode": "winter-road",
+                "vehicle": "demo-truck-w",
+                "origin": "yard",
+                "destination": "receiver",
+                "depart_tick": 5,
+                "arrive_tick": 7,
+                "utilization": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ice_winter": {
+      "restrictions": [
+        {
+          "leg": "river",
+          "status": "closed",
+          "capacity_t": 0,
+          "reason": "ice_outside_vessel_envelope",
+          "sources": [
+            "synthetic demonstration envelope"
+          ],
+          "draft_at_capacity_cm": null,
+          "draft_limit_cm": null
+        },
+        {
+          "leg": "winter",
+          "status": "confirmed",
+          "capacity_t": 10,
+          "reason": "road_gross_weight",
+          "sources": [],
+          "draft_at_capacity_cm": null,
+          "draft_limit_cm": null
+        },
+        {
+          "leg": "road",
+          "status": "closed",
+          "capacity_t": 0,
+          "reason": "prior_closure_or_incompatibility",
+          "sources": []
+        }
+      ],
+      "solution": {
+        "verified": true,
+        "objective_levels": [
+          "critical_worst",
+          "critical_shortage",
+          "worst",
+          "shortage",
+          "targets",
+          "cost",
+          "changes"
+        ],
+        "tonnes_received": 8,
+        "shortage_t": 2.0,
+        "transport_spend_rub": 43200,
+        "cost_by_mode": {
+          "transfer": 5200,
+          "winter-road": 38000
+        },
+        "tonne_ticks": 24,
+        "resource_peak": {
+          "pump": 8
+        },
+        "assignments": [
+          {
+            "route": "winter_transfer",
+            "cargo_t": 8,
+            "legs": [
+              {
+                "leg": "transfer",
+                "mode": "transfer",
+                "vehicle": null,
+                "origin": "hub",
+                "destination": "yard",
+                "depart_tick": 3,
+                "arrive_tick": 4,
+                "utilization": 0.8
+              },
+              {
+                "leg": "winter",
+                "mode": "winter-road",
+                "vehicle": "demo-truck-w",
+                "origin": "yard",
+                "destination": "receiver",
+                "depart_tick": 5,
+                "arrive_tick": 7,
+                "utilization": 0.8
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ice_no_alternative": {
+      "restrictions": [
+        {
+          "leg": "river",
+          "status": "closed",
+          "capacity_t": 0,
+          "reason": "ice_outside_vessel_envelope",
+          "sources": [
+            "synthetic demonstration envelope"
+          ],
+          "draft_at_capacity_cm": null,
+          "draft_limit_cm": null
+        },
+        {
+          "leg": "winter",
+          "status": "closed",
+          "capacity_t": 0,
+          "reason": "prior_closure_or_incompatibility",
+          "sources": []
+        },
+        {
+          "leg": "road",
+          "status": "closed",
+          "capacity_t": 0,
+          "reason": "prior_closure_or_incompatibility",
+          "sources": []
+        }
+      ],
+      "solution": {
+        "verified": true,
+        "objective_levels": [
+          "critical_worst",
+          "critical_shortage",
+          "worst",
+          "shortage",
+          "targets",
+          "cost",
+          "changes"
+        ],
+        "tonnes_received": 0,
+        "shortage_t": 10.0,
+        "transport_spend_rub": 0,
+        "cost_by_mode": {},
+        "tonne_ticks": 0,
+        "resource_peak": {
+          "pump": 0
+        },
+        "assignments": []
+      }
+    },
+    "budget_limited": {
+      "restrictions": [
+        {
+          "leg": "river",
+          "status": "closed",
+          "capacity_t": 0,
+          "reason": "ice_outside_vessel_envelope",
+          "sources": [
+            "synthetic demonstration envelope"
+          ],
+          "draft_at_capacity_cm": null,
+          "draft_limit_cm": null
+        },
+        {
+          "leg": "winter",
+          "status": "confirmed",
+          "capacity_t": 10,
+          "reason": "road_gross_weight",
+          "sources": [],
+          "draft_at_capacity_cm": null,
+          "draft_limit_cm": null
+        },
+        {
+          "leg": "road",
+          "status": "closed",
+          "capacity_t": 0,
+          "reason": "prior_closure_or_incompatibility",
+          "sources": []
+        }
+      ],
+      "solution": {
+        "verified": true,
+        "objective_levels": [
+          "critical_worst",
+          "critical_shortage",
+          "worst",
+          "shortage",
+          "targets",
+          "cost",
+          "changes"
+        ],
+        "tonnes_received": 2,
+        "shortage_t": 8.0,
+        "transport_spend_rub": 16800,
+        "cost_by_mode": {
+          "transfer": 2800,
+          "winter-road": 14000
+        },
+        "tonne_ticks": 6,
+        "resource_peak": {
+          "pump": 2
+        },
+        "assignments": [
+          {
+            "route": "winter_transfer",
+            "cargo_t": 2,
+            "legs": [
+              {
+                "leg": "transfer",
+                "mode": "transfer",
+                "vehicle": null,
+                "origin": "hub",
+                "destination": "yard",
+                "depart_tick": 3,
+                "arrive_tick": 4,
+                "utilization": 0.2
+              },
+              {
+                "leg": "winter",
+                "mode": "winter-road",
+                "vehicle": "demo-truck-w",
+                "origin": "yard",
+                "destination": "receiver",
+                "depart_tick": 5,
+                "arrive_tick": 7,
+                "utilization": 0.2
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

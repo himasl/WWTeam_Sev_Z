@@ -22,21 +22,11 @@ import os
 import sys
 from datetime import date
 
-REACHES = ["Усть-Куйга — Северный", "Северный — Нижнеянск"]
+from zavoz.stage93_corridor import (
+    DEMO_D0, DEMO_DMAX, DEMO_QMAX, REACHES, SCENARIOS, demo_max_load, load_series,
+)
+
 SHORT = {REACHES[0]: "Усть-Куйга—Северный", REACHES[1]: "Северный—Нижнеянск"}
-
-DEMO_D0, DEMO_DMAX, DEMO_QMAX = 100.0, 160.0, 40.0  # синтетическое демо-судно
-
-SCENARIOS = [
-    {"id": "demo-main", "label": "Демо-судно (синтетика), порожнём 100 см", "d0": 100.0, "src": "синтетика"},
-    {"id": "sweep-120", "label": "Чувствительность: порожнём 120 см", "d0": 120.0, "src": "перебор"},
-    {"id": "sweep-140", "label": "Чувствительность: порожнём 140 см", "d0": 140.0, "src": "перебор"},
-    {"id": "sweep-160", "label": "Чувствительность: порожнём 160 см", "d0": 160.0, "src": "перебор"},
-    {"id": "sweep-180", "label": "Чувствительность: порожнём 180 см", "d0": 180.0, "src": "перебор"},
-    {"id": "sweep-200", "label": "Чувствительность: порожнём 200 см", "d0": 200.0, "src": "перебор"},
-    {"id": "tz-empty", "label": "Судно по ТЗ, порожнём около 220 см", "d0": 220.0, "src": "ТЗ"},
-    {"id": "tz-loaded", "label": "Судно по ТЗ, в полном грузу около 290 см", "d0": 290.0, "src": "ТЗ"},
-]
 
 
 def fmt(d):
@@ -49,43 +39,6 @@ def sha256_file(path):
         for chunk in iter(lambda: f.read(65536), b""):
             h.update(chunk)
     return h.hexdigest()
-
-
-def load_series(path):
-    series = {r: {} for r in REACHES}
-    pub_mismatch = set()
-    n_rows = 0
-    with open(path, newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            reach = (row.get("reach") or "").strip()
-            if reach not in series:
-                continue
-            try:
-                bd = date.fromisoformat(row["bulletin_date"].strip())
-                depth = float(row["depth_cm"])
-            except (KeyError, ValueError):
-                continue
-            n_rows += 1
-            rel = (row.get("depth_relation") or "").strip()
-            cur = series[reach].get(bd)
-            if cur is None or depth < cur[0]:
-                series[reach][bd] = (depth, rel)
-            pd_raw = (row.get("published_date") or "").strip()
-            if pd_raw and pd_raw != bd.isoformat():
-                pub_mismatch.add((bd.isoformat(), pd_raw))
-    return series, n_rows, sorted(pub_mismatch)
-
-
-def demo_max_load(depth, ukc):
-    """Целые тонны по d(q)=100+1.5q; None, если не проходит даже порожнём."""
-    if depth is None:
-        return None
-    allowed = depth - ukc
-    if allowed < DEMO_D0:
-        return None
-    k = (DEMO_DMAX - DEMO_D0) / DEMO_QMAX
-    q = int((allowed - DEMO_D0) // k)
-    return max(0, min(int(DEMO_QMAX), q))
 
 
 def trend_warning(known, d0, ukc):
@@ -204,7 +157,7 @@ def main():
         warn = trend_warning(known, d0, ukc)
         lead = (first_closure - warn).days if (first_closure and warn and not closed_from_start) else None
         summary_rows.append({
-            "id": sc["id"], "label": sc["label"], "source": sc["src"],
+            "id": sc["id"], "label": sc["label"], "source": sc["source"],
             "empty_or_loaded_draft_cm": d0, "threshold_cm": d0 + ukc,
             "first_closure_date": first_closure.isoformat() if first_closure else None,
             "closed_from_first_bulletin": closed_from_start,

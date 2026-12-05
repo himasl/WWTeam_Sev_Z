@@ -1,6 +1,6 @@
 """Dedicated child process. Outputs a complete report only after independent simulation."""
 
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import datetime
 import json
 import sys
@@ -9,15 +9,95 @@ from time import perf_counter
 from ..business import calculate_kpis, compare_kpis
 from ..codec import decode
 from ..criticality import POLICY, critical_ids
-from ..domain import InfeasiblePlan, indexed
-from ..optimization import baseline_limits, checked_candidate
+from ..domain import InfeasiblePlan, indexed, validate
+from ..optimization import baseline_limits, checked_candidate, solve
 from ..pilot import event_date, explain_changes
 from ..planning import report
 from ..simulation import evaluate
 from .store import wire
 
 
-def explain_plan(p, plan, context, window):
+def _stage91_explanations(p, plan, changes, context, *, time_limit):
+    evidence = context.get("stage91_explanation_inputs")
+    if not isinstance(evidence, dict) or not evidence:
+        return
+    routes = indexed(p.routes)
+    baseline = evaluate(p, plan)
+    counterfactuals = {}
+    for change in changes:
+        reductions = [
+            row for row in changes
+            if row["scenario"] == change["scenario"] and row["site"] == change["site"]
+            and row["lot"] == change["lot"] and row["before_t"] > row["after_t"]
+        ]
+        alternatives = reductions or ([change] if change["before_t"] > change["after_t"] else [])
+        constrained = next((
+            leg_id for alternative in alternatives
+            for leg_id in routes[alternative["route"]].legs
+            if leg_id in evidence and evidence[leg_id]["original_capacity_t"] > 0
+        ), None)
+        if constrained is None:
+            change["stage91_explanation"] = {
+                "status": "not_available",
+                "reason": "no depth-restricted rejected route is linked to this change",
+            }
+            continue
+        trigger = evidence[constrained]
+        if constrained not in counterfactuals:
+            original = trigger
+            legs = tuple(
+                replace(
+                    leg,
+                    capacity=original["original_capacity_t"],
+                    draft_cm=original["original_draft_cm"],
+                    allowed_cm=original["original_allowed_cm"],
+                    status=original["original_status"],
+                ) if leg.id == constrained else leg
+                for leg in p.legs
+            )
+            relaxed = replace(
+                p,
+                version=f"{p.version}:counterfactual:{constrained}",
+                legs=legs,
+            )
+            validate(relaxed)
+            result = solve(relaxed, time_limit=time_limit)
+            counterfactuals[constrained] = {
+                "status": result.status,
+                "shortage_t": result.evaluation.shortage if result.evaluation else None,
+                "type": "модель; повторный MILP со снятием одного ограничения глубины",
+            }
+        rejected = alternatives[0] if alternatives else None
+        change["stage91_explanation"] = {
+            "status": "available",
+            "trigger": {
+                "date": trigger["target_date"],
+                "depth_cm": trigger["depth_cm"],
+                "depth_source": trigger["depth_source"],
+                "threshold_depth_cm": trigger["threshold_depth_cm"],
+                "threshold_source": trigger["threshold_source"],
+                "depth_sources": trigger["depth_sources"],
+            },
+            "calculation": {
+                "allowed_load_t": trigger["allowed_load_t"],
+                "source": trigger["allowed_load_source"],
+            },
+            "action": {
+                "route": change["route"],
+                "before_t": change["before_t"],
+                "after_t": change["after_t"],
+                "source": "модель; рекомендация MILP",
+            },
+            "rejected_alternative": {
+                "route": rejected["route"] if rejected else None,
+                "reason": trigger["reason"],
+                "counterfactual": counterfactuals[constrained],
+                "baseline_shortage_t": baseline.shortage,
+            },
+        }
+
+
+def explain_plan(p, plan, context, window, *, time_limit=1.0):
     routes, legs, sites = indexed(p.routes), indexed(p.legs), indexed(p.sites)
     baseline = p.reference
     changes = []
@@ -49,6 +129,7 @@ def explain_plan(p, plan, context, window):
             })
     result = {"recommended":plan,"changes":changes}
     explain_changes(p,result)
+    _stage91_explanations(p, plan, changes, context, time_limit=time_limit)
     anchor = context.get("anchor")
     if anchor:
         anchor = datetime.fromisoformat(anchor)
@@ -77,7 +158,8 @@ def calculate(payload, context, seconds):
                            "deployment_contract_checked": True}
             status = "verified"
             independent["changes"] = explain_plan(p,plan,context,
-                model["decision_window"] if key == "milp" else None)
+                model["decision_window"] if key == "milp" else None,
+                time_limit=min(1.0, max(0.1, seconds/5)))
         except InfeasiblePlan as exc:
             status = "rejected"
             independent = {"reason": str(exc), "deployment_contract_checked": True}

@@ -1,0 +1,1077 @@
+{
+  "schema": "zavoz.stage91.archive-comparison.v1",
+  "input_fingerprint": "59059a499e326a21decc920a5a482eaf7ea736c7e7ffbdbdca8a4e086778b5db",
+  "validation_from": "2026-08-01",
+  "test_from": "2026-09-01",
+  "independent_holdout": false,
+  "weather_used_for_water": false,
+  "stations": {
+    "yana-nizhneyansk": {
+      "1": {
+        "training_pairs": 63,
+        "validation": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 15.5,
+              "rmse": 21.515110968805157,
+              "bias": 2.2333333333333334
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 21.8,
+              "rmse": 29.71643765101508,
+              "bias": 0.6333333333333333
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 17.528742993085334,
+              "rmse": 23.654827220537072,
+              "bias": 2.425103951266233
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 18.35686613064468,
+              "rmse": 22.924095555050275,
+              "bias": 4.900057403293473
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 15.5,
+              "rmse": 21.515110968805157,
+              "bias": 2.2333333333333334
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 21.8,
+              "rmse": 29.71643765101508,
+              "bias": 0.6333333333333333
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 17.528742993085334,
+              "rmse": 23.654827220537072,
+              "bias": 2.425103951266233
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 18.35686613064468,
+              "rmse": 22.924095555050275,
+              "bias": 4.900057403293473
+            }
+          }
+        },
+        "archive_replay": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 40,
+              "mae": 19.95,
+              "rmse": 28.833140654462184,
+              "bias": 1.05
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 40,
+              "mae": 30.2875,
+              "rmse": 39.810410070734015,
+              "bias": -0.5875
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 40,
+              "mae": 24.600198620005123,
+              "rmse": 31.411928352361713,
+              "bias": 1.549040402595379
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 40,
+              "mae": 25.094043461156698,
+              "rmse": 31.357699099387254,
+              "bias": 2.8458862023348193
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 40,
+              "mae": 19.95,
+              "rmse": 28.833140654462184,
+              "bias": 1.05
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 40,
+              "mae": 30.2875,
+              "rmse": 39.810410070734015,
+              "bias": -0.5875
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 40,
+              "mae": 24.600198620005123,
+              "rmse": 31.411928352361713,
+              "bias": 1.549040402595379
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 40,
+              "mae": 25.094043461156698,
+              "rmse": 31.357699099387254,
+              "bias": 2.8458862023348193
+            }
+          }
+        }
+      },
+      "2": {
+        "training_pairs": 62,
+        "validation": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 23.79310344827586,
+              "rmse": 29.2173779181807,
+              "bias": 3.586206896551724
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 37.689655172413794,
+              "rmse": 48.3475207081055,
+              "bias": -0.2413793103448276
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 26.691993542468058,
+              "rmse": 34.472701297644804,
+              "bias": 2.0254367213220785
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 23.946959626652777,
+              "rmse": 30.259382478144104,
+              "bias": 5.6465811330512246
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 23.79310344827586,
+              "rmse": 29.2173779181807,
+              "bias": 3.586206896551724
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 37.689655172413794,
+              "rmse": 48.3475207081055,
+              "bias": -0.2413793103448276
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 26.691993542468058,
+              "rmse": 34.472701297644804,
+              "bias": 2.0254367213220785
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 23.946959626652777,
+              "rmse": 30.259382478144104,
+              "bias": 5.6465811330512246
+            }
+          }
+        },
+        "archive_replay": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 39,
+              "mae": 30.205128205128204,
+              "rmse": 40.10754772627447,
+              "bias": 1.6923076923076923
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 39,
+              "mae": 53.07692307692308,
+              "rmse": 69.03176526342503,
+              "bias": -1.641025641025641
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 39,
+              "mae": 35.78903905715559,
+              "rmse": 47.00829914430127,
+              "bias": 0.7271008281704702
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 39,
+              "mae": 34.38567303947344,
+              "rmse": 44.480085746965244,
+              "bias": 4.43045195820475
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 39,
+              "mae": 30.205128205128204,
+              "rmse": 40.10754772627447,
+              "bias": 1.6923076923076923
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 39,
+              "mae": 53.07692307692308,
+              "rmse": 69.03176526342503,
+              "bias": -1.641025641025641
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 39,
+              "mae": 35.78903905715559,
+              "rmse": 47.00829914430127,
+              "bias": 0.7271008281704702
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 39,
+              "mae": 34.38567303947344,
+              "rmse": 44.480085746965244,
+              "bias": 4.43045195820475
+            }
+          }
+        }
+      },
+      "3": {
+        "training_pairs": 61,
+        "validation": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 25.857142857142858,
+              "rmse": 30.812798824978096,
+              "bias": 5.857142857142857
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 49.57142857142857,
+              "rmse": 59.240580927025256,
+              "bias": -1.6428571428571428
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 31.040650604082224,
+              "rmse": 35.605026730441054,
+              "bias": 1.8862416082636362
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 28.169382318157542,
+              "rmse": 32.19721916508767,
+              "bias": 6.410002059782143
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 25.857142857142858,
+              "rmse": 30.812798824978096,
+              "bias": 5.857142857142857
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 49.57142857142857,
+              "rmse": 59.240580927025256,
+              "bias": -1.6428571428571428
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 31.040650604082224,
+              "rmse": 35.605026730441054,
+              "bias": 1.8862416082636362
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 28.169382318157542,
+              "rmse": 32.19721916508767,
+              "bias": 6.410002059782143
+            }
+          }
+        },
+        "archive_replay": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 38,
+              "mae": 33.578947368421055,
+              "rmse": 41.772567175373034,
+              "bias": 1.631578947368421
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 38,
+              "mae": 73.36842105263158,
+              "rmse": 92.15797363908973,
+              "bias": -3.1842105263157894
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 38,
+              "mae": 41.27391320530217,
+              "rmse": 51.420630395627065,
+              "bias": -1.5340379917794937
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 38,
+              "mae": 37.10519002115133,
+              "rmse": 46.64885036030151,
+              "bias": 3.2507587240589255
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 38,
+              "mae": 33.578947368421055,
+              "rmse": 41.772567175373034,
+              "bias": 1.631578947368421
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 38,
+              "mae": 73.36842105263158,
+              "rmse": 92.15797363908973,
+              "bias": -3.1842105263157894
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 38,
+              "mae": 41.27391320530217,
+              "rmse": 51.420630395627065,
+              "bias": -1.5340379917794937
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 38,
+              "mae": 37.10519002115133,
+              "rmse": 46.64885036030151,
+              "bias": 3.2507587240589255
+            }
+          }
+        }
+      }
+    },
+    "yana-severny": {
+      "status": "unavailable"
+    },
+    "yana-ust-kuyga": {
+      "1": {
+        "training_pairs": 59,
+        "validation": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 23.466666666666665,
+              "rmse": 27.93683351181137,
+              "bias": 12.8
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 19.616666666666667,
+              "rmse": 26.900588593312726,
+              "bias": 0.9166666666666666
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 18.281372250475922,
+              "rmse": 23.092816016543573,
+              "bias": 9.76018747924497
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 16.979584653912422,
+              "rmse": 21.39351218310005,
+              "bias": 10.318909336137612
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 23.466666666666665,
+              "rmse": 27.93683351181137,
+              "bias": 12.8
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 19.616666666666667,
+              "rmse": 26.900588593312726,
+              "bias": 0.9166666666666666
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 18.281372250475922,
+              "rmse": 23.092816016543573,
+              "bias": 9.76018747924497
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 30,
+              "mae": 16.979584653912422,
+              "rmse": 21.39351218310005,
+              "bias": 10.318909336137612
+            }
+          }
+        },
+        "archive_replay": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 38,
+              "mae": 9.026315789473685,
+              "rmse": 11.20502706730097,
+              "bias": 6.657894736842105
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 36,
+              "mae": 4.152777777777778,
+              "rmse": 5.578355990393187,
+              "bias": 0.5416666666666666
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 36,
+              "mae": 7.239269769726865,
+              "rmse": 8.832266564394502,
+              "bias": 5.938473528587926
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 36,
+              "mae": 9.925791426039403,
+              "rmse": 12.016330584793474,
+              "bias": 0.5034315822734562
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 36,
+              "mae": 8.61111111111111,
+              "rmse": 10.282131210124788,
+              "bias": 7.833333333333333
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 36,
+              "mae": 4.152777777777778,
+              "rmse": 5.578355990393187,
+              "bias": 0.5416666666666666
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 36,
+              "mae": 7.239269769726865,
+              "rmse": 8.832266564394502,
+              "bias": 5.938473528587926
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 36,
+              "mae": 9.925791426039403,
+              "rmse": 12.016330584793474,
+              "bias": 0.5034315822734562
+            }
+          }
+        }
+      },
+      "2": {
+        "training_pairs": 58,
+        "validation": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 42.758620689655174,
+              "rmse": 50.67747918505541,
+              "bias": 25.24137931034483
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 37.310344827586206,
+              "rmse": 55.07424455944088,
+              "bias": 2.1379310344827585
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 38.13874515738513,
+              "rmse": 46.80757002808782,
+              "bias": 22.23856192067167
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 32.680337644685,
+              "rmse": 41.1853474047931,
+              "bias": 22.44279647623523
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 42.758620689655174,
+              "rmse": 50.67747918505541,
+              "bias": 25.24137931034483
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 37.310344827586206,
+              "rmse": 55.07424455944088,
+              "bias": 2.1379310344827585
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 38.13874515738513,
+              "rmse": 46.80757002808782,
+              "bias": 22.23856192067167
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 29,
+              "mae": 32.680337644685,
+              "rmse": 41.1853474047931,
+              "bias": 22.44279647623523
+            }
+          }
+        },
+        "archive_replay": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 37,
+              "mae": 17.43243243243243,
+              "rmse": 20.329049910664057,
+              "bias": 12.297297297297296
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 35,
+              "mae": 10.257142857142858,
+              "rmse": 15.683476291034095,
+              "bias": -0.3142857142857143
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 35,
+              "mae": 15.714866606438482,
+              "rmse": 18.49282610044919,
+              "bias": 11.834803437599312
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 35,
+              "mae": 20.003677698961337,
+              "rmse": 24.28338689083522,
+              "bias": 5.843195163497314
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 35,
+              "mae": 17.285714285714285,
+              "rmse": 20.233635362929718,
+              "bias": 14.142857142857142
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 35,
+              "mae": 10.257142857142858,
+              "rmse": 15.683476291034095,
+              "bias": -0.3142857142857143
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 35,
+              "mae": 15.714866606438482,
+              "rmse": 18.49282610044919,
+              "bias": 11.834803437599312
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 35,
+              "mae": 20.003677698961337,
+              "rmse": 24.28338689083522,
+              "bias": 5.843195163497314
+            }
+          }
+        }
+      },
+      "3": {
+        "training_pairs": 57,
+        "validation": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 58.464285714285715,
+              "rmse": 68.81522879628982,
+              "bias": 36.32142857142857
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 59.17857142857143,
+              "rmse": 82.68831321811531,
+              "bias": 2.0357142857142856
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 56.03143585173841,
+              "rmse": 65.6756487158496,
+              "bias": 34.04010823059058
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 47.6260098583142,
+              "rmse": 58.65185782606364,
+              "bias": 37.799704550289825
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 58.464285714285715,
+              "rmse": 68.81522879628982,
+              "bias": 36.32142857142857
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 59.17857142857143,
+              "rmse": 82.68831321811531,
+              "bias": 2.0357142857142856
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 56.03143585173841,
+              "rmse": 65.6756487158496,
+              "bias": 34.04010823059058
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 28,
+              "mae": 47.6260098583142,
+              "rmse": 58.65185782606364,
+              "bias": 37.799704550289825
+            }
+          }
+        },
+        "archive_replay": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 36,
+              "mae": 25.694444444444443,
+              "rmse": 30.056890502290262,
+              "bias": 16.52777777777778
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 34,
+              "mae": 18.205882352941178,
+              "rmse": 29.23736529531628,
+              "bias": -2.7058823529411766
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 34,
+              "mae": 24.8788222137245,
+              "rmse": 28.914015700697124,
+              "bias": 17.941279912578594
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 34,
+              "mae": 41.618319340983064,
+              "rmse": 46.73585891099222,
+              "bias": 38.09702495754587
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 34,
+              "mae": 25.61764705882353,
+              "rmse": 30.007352040301527,
+              "bias": 19.08823529411765
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 34,
+              "mae": 18.205882352941178,
+              "rmse": 29.23736529531628,
+              "bias": -2.7058823529411766
+            },
+            "ridge_ar": {
+              "status": "evaluated",
+              "n": 34,
+              "mae": 24.8788222137245,
+              "rmse": 28.914015700697124,
+              "bias": 17.941279912578594
+            },
+            "hist_gradient_boosting": {
+              "status": "evaluated",
+              "n": 34,
+              "mae": 41.618319340983064,
+              "rmse": 46.73585891099222,
+              "bias": 38.09702495754587
+            }
+          }
+        }
+      }
+    }
+  },
+  "fixed_sounding_depth_replay": {
+    "Куйгинский": {
+      "observations": 16,
+      "source": "data/yana/stage9_1/rech22_depth_width_202609.csv",
+      "horizons": {
+        "1": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 15,
+              "mae": 7.333333333333333,
+              "rmse": 10.954451150103322,
+              "bias": 7.333333333333333
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 13,
+              "mae": 9.23076923076923,
+              "rmse": 11.643750387092771,
+              "bias": 0.0
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 13,
+              "mae": 7.6923076923076925,
+              "rmse": 11.602387022306427,
+              "bias": 7.6923076923076925
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 13,
+              "mae": 9.23076923076923,
+              "rmse": 11.643750387092771,
+              "bias": 0.0
+            }
+          }
+        },
+        "2": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 14,
+              "mae": 15.0,
+              "rmse": 19.730324738475904,
+              "bias": 15.0
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 12,
+              "mae": 17.083333333333332,
+              "rmse": 23.228933107943924,
+              "bias": -0.4166666666666667
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 12,
+              "mae": 15.416666666666666,
+              "rmse": 20.665994612728742,
+              "bias": 15.416666666666666
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 12,
+              "mae": 17.083333333333332,
+              "rmse": 23.228933107943924,
+              "bias": -0.4166666666666667
+            }
+          }
+        },
+        "3": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 13,
+              "mae": 23.076923076923077,
+              "rmse": 27.386127875258307,
+              "bias": 23.076923076923077
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 11,
+              "mae": 25.227272727272727,
+              "rmse": 33.24324948562695,
+              "bias": -1.5909090909090908
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 11,
+              "mae": 23.636363636363637,
+              "rmse": 28.524311799522238,
+              "bias": 23.636363636363637
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 11,
+              "mae": 25.227272727272727,
+              "rmse": 33.24324948562695,
+              "bias": -1.5909090909090908
+            }
+          }
+        }
+      }
+    },
+    "Ледяной": {
+      "observations": 11,
+      "source": "data/yana/stage9_1/rech22_depth_width_202609.csv",
+      "horizons": {
+        "1": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 10,
+              "mae": 4.0,
+              "rmse": 5.477225575051661,
+              "bias": 4.0
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 8,
+              "mae": 2.5,
+              "rmse": 3.0618621784789726,
+              "bias": -1.875
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 8,
+              "mae": 2.5,
+              "rmse": 3.5355339059327378,
+              "bias": 2.5
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 8,
+              "mae": 2.5,
+              "rmse": 3.0618621784789726,
+              "bias": -1.875
+            }
+          }
+        },
+        "2": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 9,
+              "mae": 7.777777777777778,
+              "rmse": 10.0,
+              "bias": 7.777777777777778
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 7,
+              "mae": 5.0,
+              "rmse": 5.669467095138408,
+              "bias": -5.0
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 7,
+              "mae": 5.0,
+              "rmse": 6.267831705280087,
+              "bias": 5.0
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 7,
+              "mae": 5.0,
+              "rmse": 5.669467095138408,
+              "bias": -5.0
+            }
+          }
+        },
+        "3": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 8,
+              "mae": 11.25,
+              "rmse": 13.693063937629153,
+              "bias": 11.25
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 6,
+              "mae": 8.75,
+              "rmse": 9.73610120462327,
+              "bias": -8.75
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 6,
+              "mae": 7.5,
+              "rmse": 8.897565210026093,
+              "bias": 7.5
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 6,
+              "mae": 8.75,
+              "rmse": 9.73610120462327,
+              "bias": -8.75
+            }
+          }
+        }
+      }
+    }
+  },
+  "ice": {
+    "real_status": "unavailable",
+    "synthetic_control": {
+      "status": "scenario",
+      "provenance": "UNCALIBRATED_DEGREE_DAY_SENSITIVITY",
+      "freeze_threshold_c_days": 15,
+      "thaw_threshold_c_days": 24,
+      "points": [
+        {
+          "horizon_days": 1,
+          "target_date": "2026-09-23",
+          "scenario_state": "freeze_up",
+          "air_temperature_assumption_c": -6,
+          "hazardous_ice_probability": null
+        },
+        {
+          "horizon_days": 2,
+          "target_date": "2026-09-24",
+          "scenario_state": "ice_cover",
+          "air_temperature_assumption_c": -6,
+          "hazardous_ice_probability": null
+        },
+        {
+          "horizon_days": 3,
+          "target_date": "2026-09-25",
+          "scenario_state": "ice_cover",
+          "air_temperature_assumption_c": -6,
+          "hazardous_ice_probability": null
+        }
+      ]
+    }
+  }
+}

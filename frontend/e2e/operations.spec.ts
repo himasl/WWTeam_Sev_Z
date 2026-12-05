@@ -44,6 +44,140 @@ async function capture(page:Page,name:string,fullPage=false){
 }
 const nav=(page:Page,name:string)=>page.getByRole('navigation',{name:'Разделы приложения'}).getByRole('link',{name,exact:true});
 
+test('импорт гидрологии показывает наблюдения и локальный прогноз',async({page,request})=>{
+  await page.goto('/');
+  await login(page,await getAuth(request,'lorp','dispatcher'));
+  await nav(page,'Прогнозы').click();
+  await page.setViewportSize({width:390,height:844});
+  const uploaded=page.getByRole('region',{name:'Данные из файла'});
+  const choose=async(name:string,body:unknown)=>{
+    const picker=page.waitForEvent('filechooser');
+    await uploaded.getByRole('button',{name:'Загрузить данные по воде'}).click();
+    await (await picker).setFiles({name,mimeType:'application/json',buffer:Buffer.from(JSON.stringify(body))});
+  };
+  await choose('snapshot.json',{schema:'zavoz.snapshot.v1',problem:{}});
+  await expect(uploaded.getByRole('alert')).toContainText('yana_2025_input.json');
+  await choose('yana_2025_input.json',{historical_hydrology:[
+    {date:'2025-09-20',station:'Нижнеянск',water_level_cm:132,fairway_depth_cm:197},
+    {date:'2025-09-19',station:'Нижнеянск',water_level_cm:134,fairway_depth_cm:199},
+    {date:'2025-09-20',station:'Усть-Куйга',water_level_cm:368,fairway_depth_cm:165},
+  ]});
+  await expect(uploaded.getByText(/прогноз на 23.09.2025.*132/)).toBeVisible();
+  await expect(uploaded.getByText('Уровень воды, см (датум файла)')).toBeVisible();
+  await uploaded.getByLabel('Гидропост из файла').selectOption('Усть-Куйга');
+  await expect(uploaded.getByText(/прогноз на 23.09.2025.*368/)).toBeVisible();
+  await uploaded.getByLabel('Показатель из файла').selectOption('depth');
+  await expect(uploaded.getByText('Глубина судового хода, см')).toBeVisible();
+  await expect(uploaded.getByText(/Сохранение глубины: прогноз на 23.09.2025.*165/)).toBeVisible();
+  expect(await page.locator('body').evaluate(body=>body.scrollWidth)).toBe(390);
+  await uploaded.getByRole('button',{name:'Вернуть исходные данные'}).click();
+  await expect(uploaded.getByLabel('Гидропост из файла')).toHaveCount(0);
+  await expect(page.getByLabel('Дата среза')).toBeVisible();
+});
+
+test('Stage 9.1 запускает MILP по сохранённым глубинам без ручного импорта',async({page,request})=>{
+  const auth=await getAuth(request,'lorp','dispatcher');
+  const other=await getAuth(request,'demo_river_b','dispatcher');
+  const writes:string[]=[];
+  page.on('request',req=>{if(req.method()==='POST') writes.push(new URL(req.url()).pathname);});
+  await page.goto('/');
+  await login(page,auth);
+  await nav(page,'Прогнозы').click();
+  const region=page.getByRole('region',{name:'Данные из файла'});
+  const picker=page.waitForEvent('filechooser');
+  await region.getByRole('button',{name:'Загрузить данные по воде'}).click();
+  const historical_hydrology=['Северный','Усть-Куйга'].flatMap(station=>
+    [170,160,150].map((fairway_depth_cm,index)=>({station,date:`2026-09-${20+index}`,fairway_depth_cm})));
+  await (await picker).setFiles({name:'deep-test.json',mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({historical_hydrology}))});
+  await expect(region.getByRole('option',{name:/deep-test.json/})).toHaveCount(1);
+  await nav(page,'Экономика').click();
+  await nav(page,'Прогнозы').click();
+  const saved=region.getByLabel('Сохранённый набор данных');
+  await saved.selectOption({label:await saved.getByRole('option',{name:/deep-test.json/}).textContent() ?? ''});
+  await region.getByLabel('Модель из файла').selectOption('local_drift');
+
+  const screen=region.getByRole('article',{name:'Корректировка по прогнозу'});
+  const replay=page.getByRole('region',{name:'Реплей глубины РЕЧ-22'});
+  const classRestrictions=replay.getByRole('table',{name:'Ограничения по бюллетеням не позже D'});
+  await expect(classRestrictions.getByRole('row').nth(1)).toContainText('2026-09-15');
+  await expect(replay).toContainText('Ограничение загрузки демо-судна с 2026-09-20 (модель).');
+  const replayRequest=page.waitForRequest(req=>
+    req.url().includes('/stage93/rolling-replay?')&&req.url().includes('decision_date=2026-09-21'));
+  await replay.getByLabel('Сегодня = дата D').press('ArrowRight');
+  await replayRequest;
+  await replay.getByLabel('Класс судна').selectOption('tz-empty');
+  await expect(replay).toContainText('Закрытие подтверждено с 2026-09-15 (по данным не позже D)');
+  await expect(screen.getByRole('button',{name:'Рассчитать ограничения'})).toBeDisabled();
+  await replay.getByLabel('Класс судна').selectOption('demo-main');
+  await screen.getByLabel('Транспортный сценарий').selectOption('multimodal');
+  await screen.getByLabel('Лёд в сценарии').selectOption('open_water');
+  await screen.getByRole('button',{name:'Рассчитать ограничения'}).click();
+  const table=screen.getByRole('table',{name:'Ограничения по выбранному прогнозу'});
+  await expect(table.getByRole('row',{name:/river/})).toContainText(/1\s*т/);
+  await region.getByLabel('Горизонт из файла').selectOption('1');
+  await screen.getByLabel('Транспортный сценарий').selectOption('multimodal');
+  await screen.getByLabel('Лёд в сценарии').selectOption('open_water');
+  await screen.getByRole('button',{name:'Рассчитать ограничения'}).click();
+  await expect(table.getByRole('row',{name:/river/})).toContainText(/0\s*т/);
+  await screen.getByLabel('Сравнительный статический режим (старое поведение)').check();
+  await screen.getByRole('button',{name:'Рассчитать ограничения'}).click();
+  await expect(table.getByRole('row',{name:/river/})).toContainText(/5\s*т/);
+  await screen.getByLabel('Лёд в сценарии').selectOption('freeze_up');
+  const savedResponse=page.waitForResponse(res=>res.url().endsWith('/stage91/prepare')&&res.status()===201);
+  await screen.getByRole('button',{name:'Рассчитать ограничения'}).click();
+  const snapshot=(await (await savedResponse).json()).snapshot_id as string;
+  await api(request,other,'/snapshots/'+snapshot,404);
+  const download=page.waitForEvent('download');
+  await screen.getByRole('button',{name:'Скачать снимок для MILP'}).click();
+  expect((await download).suggestedFilename()).toMatch(/yana-depth/);
+  await screen.getByRole('button',{name:'Запустить MILP по прогнозу'}).click();
+  await expect(screen.getByText('План проверен независимым симулятором.')).toBeVisible({timeout:18000});
+  await expect(screen.getByRole('region',{name:'Почему рекомендации'})).toContainText('Контрфакт');
+  await expect(screen.getByRole('table',{name:'Сравнение с первоначальным планом'})).toContainText(/55\s*200/);
+  await expect(screen.getByRole('table',{name:'Корректировки маршрутов'})).toContainText('road_transfer');
+  expect(writes.filter(path=>path.endsWith('/stage91/prepare'))).toHaveLength(4);
+  expect(writes.filter(path=>path.endsWith('/runs'))).toHaveLength(1);
+  expect(writes.filter(path=>path.endsWith('/snapshots'))).toHaveLength(0);
+  await expect(page.getByLabel('Сценарий коридора')).toHaveValue('early');
+});
+
+test('этап 9: прогноз Яны, модельный план и экономика доступны только профилю Яны',async({page,request})=>{
+  const auth=await getAuth(request,'lorp','dispatcher');
+  const other=await getAuth(request,'demo_river_b','dispatcher');
+  await api(request,other,'/stage9/trajectory',404);
+  await api(request,other,'/stage9/economics',404);
+  await api(request,other,'/stage9/multimodal-replay',404);
+  await page.goto('/');
+  await login(page,auth);
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole('button',{name:'Меню разделов'}).click();
+  await nav(page,'Прогнозы').click();
+  const archive=page.getByRole('region',{name:'Публичный архив Яны'});
+  await archive.getByLabel('Горизонт архива').selectOption('2');
+  await archive.getByLabel('Модель архива').selectOption('local_drift');
+  const trajectory=archive.getByRole('table',{name:'Прогноз по суткам'});
+  await expect(trajectory.getByRole('row')).toHaveCount(3);
+  await expect(trajectory).toContainText('434');
+  await archive.getByLabel('Показатель архива').selectOption('depth');
+  await expect(archive.getByText('К этой дате нет опубликованных промеров в архиве.')).toHaveCount(0);
+  await expect(archive.getByRole('table',{name:'Промеры глубины'})).toContainText('160');
+  await archive.getByLabel('Показатель архива').selectOption('ice');
+  await expect(archive.getByText(/Прогноз льда недоступен/)).toBeVisible();
+  expect(await page.locator('body').evaluate(body=>body.scrollWidth)).toBe(390);
+  await page.getByRole('button',{name:'Меню разделов'}).click();
+  await nav(page,'Сценарии').click();
+  await page.getByText('Яна 2026 · сравнение реки и автоперевозки',{exact:true}).click();
+  await expect(page.getByRole('table',{name:'Сравнение планов Яны'})).toContainText(/55\s*200/);
+  await page.getByRole('button',{name:'Меню разделов'}).click();
+  await nav(page,'Экономика').click();
+  await page.getByText('Пилот ЛОРП · 90 дней и 12 месяцев',{exact:true}).click();
+  const economics=page.getByRole('table',{name:'Эффект пилота и годового внедрения'});
+  await expect(economics).toContainText(/224\s*250/);
+  await page.getByLabel('Доля ожидаемого эффекта, %').fill('0');
+  await expect(economics).toContainText(/348\s*000/);
+});
+
 async function calculate(page:Page,request:APIRequestContext,auth:Auth,expected:[number,number,number]) {
   const start=Date.now();
   await page.getByRole('button',{name:'Запустить расчёт'}).click({clickCount:2,delay:5});
@@ -84,7 +218,7 @@ test('ЛОРП, карта, архивный прогноз, реальный р
   await capture(page,'02-map-yana');
   await nav(page,'Прогнозы').click();
   await page.getByLabel('Дата среза').fill('2026-09-21');
-  await page.getByLabel('Горизонт').selectOption('3');
+  await page.getByLabel('Горизонт',{exact:true}).selectOption('3');
   await expect(page.getByText('21.09.2026').first()).toBeVisible();
   await expect(page.getByText(/действующ|разрешен|допуск/i).first()).toBeVisible();
   await capture(page,'03-forecast-yana',true);
@@ -335,4 +469,135 @@ test('ответ запуска старого снимка не активир�
   expect((await response).status()).toBe(202);
   await expect(page.getByRole('button',{name:'Запустить расчёт'})).toBeEnabled();
   await expect(page.getByTestId('run-id')).toHaveCount(0);
+});
+
+test('импорт JSON проверяет файл, открывает новый снимок и не возвращает архивную версию',async({page,request})=>{
+  const dispatcher=await getAuth(request,'lorp','dispatcher');
+  const second=await getAuth(request,'demo_river_b','dispatcher');
+  const approver=await getAuth(request,'lorp','approver');
+  const early=await api(request,dispatcher,'/corridor/early');
+  const {payload}=await api(request,dispatcher,'/snapshots/'+early.snapshot_id);
+  let uploads=0;
+  page.on('request',req=>{if(req.method()==='POST'&&new URL(req.url()).pathname.endsWith('/snapshots')) uploads++;});
+  await page.goto('/');
+  await login(page,dispatcher);
+  await nav(page,'Сценарии').click();
+  const open=page.getByRole('button',{name:'Импортировать снимок'});
+  const dialog=page.getByRole('dialog',{name:'Импортировать снимок'});
+  const file=dialog.getByLabel('Файл JSON');
+  const upload=dialog.getByRole('button',{name:'Загрузить JSON'});
+  const choose=(value:string|Buffer)=>file.setInputFiles({name:'snapshot.json',mimeType:'application/json',buffer:Buffer.from(value)});
+  const make=(version:string)=>JSON.stringify({...payload,problem:{...payload.problem,version}});
+
+  await open.click();
+  await choose(Buffer.alloc(512*1024+1,32));
+  await expect(dialog.getByRole('alert')).toContainText('Файл больше 512 КиБ');
+  await choose('{');
+  await expect(dialog.getByRole('alert')).toContainText('Не удалось прочитать JSON');
+  await choose('{}');
+  await expect(dialog.getByRole('alert')).toContainText('Нужен снимок zavoz.snapshot.v1');
+  await expect(upload).toBeDisabled();
+  expect(uploads).toBe(0);
+
+  await choose(JSON.stringify({...payload,problem:{...payload.problem,version:'broken-browser',scenarios:null}}));
+  await expect(upload).toBeEnabled();
+  await upload.click();
+  await expect(dialog.getByRole('alert')).toContainText('Сервер отклонил снимок');
+  await expect(page.getByLabel('Сценарий коридора')).toHaveValue('early');
+
+  await choose(make('ui-import-first'));
+  await expect(dialog.getByText(/Версия ui-import-first/)).toBeVisible();
+  await upload.click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByLabel('Сценарий коридора')).toHaveValue('imported');
+  const first=await api(request,dispatcher,'/corridor/imported');
+  expect((await api(request,dispatcher,'/snapshots/'+first.snapshot_id)).version).toBe('ui-import-first');
+
+  await open.click();
+  await choose(make('ui-import-second'));
+  await upload.click();
+  await expect(dialog).toHaveCount(0);
+  const current=await api(request,dispatcher,'/corridor/imported');
+  expect(current.snapshot_id).not.toBe(first.snapshot_id);
+  await open.click();
+  await choose(make('ui-import-first'));
+  await upload.click();
+  await expect(dialog).toHaveCount(0);
+  await expect(page.getByRole('status').filter({hasText:'Снимок сохранён в истории'})).toBeVisible();
+  expect((await api(request,dispatcher,'/corridor/imported')).snapshot_id).toBe(current.snapshot_id);
+  expect(uploads).toBe(4);
+  await calculate(page,request,dispatcher,[40,0,316000]);
+
+  await page.getByRole('button',{name:'Сменить токен'}).click();
+  await login(page,approver);
+  await nav(page,'Сценарии').click();
+  await expect(open).toHaveCount(0);
+  await page.getByRole('button',{name:'Сменить токен'}).click();
+  await login(page,second);
+  await nav(page,'Сценарии').click();
+  await expect(open).toHaveCount(0);
+});
+
+test('импорт CSV скачивает шаблон и обновляет данные текущего сценария',async({page,request})=>{
+  const dispatcher=await getAuth(request,'lorp','dispatcher');
+  const early=await api(request,dispatcher,'/corridor/early');
+  const {payload:base}=await api(request,dispatcher,'/snapshots/'+early.snapshot_id);
+  await page.goto('/');
+  await login(page,dispatcher);
+  await nav(page,'Сценарии').click();
+  await page.getByRole('button',{name:'Импортировать снимок'}).click();
+  const dialog=page.getByRole('dialog',{name:'Импортировать снимок'});
+  const downloadEvent=page.waitForEvent('download');
+  await dialog.getByRole('button',{name:'Скачать шаблон CSV'}).click();
+  const download=await downloadEvent;
+  expect(download.suggestedFilename()).toBe('snapshot-stocks.csv');
+  expect(await readFile((await download.path())!,'utf8')).toContain('"ust-kuiga"');
+  const input=dialog.getByLabel('Файл JSON или CSV');
+  await input.setInputFiles({name:'stocks.csv',mimeType:'text/csv',
+    buffer:Buffer.from('site_id,stock_t\nunknown,25')});
+  await expect(dialog.getByRole('alert')).toContainText('неизвестный site_id');
+  await input.setInputFiles({name:'stocks.csv',mimeType:'text/csv',
+    buffer:Buffer.from('site_id;stock_t;demand_t_per_day\nust-kuiga;25;6')});
+  await expect(dialog.getByText(/Новая норма расхода применяется во всех ветвях/)).toBeVisible();
+  await dialog.getByRole('button',{name:'Загрузить CSV'}).click();
+  await expect(page.getByLabel('Сценарий коридора')).toHaveValue('imported');
+  const active=await api(request,dispatcher,'/corridor/imported');
+  const {payload}=await api(request,dispatcher,'/snapshots/'+active.snapshot_id);
+  expect(payload.problem.sites.find((site:{id:string})=>site.id==='ust-kuiga')).toMatchObject({
+    stock:25,demand:Array(base.problem.days).fill(6),
+  });
+  expect(payload.problem.legs).toEqual(base.problem.legs);
+  expect(payload.problem.routes).toEqual(base.problem.routes);
+  expect(payload.problem.scenarios.every((branch:{demand?:Record<string,unknown>})=>!branch.demand?.['ust-kuiga'])).toBe(true);
+});
+
+// Synthetic temperature sensitivity, not a validated ice forecast.
+test('Stage 9.2: температурный сценарий из сохранённого файла меняет MILP',async({page,request})=>{
+  await page.goto('/');
+  await login(page,await getAuth(request,'lorp','dispatcher'));
+  await nav(page,'Прогнозы').click();
+  const region=page.getByRole('region',{name:'Данные из файла'});
+  const picker=page.waitForEvent('filechooser');
+  await region.getByRole('button',{name:'Загрузить данные по воде'}).click();
+  const historical_hydrology=['Северный','Усть-Куйга'].flatMap(station=>Array.from({length:14},(_,i)=>({
+    station,date:`2026-09-${String(i+9).padStart(2,'0')}`,fairway_depth_cm:180,
+    air_temperature_c:i>=12?-4:2,ice_state:i===13?'open_water':null,
+  })));
+  await (await picker).setFiles({name:'synthetic-ice.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({historical_hydrology}))});
+  await expect(region.getByRole('option',{name:/synthetic-ice.json/})).toHaveCount(1);
+  await nav(page,'Экономика').click(); await nav(page,'Прогнозы').click();
+  const saved=region.getByLabel('Сохранённый набор данных');
+  await saved.selectOption({label:await saved.getByRole('option',{name:/synthetic-ice.json/}).textContent()??''});
+  const screen=region.getByRole('article',{name:'Корректировка по прогнозу'});
+  await screen.getByLabel('Транспортный сценарий').selectOption('multimodal');
+  await screen.getByLabel('Лёд в сценарии').selectOption('temperature_scenario');
+  await screen.getByRole('button',{name:'Рассчитать ограничения'}).click();
+  await expect(screen.getByRole('table',{name:'Температурный сценарий льда'})).toContainText('Ледостав');
+  await expect(screen.getByRole('table',{name:'Ограничения по выбранному прогнозу'}).getByRole('row',{name:/river/})).toContainText('Лёд вне допуска судна');
+  await screen.getByRole('button',{name:'Запустить MILP по прогнозу'}).click();
+  await expect(screen.getByText('План проверен независимым симулятором.')).toBeVisible({timeout:18000});
+  await expect(screen.getByRole('table',{name:'Сравнение с первоначальным планом'})).toContainText(/55\s*200/);
+  await screen.getByLabel('Автомобильное плечо (модельное допущение)').selectOption('closed');
+  await screen.getByRole('button',{name:'Рассчитать ограничения'}).click();
+  await expect(screen.getByRole('table',{name:'Ограничения по выбранному прогнозу'}).getByRole('row',{name:/^road/})).toContainText(/0\s*т/);
 });
