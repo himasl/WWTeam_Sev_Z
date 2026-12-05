@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "organization_id": "demo_river_b",
+  "corridor_id": "fictional-river-b",
+  "configuration_version": "demo-b-v1",
+  "organization_label": "Вымышленный перевозчик Б",
+  "corridor_label": "Макет · Узел Б — Пункт Б1 — Пункт Б2",
+  "timezone": "Asia/Irkutsk",
+  "provenance": "SYNTHETIC",
+  "receiver_ids": [
+    "b1",
+    "b2"
+  ],
+  "vessels": [
+    {
+      "id": "demo-main",
+      "cargo": [
+        "diesel"
+      ],
+      "capacity_t": 10,
+      "min_loaded_draft_cm": 108
+    },
+    {
+      "id": "b-reserve",
+      "cargo": [
+        "diesel"
+      ],
+      "capacity_t": 8,
+      "min_loaded_draft_cm": 77
+    },
+    {
+      "id": "b-feeder",
+      "cargo": [
+        "diesel"
+      ],
+      "capacity_t": 6,
+      "min_loaded_draft_cm": 92
+    }
+  ],
+  "allowed_actions": [
+    "internal",
+    "requires_consent"
+  ],
+  "stations": [
+    {
+      "station_id": "demo-gauge",
+      "source_id": "shared-synthetic",
+      "label": "demo-gauge",
+      "reach_ids": [
+        "reach-b1"
+      ],
+      "unit": "cm",
+      "vertical_datum": "demo-gauge-datum",
+      "visibility": "public",
+      "provenance": "SYNTHETIC",
+      "observations": "demo-gauge.json"
+    },
+    {
+      "station_id": "private-gauge",
+      "source_id": "demo-private",
+      "label": "private-gauge",
+      "reach_ids": [
+        "reach-b2"
+      ],
+      "unit": "cm",
+      "vertical_datum": "private-gauge-datum",
+      "visibility": "private",
+      "provenance": "SYNTHETIC",
+      "observations": "private-gauge.json",
+      "models": [
+        "private-ridge-h1.json"
+      ]
+    },
+    {
+      "station_id": "no-gauge-data",
+      "source_id": "synthetic-unobserved",
+      "label": "no-gauge-data",
+      "reach_ids": [
+        "reach-b2"
+      ],
+      "unit": "cm",
+      "vertical_datum": "no-gauge-data-datum",
+      "visibility": "private",
+      "provenance": "SYNTHETIC",
+      "observations": null
+    }
+  ],
+  "economics": {
+    "cautious": {
+      "before": {
+        "period_days": 30,
+        "avoidable_expense_pool_rub": 0,
+        "avoided_fraction": 0,
+        "available_extra_capacity_t": 0,
+        "paying_demand_t": 0,
+        "margin_per_t_rub": 0,
+        "additional_opex_rub": 0,
+        "implementation_rub": 0,
+        "recurring_cost_rub": 0
+      },
+      "pilot": {
+        "period_days": 30,
+        "avoidable_expense_pool_rub": 6000,
+        "avoided_fraction": 0.1,
+        "available_extra_capacity_t": 4,
+        "paying_demand_t": 0,
+        "margin_per_t_rub": 350,
+        "additional_opex_rub": 400,
+        "implementation_rub": 2000,
+        "recurring_cost_rub": 300
+      },
+      "scale": {
+        "period_days": 30,
+        "avoidable_expense_pool_rub": 10000,
+        "avoided_fraction": 0.15,
+        "available_extra_capacity_t": 5,
+        "paying_demand_t": 0,
+        "margin_per_t_rub": 350,
+        "additional_opex_rub": 500,
+        "implementation_rub": 3000,
+        "recurring_cost_rub": 550
+      }
+    },
+    "base": {
+      "before": {
+        "period_days": 30,
+        "avoidable_expense_pool_rub": 0,
+        "avoided_fraction": 0,
+        "available_extra_capacity_t": 0,
+        "paying_demand_t": 0,
+        "margin_per_t_rub": 0,
+        "additional_opex_rub": 0,
+        "implementation_rub": 0,
+        "recurring_cost_rub": 0
+      },
+      "pilot": {
+        "period_days": 30,
+        "avoidable_expense_pool_rub": 6000,
+        "avoided_fraction": 0.2,
+        "available_extra_capacity_t": 4,
+        "paying_demand_t": 2,
+        "margin_per_t_rub": 350,
+        "additional_opex_rub": 400,
+        "implementation_rub": 2000,
+        "recurring_cost_rub": 300
+      },
+      "scale": {
+        "period_days": 30,
+        "avoidable_expense_pool_rub": 10000,
+        "avoided_fraction": 0.2,
+        "available_extra_capacity_t": 5,
+        "paying_demand_t": 4,
+        "margin_per_t_rub": 350,
+        "additional_opex_rub": 500,
+        "implementation_rub": 3000,
+        "recurring_cost_rub": 550
+      }
+    }
+  }
+}

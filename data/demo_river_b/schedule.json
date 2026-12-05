@@ -1,0 +1,123 @@
+{
+  "schema": "zavoz.corridor.v1",
+  "version": "demo-b-v1",
+  "anchor": "2027-07-02T00:00:00+08:00",
+  "days": 6,
+  "units": "t,RUB,cm,km,event_tick",
+  "cargo": "diesel",
+  "priority_category": 1,
+  "priority_provenance": {
+    "source": "synthetic-b",
+    "status": "SYNTHETIC",
+    "observed": "2027-07-02"
+  },
+  "resources_t": {
+    "advance-tonnes": 8
+  },
+  "horizon_budget_rub": 40000,
+  "assumed_speed_ceiling_kmh": {
+    "river": 11
+  },
+  "speed_ceiling_provenance": {
+    "source": "synthetic-b",
+    "status": "SYNTHETIC",
+    "observed": "2027-07-02"
+  },
+  "lot": {
+    "id": "demo-diesel",
+    "node": "b-hub",
+    "ready": "2027-07-03T00:00:00+08:00",
+    "tonnes": 14,
+    "sunk_rub": 0,
+    "completed": [],
+    "provenance": {
+      "source": "synthetic-b",
+      "status": "SYNTHETIC",
+      "observed": "2027-07-02"
+    },
+    "published_at": "2027-07-02T00:00:00+08:00"
+  },
+  "slots": [
+    {
+      "id": "regular-lower",
+      "edge": "reach-b1",
+      "book_by": "2027-07-03T00:00:00+08:00",
+      "depart": "2027-07-03T12:00:00+08:00",
+      "arrive": "2027-07-04T00:00:00+08:00",
+      "capacity_t": 10,
+      "tariff_rub_per_t": 850,
+      "vehicle": "demo-main",
+      "cargo": [
+        "diesel"
+      ],
+      "draft_cm": 108,
+      "limit_cm": 121,
+      "primary": true,
+      "status": "confirmed",
+      "approval": "internal",
+      "season_start": "2027-07-02",
+      "season_end": "2027-07-07",
+      "provenance": {
+        "source": "synthetic-b",
+        "status": "SYNTHETIC",
+        "observed": "2027-07-02"
+      },
+      "resource": null,
+      "published_at": "2027-07-02T00:00:00+08:00"
+    },
+    {
+      "id": "b-relief",
+      "edge": "reach-b1",
+      "book_by": "2027-07-03T00:00:00+08:00",
+      "depart": "2027-07-03T12:00:00+08:00",
+      "arrive": "2027-07-04T00:00:00+08:00",
+      "capacity_t": 8,
+      "tariff_rub_per_t": 1180,
+      "vehicle": "b-reserve",
+      "cargo": [
+        "diesel"
+      ],
+      "draft_cm": 77,
+      "limit_cm": 121,
+      "primary": false,
+      "status": "confirmed",
+      "approval": "requires_consent",
+      "season_start": "2027-07-02",
+      "season_end": "2027-07-07",
+      "provenance": {
+        "source": "synthetic-b",
+        "status": "SYNTHETIC",
+        "observed": "2027-07-02"
+      },
+      "resource": "advance-tonnes",
+      "published_at": "2027-07-02T00:00:00+08:00"
+    },
+    {
+      "id": "b-feeder",
+      "edge": "reach-b2",
+      "book_by": "2027-07-03T00:00:00+08:00",
+      "depart": "2027-07-03T12:00:00+08:00",
+      "arrive": "2027-07-04T00:00:00+08:00",
+      "capacity_t": 6,
+      "tariff_rub_per_t": 630,
+      "vehicle": "b-feeder",
+      "cargo": [
+        "diesel"
+      ],
+      "draft_cm": 92,
+      "limit_cm": 113,
+      "primary": true,
+      "status": "confirmed",
+      "approval": "internal",
+      "season_start": "2027-07-02",
+      "season_end": "2027-07-07",
+      "provenance": {
+        "source": "synthetic-b",
+        "status": "SYNTHETIC",
+        "observed": "2027-07-02"
+      },
+      "resource": null,
+      "published_at": "2027-07-02T00:00:00+08:00"
+    }
+  ]
+}

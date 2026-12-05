@@ -1,0 +1,30 @@
+{
+  "tests": 100,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "passed": 100,
+  "seconds": 12.314,
+  "setup": "previous verified stage4 virtualenv",
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "package_versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "fastapi": "0.121.3",
+    "pytest": "8.4.2",
+    "hypothesis": "6.140.2",
+    "uvicorn": "0.38.0"
+  },
+  "research_versions": {
+    "scikit-learn": "1.6.1",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "baseline_passed": 91,
+  "hypothesis_tests": [
+    "test_no_path_can_skip_transfer_dwell",
+    "test_milp_agrees_with_exhaustive_simulation_and_capacity_expansion"
+  ]
+}

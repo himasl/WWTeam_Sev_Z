@@ -1,0 +1,215 @@
+{
+  "schema": "zavoz.stage7.final-verification.v1",
+  "date": "2026-12-05",
+  "baseline": {
+    "file": "zavoz-stage6.zip",
+    "sha256": "4b1cff9d3712b9793dfbd4ea25dfa0ec4566f89b59bed3b5b9d9459c1f5686ae",
+    "files": 238,
+    "requirements_originals_available": false,
+    "originals_search_archive_entries": 1444,
+    "counts": {
+      "pytest": {
+        "passed": 161,
+        "failed": 0,
+        "skipped": 0,
+        "test_seconds": 51.03
+      },
+      "client": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "chromium": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "exit_zero": [
+      "pytest",
+      "npm-ci",
+      "typecheck",
+      "lint",
+      "build",
+      "client",
+      "chromium",
+      "legacy-multicarrier",
+      "legacy-service",
+      "legacy-upgrade"
+    ],
+    "logs": "artifacts/stage7/checks/baseline-*"
+  },
+  "final": {
+    "counts": {
+      "pytest": {
+        "passed": 189,
+        "failed": 0,
+        "skipped": 0,
+        "test_seconds": 46.01
+      },
+      "client": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "chromium": {
+        "passed": 14,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    "commands": [
+      {
+        "id": "pytest",
+        "directory": ".",
+        "command": "python -m pytest -q",
+        "exit_code": 0,
+        "wall_seconds": 46.959,
+        "stdout": "artifacts/stage7/checks/pytest.log"
+      },
+      {
+        "id": "priority-http",
+        "directory": ".",
+        "command": "python -m research.verify_stage7 --openapi PATH_TO_OPENAPI",
+        "exit_code": 0,
+        "wall_seconds": 7.389,
+        "stdout": "artifacts/stage7/checks/priority-http.json",
+        "stderr": "artifacts/stage7/checks/priority-http-stderr.log"
+      },
+      {
+        "id": "legacy-multicarrier",
+        "directory": ".",
+        "command": "python -m research.verify_multicarrier",
+        "exit_code": 0,
+        "wall_seconds": 16.575,
+        "stdout": "artifacts/stage7/checks/legacy-multicarrier.json",
+        "stderr": "artifacts/stage7/checks/legacy-multicarrier-stderr.log"
+      },
+      {
+        "id": "legacy-http",
+        "directory": ".",
+        "command": "python -m research.verify_service --stage5 --stage51",
+        "exit_code": 0,
+        "wall_seconds": 14.185,
+        "stdout": "artifacts/stage7/checks/legacy-http.json",
+        "stderr": "artifacts/stage7/checks/legacy-http-stderr.log"
+      },
+      {
+        "id": "legacy-upgrade",
+        "directory": ".",
+        "command": "python -m research.verify_legacy_upgrade --stage51-root PATH_TO_STAGE51",
+        "exit_code": 0,
+        "wall_seconds": 9.917,
+        "stdout": "artifacts/stage7/checks/legacy-upgrade.json"
+      },
+      {
+        "id": "npm-ci",
+        "directory": "frontend",
+        "command": "npm --cache PATH_TO_NPM_CACHE ci --offline --no-audit --no-fund",
+        "exit_code": 0,
+        "wall_seconds": 6.408,
+        "stdout": "artifacts/stage7/checks/npm-ci.log",
+        "stderr": "artifacts/stage7/checks/npm-ci-stderr.log"
+      },
+      {
+        "id": "api-types",
+        "directory": "frontend",
+        "command": "npm run api:types",
+        "exit_code": 0,
+        "wall_seconds": 1.041,
+        "stdout": "artifacts/stage7/checks/api-types.log",
+        "stderr": "artifacts/stage7/checks/api-types-stderr.log"
+      },
+      {
+        "id": "typecheck",
+        "directory": "frontend",
+        "command": "npm run typecheck",
+        "exit_code": 0,
+        "wall_seconds": 6.722,
+        "stdout": "artifacts/stage7/checks/typecheck.log",
+        "stderr": "artifacts/stage7/checks/typecheck-stderr.log"
+      },
+      {
+        "id": "lint",
+        "directory": "frontend",
+        "command": "npm run lint",
+        "exit_code": 0,
+        "wall_seconds": 2.474,
+        "stdout": "artifacts/stage7/checks/lint.log",
+        "stderr": "artifacts/stage7/checks/lint-stderr.log"
+      },
+      {
+        "id": "client-tests",
+        "directory": "frontend",
+        "command": "npm test",
+        "exit_code": 0,
+        "wall_seconds": 1.097,
+        "stdout": "artifacts/stage7/checks/client-tests.log",
+        "stderr": "artifacts/stage7/checks/client-tests-stderr.log"
+      },
+      {
+        "id": "build",
+        "directory": "frontend",
+        "command": "npm run build",
+        "exit_code": 0,
+        "wall_seconds": 16.428,
+        "stdout": "artifacts/stage7/checks/build.log",
+        "stderr": "artifacts/stage7/checks/build-stderr.log"
+      },
+      {
+        "id": "chromium",
+        "directory": "frontend",
+        "command": "npm run e2e -- --reporter=list",
+        "exit_code": 0,
+        "wall_seconds": 89.031,
+        "stdout": "artifacts/stage7/checks/chromium.log",
+        "stderr": "artifacts/stage7/checks/chromium-stderr.log"
+      }
+    ],
+    "new_openapi_operations": 7,
+    "openapi_operations": 48,
+    "sqlite_integrity": "ok",
+    "hypothesis_enabled": true,
+    "production_npm_advisories": 0,
+    "legacy_upgrade_target": "stage7",
+    "legacy_upgrade_note": "The new_code string in the reused verifier is the pre-existing report label. It ran with the Stage 7 executable source.",
+    "http_verify_and_approve_seconds": {
+      "lorp": 1.2217,
+      "demo_river_b": 1.2349
+    },
+    "size_check": {
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m research.stage7_size_check",
+      "exit_code": 0,
+      "runs": 15,
+      "report": "research/results_stage7/size-check.json"
+    },
+    "webkits": {
+      "attempt": "Playwright WebKit launch",
+      "test_status": "not_run",
+      "blocker": "missing system libraries",
+      "log": "artifacts/stage7/checks/webkit.log",
+      "safari_tested": false
+    }
+  },
+  "environment": {
+    "debian": "13.7",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "scipy": "1.15.3",
+    "highs": "1.8.0",
+    "fastapi": "0.121.3",
+    "pydantic": "2.12.4",
+    "uvicorn": "0.38.0",
+    "hypothesis": "6.140.2",
+    "pytest": "8.4.2",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "chromium": "156.0.8078.79",
+    "playwright": "1.61.0",
+    "cpu": "AMD EPYC 9V74 x86_64",
+    "visible_vcpu": 3,
+    "cpu_quota": 2,
+    "memory_ceiling_gib": 8,
+    "blas_threads": 1
+  }
+}

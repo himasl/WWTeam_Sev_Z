@@ -1,0 +1,70 @@
+[
+  {
+    "station_id": "Усть-Куйга",
+    "event": "breakup_start",
+    "status": "observed_selected_extreme",
+    "valid_time": "2003-06-04",
+    "available_at": "2022-12-31",
+    "available_at_basis": "conservative end of known publication year",
+    "source": "https://www.izvestiapgups.org/assets/pdf/03_2022.pdf#page=71",
+    "calibration_eligible": false
+  },
+  {
+    "station_id": "Усть-Куйга",
+    "event": "breakup_start",
+    "status": "observed_selected_extreme",
+    "valid_time": "2013-05-14",
+    "available_at": "2022-12-31",
+    "available_at_basis": "conservative end of known publication year",
+    "source": "https://www.izvestiapgups.org/assets/pdf/03_2022.pdf#page=71",
+    "calibration_eligible": false
+  },
+  {
+    "station_id": "Нижнеянск",
+    "event": "river_ice_breakup",
+    "status": "observed_reported",
+    "valid_time": "2022-06-06",
+    "available_at": "2022-06-07",
+    "source": "https://yakutia24.ru/news/obshchestvo/pavodok-2022-aktivnaya-faza-ledokhoda-na-lene-prokhodit-na-territorii-bulunskogo-rajona",
+    "calibration_eligible": false
+  },
+  {
+    "station_id": "Усть-Куйга",
+    "event": "river_ice_breakup",
+    "status": "published_external_forecast",
+    "valid_from": "2026-05-27",
+    "valid_time": "2026-05-28",
+    "available_at": "2026-05-26",
+    "source": "https://14.mchs.gov.ru/deyatelnost/press-centr/novosti/5763313",
+    "calibration_eligible": false
+  },
+  {
+    "station_id": "Усть-Куйга",
+    "event": "river_ice_breakup",
+    "status": "observed_reported",
+    "valid_time": "2026-05-26",
+    "available_at": "2026-05-27",
+    "source": "https://14.mchs.gov.ru/deyatelnost/press-centr/operativnaya-informaciya/svodka-chs-i-proisshestviy/5764080",
+    "calibration_eligible": false
+  },
+  {
+    "station_id": "Сайды — Усть-Куйга",
+    "event": "drifting_ice",
+    "status": "published_external_forecast",
+    "valid_from": "2026-10-01",
+    "valid_time": "2026-10-04",
+    "available_at": "2026-09-22",
+    "source": "https://14.mchs.gov.ru/deyatelnost/press-centr/operativnaya-informaciya/5830294",
+    "calibration_eligible": false
+  },
+  {
+    "station_id": "устье Яны у Нижнеянска",
+    "event": "stable_freeze_up",
+    "status": "observed_within_satellite_window",
+    "valid_from": "2026-10-11",
+    "valid_time": "2026-10-12",
+    "available_at": "2026-10-13",
+    "source": "https://www.meteorf.gov.ru/special/press/news/45313/",
+    "calibration_eligible": false
+  }
+]

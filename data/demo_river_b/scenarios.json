@@ -1,0 +1,91 @@
+{
+  "schema": "zavoz.scenarios.v1",
+  "cases": [
+    {
+      "id": "normal",
+      "as_of": "2027-07-03T00:00:00+08:00",
+      "reveal": "2027-07-03T00:00:00+08:00",
+      "assumptions": {
+        "source": "synthetic-b",
+        "status": "SYNTHETIC",
+        "observed": "2027-07-02"
+      },
+      "branches": [
+        {
+          "id": "open",
+          "probability": 1.0,
+          "signal": "open",
+          "conditions": {},
+          "probability_provenance": {
+            "source": "synthetic-b",
+            "status": "SYNTHETIC",
+            "observed": "2027-07-02"
+          },
+          "version": "demo-b-branches-v1"
+        }
+      ]
+    },
+    {
+      "id": "early",
+      "as_of": "2027-07-03T00:00:00+08:00",
+      "reveal": "2027-07-03T00:00:00+08:00",
+      "assumptions": {
+        "source": "synthetic-b",
+        "status": "SYNTHETIC",
+        "observed": "2027-07-02"
+      },
+      "branches": [
+        {
+          "id": "limited",
+          "probability": 1.0,
+          "signal": "limited",
+          "conditions": {
+            "regular-lower": {
+              "status": "closed"
+            }
+          },
+          "probability_provenance": {
+            "source": "synthetic-b",
+            "status": "SYNTHETIC",
+            "observed": "2027-07-02"
+          },
+          "version": "demo-b-branches-v1"
+        }
+      ]
+    },
+    {
+      "id": "no_resources",
+      "as_of": "2027-07-03T00:00:00+08:00",
+      "reveal": "2027-07-03T00:00:00+08:00",
+      "assumptions": {
+        "source": "synthetic-b",
+        "status": "SYNTHETIC",
+        "observed": "2027-07-02"
+      },
+      "branches": [
+        {
+          "id": "limited",
+          "probability": 1.0,
+          "signal": "limited",
+          "conditions": {
+            "regular-lower": {
+              "status": "closed"
+            },
+            "b-relief": {
+              "status": "closed"
+            },
+            "b-feeder": {
+              "status": "closed"
+            }
+          },
+          "probability_provenance": {
+            "source": "synthetic-b",
+            "status": "SYNTHETIC",
+            "observed": "2027-07-02"
+          },
+          "version": "demo-b-branches-v1"
+        }
+      ]
+    }
+  ]
+}

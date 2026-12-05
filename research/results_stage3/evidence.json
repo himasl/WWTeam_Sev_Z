@@ -1,0 +1,1138 @@
+{
+  "schema": "zavoz.yana-experiment.v1",
+  "source_digest": "b7e470a2504075de32125a0c3e174d6f73ac180799d504f346fbb3fa125b4c6b",
+  "cases": {
+    "normal": {
+      "status": "optimal",
+      "verified": "passed",
+      "slot_exclusions": {
+        "unconfirmed-upper": "availability_unconfirmed"
+      },
+      "candidate_count": 9,
+      "window": {
+        "status": "verified",
+        "latest": 12,
+        "remaining": 9,
+        "service_limit": [
+          0.0,
+          0.0
+        ],
+        "latest_calendar": "2027-07-16T00:00:00+10:00",
+        "conditional_on_approved_slots": true,
+        "operationally_authorized": false,
+        "assumed_consent": []
+      },
+      "changes": [],
+      "timing_seconds": {
+        "load_validate": 0.000468792044557631,
+        "generate_normalize": 0.00016987498383969069,
+        "all_policies_independent_replay_window_report": 0.01416174997575581,
+        "pipeline_total": 0.014800459030084312
+      },
+      "policies": {
+        "fixed": {
+          "shortage": 0.0,
+          "cost": 204000.0,
+          "probability": 0.0,
+          "worst": 0.0
+        },
+        "reactive": {
+          "shortage": 0.0,
+          "cost": 204000.0,
+          "probability": 0.0,
+          "worst": 0.0
+        },
+        "stock": {
+          "shortage": 0.0,
+          "cost": 204000.0,
+          "probability": 0.0,
+          "worst": 0.0
+        },
+        "strong": {
+          "shortage": 0.0,
+          "cost": 204000.0,
+          "probability": 0.0,
+          "worst": 0.0
+        },
+        "milp": {
+          "shortage": 0.0,
+          "cost": 204000.0,
+          "probability": 0.0,
+          "worst": 0.0
+        }
+      }
+    },
+    "early": {
+      "status": "optimal",
+      "verified": "passed",
+      "slot_exclusions": {
+        "unconfirmed-upper": "availability_unconfirmed"
+      },
+      "candidate_count": 9,
+      "window": {
+        "status": "verified",
+        "latest": 6,
+        "remaining": 3,
+        "service_limit": [
+          0.0,
+          0.0
+        ],
+        "latest_calendar": "2027-07-14T00:00:00+10:00",
+        "conditional_on_approved_slots": true,
+        "operationally_authorized": false,
+        "assumed_consent": [
+          "demo-diesel:early-lower/early-upper",
+          "demo-diesel:regular-lower/late-upper"
+        ]
+      },
+      "changes": [
+        {
+          "scenario": "closed",
+          "route": "demo-diesel:early-lower/early-upper",
+          "before_t": 0,
+          "after_t": 14,
+          "future_legs": [
+            "early-lower",
+            "early-upper"
+          ],
+          "approval": "requires_consent",
+          "book_tick": 6,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 18,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-reserve",
+            "demo-reserve"
+          ],
+          "scenario_arrival_tick": 18,
+          "explanation": {
+            "type": "isolated_reversal_holding_other_orders_fixed",
+            "expected_shortage_without_change_t": 6.0,
+            "expected_shortage_with_change_t": 0.0,
+            "target_penalty_without_change": 14.0,
+            "target_penalty_with_change": 0.0,
+            "expected_cost_without_change_rub": 148000.0,
+            "expected_cost_with_change_rub": 316000.0
+          }
+        },
+        {
+          "scenario": "closed",
+          "route": "demo-diesel:regular-lower/late-upper",
+          "before_t": 0,
+          "after_t": 8,
+          "future_legs": [
+            "regular-lower",
+            "late-upper"
+          ],
+          "approval": "requires_consent",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 24,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-late"
+          ],
+          "scenario_arrival_tick": 24,
+          "explanation": {
+            "type": "isolated_reversal_holding_other_orders_fixed",
+            "expected_shortage_without_change_t": 0.0,
+            "expected_shortage_with_change_t": 0.0,
+            "target_penalty_without_change": 8.0,
+            "target_penalty_with_change": 0.0,
+            "expected_cost_without_change_rub": 240000.0,
+            "expected_cost_with_change_rub": 316000.0
+          }
+        },
+        {
+          "scenario": "closed",
+          "route": "demo-diesel:regular-lower/regular-upper",
+          "before_t": 22,
+          "after_t": 0,
+          "future_legs": [
+            "regular-lower",
+            "regular-upper"
+          ],
+          "approval": "internal",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 21,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-main"
+          ],
+          "explanation": {
+            "type": "scenario_route_unavailable"
+          }
+        }
+      ],
+      "timing_seconds": {
+        "load_validate": 0.000494459003675729,
+        "generate_normalize": 0.00016250001499429345,
+        "all_policies_independent_replay_window_report": 0.01850004098378122,
+        "pipeline_total": 0.01915708399610594
+      },
+      "policies": {
+        "fixed": {
+          "shortage": 14.0,
+          "cost": 72000.0,
+          "probability": 1.0,
+          "worst": 0.3111111111111111
+        },
+        "reactive": {
+          "shortage": 0.0,
+          "cost": 326000.0,
+          "probability": 0.0,
+          "worst": 0.0
+        },
+        "stock": {
+          "shortage": 0.0,
+          "cost": 326000.0,
+          "probability": 0.0,
+          "worst": 0.0
+        },
+        "strong": {
+          "shortage": 0.0,
+          "cost": 326000.0,
+          "probability": 0.0,
+          "worst": 0.0
+        },
+        "milp": {
+          "shortage": 0.0,
+          "cost": 316000.0,
+          "probability": 0.0,
+          "worst": 0.0
+        }
+      }
+    },
+    "late": {
+      "status": "optimal",
+      "verified": "passed",
+      "slot_exclusions": {
+        "early-lower": "booking_closed",
+        "early-upper": "booking_closed",
+        "unconfirmed-upper": "booking_closed"
+      },
+      "candidate_count": 5,
+      "window": {
+        "status": "no_zero_shortage_plan",
+        "latest": null,
+        "remaining": null
+      },
+      "changes": [
+        {
+          "scenario": "closed",
+          "route": "demo-diesel:regular-lower/late-upper",
+          "before_t": 0,
+          "after_t": 8,
+          "future_legs": [
+            "regular-lower",
+            "late-upper"
+          ],
+          "approval": "requires_consent",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 24,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-late"
+          ],
+          "scenario_arrival_tick": 24,
+          "explanation": {
+            "type": "isolated_reversal_holding_other_orders_fixed",
+            "expected_shortage_without_change_t": 14.0,
+            "expected_shortage_with_change_t": 6.0,
+            "target_penalty_without_change": 22.0,
+            "target_penalty_with_change": 14.0,
+            "expected_cost_without_change_rub": 72000.0,
+            "expected_cost_with_change_rub": 148000.0
+          }
+        },
+        {
+          "scenario": "closed",
+          "route": "demo-diesel:regular-lower/regular-upper",
+          "before_t": 22,
+          "after_t": 0,
+          "future_legs": [
+            "regular-lower",
+            "regular-upper"
+          ],
+          "approval": "internal",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 21,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-main"
+          ],
+          "explanation": {
+            "type": "scenario_route_unavailable"
+          }
+        }
+      ],
+      "timing_seconds": {
+        "load_validate": 0.000503083982039243,
+        "generate_normalize": 0.00011558301048353314,
+        "all_policies_independent_replay_window_report": 0.005712791986297816,
+        "pipeline_total": 0.006331541982945055
+      },
+      "policies": {
+        "fixed": {
+          "shortage": 14.0,
+          "cost": 72000.0,
+          "probability": 1.0,
+          "worst": 0.4666666666666667
+        },
+        "reactive": {
+          "shortage": 6.0,
+          "cost": 148000.0,
+          "probability": 1.0,
+          "worst": 0.2
+        },
+        "stock": {
+          "shortage": 6.0,
+          "cost": 192000.0,
+          "probability": 1.0,
+          "worst": 0.2
+        },
+        "strong": {
+          "shortage": 6.0,
+          "cost": 148000.0,
+          "probability": 1.0,
+          "worst": 0.2
+        },
+        "milp": {
+          "shortage": 6.0,
+          "cost": 148000.0,
+          "probability": 1.0,
+          "worst": 0.2
+        }
+      }
+    },
+    "limited_reserve": {
+      "status": "optimal",
+      "verified": "passed",
+      "slot_exclusions": {
+        "unconfirmed-upper": "availability_unconfirmed"
+      },
+      "candidate_count": 9,
+      "window": {
+        "status": "no_zero_shortage_plan",
+        "latest": null,
+        "remaining": null
+      },
+      "changes": [
+        {
+          "scenario": "closed",
+          "route": "demo-diesel:early-lower/early-upper",
+          "before_t": 0,
+          "after_t": 6,
+          "future_legs": [
+            "early-lower",
+            "early-upper"
+          ],
+          "approval": "requires_consent",
+          "book_tick": 6,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 18,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-reserve",
+            "demo-reserve"
+          ],
+          "scenario_arrival_tick": 18,
+          "explanation": {
+            "type": "isolated_reversal_holding_other_orders_fixed",
+            "expected_shortage_without_change_t": 10.0,
+            "expected_shortage_with_change_t": 4.0,
+            "target_penalty_without_change": 18.0,
+            "target_penalty_with_change": 12.0,
+            "expected_cost_without_change_rub": 110000.0,
+            "expected_cost_with_change_rub": 182000.0
+          }
+        },
+        {
+          "scenario": "closed",
+          "route": "demo-diesel:regular-lower/late-upper",
+          "before_t": 0,
+          "after_t": 4,
+          "future_legs": [
+            "regular-lower",
+            "late-upper"
+          ],
+          "approval": "requires_consent",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 24,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-late"
+          ],
+          "scenario_arrival_tick": 24,
+          "explanation": {
+            "type": "isolated_reversal_holding_other_orders_fixed",
+            "expected_shortage_without_change_t": 8.0,
+            "expected_shortage_with_change_t": 4.0,
+            "target_penalty_without_change": 16.0,
+            "target_penalty_with_change": 12.0,
+            "expected_cost_without_change_rub": 144000.0,
+            "expected_cost_with_change_rub": 182000.0
+          }
+        },
+        {
+          "scenario": "closed",
+          "route": "demo-diesel:regular-lower/regular-upper",
+          "before_t": 22,
+          "after_t": 0,
+          "future_legs": [
+            "regular-lower",
+            "regular-upper"
+          ],
+          "approval": "internal",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 21,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-main"
+          ],
+          "explanation": {
+            "type": "scenario_route_unavailable"
+          }
+        }
+      ],
+      "timing_seconds": {
+        "load_validate": 0.0005340000498108566,
+        "generate_normalize": 0.0001651669736020267,
+        "all_policies_independent_replay_window_report": 0.010440249985549599,
+        "pipeline_total": 0.011139459034893662
+      },
+      "policies": {
+        "fixed": {
+          "shortage": 14.0,
+          "cost": 72000.0,
+          "probability": 1.0,
+          "worst": 0.3111111111111111
+        },
+        "reactive": {
+          "shortage": 4.0,
+          "cost": 182000.0,
+          "probability": 1.0,
+          "worst": 0.08888888888888889
+        },
+        "stock": {
+          "shortage": 4.0,
+          "cost": 195200.0,
+          "probability": 1.0,
+          "worst": 0.08888888888888889
+        },
+        "strong": {
+          "shortage": 4.0,
+          "cost": 182000.0,
+          "probability": 1.0,
+          "worst": 0.08888888888888889
+        },
+        "milp": {
+          "shortage": 4.0,
+          "cost": 182000.0,
+          "probability": 1.0,
+          "worst": 0.08888888888888889
+        }
+      }
+    },
+    "no_reserve": {
+      "status": "optimal",
+      "verified": "passed",
+      "slot_exclusions": {
+        "unconfirmed-upper": "availability_unconfirmed"
+      },
+      "candidate_count": 9,
+      "window": {
+        "status": "no_zero_shortage_plan",
+        "latest": null,
+        "remaining": null
+      },
+      "changes": [
+        {
+          "scenario": "closed",
+          "route": "demo-diesel:regular-lower/regular-upper",
+          "before_t": 22,
+          "after_t": 0,
+          "future_legs": [
+            "regular-lower",
+            "regular-upper"
+          ],
+          "approval": "internal",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 21,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-main"
+          ],
+          "explanation": {
+            "type": "scenario_route_unavailable"
+          }
+        }
+      ],
+      "timing_seconds": {
+        "load_validate": 0.0004776249988935888,
+        "generate_normalize": 0.0001272499794140458,
+        "all_policies_independent_replay_window_report": 0.006023792026098818,
+        "pipeline_total": 0.006628709030337632
+      },
+      "policies": {
+        "fixed": {
+          "shortage": 14.0,
+          "cost": 72000.0,
+          "probability": 1.0,
+          "worst": 0.3111111111111111
+        },
+        "reactive": {
+          "shortage": 14.0,
+          "cost": 72000.0,
+          "probability": 1.0,
+          "worst": 0.3111111111111111
+        },
+        "stock": {
+          "shortage": 14.0,
+          "cost": 72000.0,
+          "probability": 1.0,
+          "worst": 0.3111111111111111
+        },
+        "strong": {
+          "shortage": 14.0,
+          "cost": 72000.0,
+          "probability": 1.0,
+          "worst": 0.3111111111111111
+        },
+        "milp": {
+          "shortage": 14.0,
+          "cost": 72000.0,
+          "probability": 1.0,
+          "worst": 0.3111111111111111
+        }
+      }
+    },
+    "forecast_error": {
+      "status": "optimal",
+      "verified": "passed",
+      "slot_exclusions": {
+        "unconfirmed-upper": "availability_unconfirmed"
+      },
+      "candidate_count": 9,
+      "window": {
+        "status": "no_zero_shortage_plan",
+        "latest": null,
+        "remaining": null
+      },
+      "changes": [
+        {
+          "scenario": "cold_closed",
+          "route": "demo-diesel:early-lower/early-upper",
+          "before_t": 0,
+          "after_t": 6,
+          "future_legs": [
+            "early-lower",
+            "early-upper"
+          ],
+          "approval": "requires_consent",
+          "book_tick": 6,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 18,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-reserve",
+            "demo-reserve"
+          ],
+          "scenario_arrival_tick": 18,
+          "explanation": {
+            "type": "isolated_reversal_holding_other_orders_fixed",
+            "expected_shortage_without_change_t": 14.0,
+            "expected_shortage_with_change_t": 8.0,
+            "target_penalty_without_change": 14.0,
+            "target_penalty_with_change": 8.0,
+            "expected_cost_without_change_rub": 148000.0,
+            "expected_cost_with_change_rub": 220000.0
+          }
+        },
+        {
+          "scenario": "cold_closed",
+          "route": "demo-diesel:regular-lower/late-upper",
+          "before_t": 0,
+          "after_t": 8,
+          "future_legs": [
+            "regular-lower",
+            "late-upper"
+          ],
+          "approval": "requires_consent",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 24,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-late"
+          ],
+          "scenario_arrival_tick": 24,
+          "explanation": {
+            "type": "isolated_reversal_holding_other_orders_fixed",
+            "expected_shortage_without_change_t": 16.0,
+            "expected_shortage_with_change_t": 8.0,
+            "target_penalty_without_change": 16.0,
+            "target_penalty_with_change": 8.0,
+            "expected_cost_without_change_rub": 144000.0,
+            "expected_cost_with_change_rub": 220000.0
+          }
+        },
+        {
+          "scenario": "cold_closed",
+          "route": "demo-diesel:regular-lower/regular-upper",
+          "before_t": 22,
+          "after_t": 0,
+          "future_legs": [
+            "regular-lower",
+            "regular-upper"
+          ],
+          "approval": "internal",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 21,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-main"
+          ],
+          "explanation": {
+            "type": "scenario_route_unavailable"
+          }
+        }
+      ],
+      "timing_seconds": {
+        "load_validate": 0.0005215840064920485,
+        "generate_normalize": 0.00013316597323864698,
+        "all_policies_independent_replay_window_report": 0.011365042009856552,
+        "pipeline_total": 0.01201987499371171
+      },
+      "policies": {
+        "fixed": {
+          "shortage": 22.0,
+          "cost": 72000.0,
+          "probability": 1.0,
+          "worst": 0.41509433962264153
+        },
+        "reactive": {
+          "shortage": 8.0,
+          "cost": 220000.0,
+          "probability": 1.0,
+          "worst": 0.1509433962264151
+        },
+        "stock": {
+          "shortage": 8.0,
+          "cost": 246400.0,
+          "probability": 1.0,
+          "worst": 0.1509433962264151
+        },
+        "strong": {
+          "shortage": 8.0,
+          "cost": 220000.0,
+          "probability": 1.0,
+          "worst": 0.1509433962264151
+        },
+        "milp": {
+          "shortage": 8.0,
+          "cost": 220000.0,
+          "probability": 1.0,
+          "worst": 0.1509433962264151
+        }
+      }
+    },
+    "probabilistic": {
+      "status": "optimal",
+      "verified": "passed",
+      "slot_exclusions": {
+        "unconfirmed-upper": "availability_unconfirmed"
+      },
+      "candidate_count": 9,
+      "window": {
+        "status": "no_zero_shortage_plan",
+        "latest": null,
+        "remaining": null
+      },
+      "changes": [
+        {
+          "scenario": "low_water",
+          "route": "demo-diesel:regular-lower/late-upper",
+          "before_t": 0,
+          "after_t": 8,
+          "future_legs": [
+            "regular-lower",
+            "late-upper"
+          ],
+          "approval": "requires_consent",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 24,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-late"
+          ],
+          "scenario_arrival_tick": 24,
+          "explanation": {
+            "type": "isolated_reversal_holding_other_orders_fixed",
+            "expected_shortage_without_change_t": 3.2,
+            "expected_shortage_with_change_t": 3.0,
+            "target_penalty_without_change": 4.800000000000001,
+            "target_penalty_with_change": 3.2,
+            "expected_cost_without_change_rub": 175200.0,
+            "expected_cost_with_change_rub": 190400.0
+          }
+        },
+        {
+          "scenario": "low_water",
+          "route": "demo-diesel:regular-lower/regular-upper",
+          "before_t": 22,
+          "after_t": 9,
+          "future_legs": [
+            "regular-lower",
+            "regular-upper"
+          ],
+          "approval": "internal",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 21,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-main"
+          ],
+          "scenario_arrival_tick": 24,
+          "explanation": {
+            "type": "isolated_reversal_infeasible",
+            "constraint": "overloaded leg regular-upper"
+          }
+        },
+        {
+          "scenario": "joint_stress",
+          "route": "demo-diesel:regular-lower/regular-upper",
+          "before_t": 22,
+          "after_t": 0,
+          "future_legs": [
+            "regular-lower",
+            "regular-upper"
+          ],
+          "approval": "internal",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 21,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-main"
+          ],
+          "explanation": {
+            "type": "scenario_route_unavailable"
+          }
+        }
+      ],
+      "timing_seconds": {
+        "load_validate": 0.0004812499973922968,
+        "generate_normalize": 0.0001390419784002006,
+        "all_policies_independent_replay_window_report": 0.026184083020780236,
+        "pipeline_total": 0.02680445899022743
+      },
+      "policies": {
+        "fixed": {
+          "shortage": 3.2,
+          "cost": 175200.0,
+          "probability": 0.30000000000000004,
+          "worst": 0.41509433962264153
+        },
+        "reactive": {
+          "shortage": 3.0,
+          "cost": 190400.0,
+          "probability": 0.30000000000000004,
+          "worst": 0.41509433962264153
+        },
+        "stock": {
+          "shortage": 3.0,
+          "cost": 199200.0,
+          "probability": 0.30000000000000004,
+          "worst": 0.41509433962264153
+        },
+        "strong": {
+          "shortage": 3.0,
+          "cost": 190400.0,
+          "probability": 0.30000000000000004,
+          "worst": 0.41509433962264153
+        },
+        "milp": {
+          "shortage": 3.0,
+          "cost": 190400.0,
+          "probability": 0.30000000000000004,
+          "worst": 0.41509433962264153
+        }
+      }
+    },
+    "stale": {
+      "status": "rejected",
+      "reason": "stale or future inventory snapshot for severny"
+    }
+  },
+  "budget_trials_per_case": 20,
+  "shared_budget": {
+    "early:0.005": {
+      "strong": {
+        "p50_s": 0.002211083483416587,
+        "p95_s": 0.0023057909565977752,
+        "score_examples": [
+          "(0.0, 0.0, 0.0, 326000.0, 44.0)"
+        ],
+        "success_count": 20,
+        "on_time_verified_count": 20,
+        "on_time_scores": [
+          "(0.0, 0.0, 0.0, 326000.0, 44.0)"
+        ],
+        "statuses": [
+          "heuristic"
+        ],
+        "max_overrun_s": 0
+      },
+      "milp": {
+        "p50_s": 0.0046929584932513535,
+        "p95_s": 0.004977834003511816,
+        "score_examples": [
+          "(0.0, 0.0, 0.0, 316000.0, 44.0)"
+        ],
+        "success_count": 20,
+        "on_time_verified_count": 19,
+        "on_time_scores": [
+          "(0.0, 0.0, 0.0, 316000.0, 44.0)"
+        ],
+        "statuses": [
+          "optimal"
+        ],
+        "max_overrun_s": 0.00018050004029646505
+      },
+      "hybrid": {
+        "p50_s": 0.005507521011168137,
+        "p95_s": 0.0055856669787317514,
+        "score_examples": [
+          "(0.0, 0.0, 0.0, 316000.0, 44.0)",
+          "(0.0, 0.0, 0.0, 373200.0, 68.0)"
+        ],
+        "success_count": 20,
+        "on_time_verified_count": 0,
+        "on_time_scores": [],
+        "statuses": [
+          "feasible"
+        ],
+        "max_overrun_s": 0.0006130419834516941
+      }
+    },
+    "early:0.03": {
+      "strong": {
+        "p50_s": 0.002199145528720692,
+        "p95_s": 0.0022449169773608446,
+        "score_examples": [
+          "(0.0, 0.0, 0.0, 326000.0, 44.0)"
+        ],
+        "success_count": 20,
+        "on_time_verified_count": 20,
+        "on_time_scores": [
+          "(0.0, 0.0, 0.0, 326000.0, 44.0)"
+        ],
+        "statuses": [
+          "heuristic"
+        ],
+        "max_overrun_s": 0
+      },
+      "milp": {
+        "p50_s": 0.004656437988160178,
+        "p95_s": 0.00503075000597164,
+        "score_examples": [
+          "(0.0, 0.0, 0.0, 316000.0, 44.0)"
+        ],
+        "success_count": 20,
+        "on_time_verified_count": 20,
+        "on_time_scores": [
+          "(0.0, 0.0, 0.0, 316000.0, 44.0)"
+        ],
+        "statuses": [
+          "optimal"
+        ],
+        "max_overrun_s": 0
+      },
+      "hybrid": {
+        "p50_s": 0.006803708529332653,
+        "p95_s": 0.007122416980564594,
+        "score_examples": [
+          "(0.0, 0.0, 0.0, 316000.0, 44.0)"
+        ],
+        "success_count": 20,
+        "on_time_verified_count": 20,
+        "on_time_scores": [
+          "(0.0, 0.0, 0.0, 316000.0, 44.0)"
+        ],
+        "statuses": [
+          "optimal"
+        ],
+        "max_overrun_s": 0
+      }
+    },
+    "probabilistic:0.005": {
+      "strong": {
+        "p50_s": 0.005281291494611651,
+        "p95_s": 0.0053262910223566,
+        "score_examples": [
+          "(0.41509433962264153, 3.0, 3.2, 190400.0, 6.4)"
+        ],
+        "success_count": 20,
+        "on_time_verified_count": 0,
+        "on_time_scores": [],
+        "statuses": [
+          "heuristic"
+        ],
+        "max_overrun_s": 0.00033083302434533824
+      },
+      "milp": {
+        "p50_s": 0.005542875005630776,
+        "p95_s": 0.00570983299985528,
+        "score_examples": [
+          "(0.41509433962264153, 3.0, 3.2, 249800.0, 42.400000000000006)"
+        ],
+        "success_count": 20,
+        "on_time_verified_count": 0,
+        "on_time_scores": [],
+        "statuses": [
+          "feasible"
+        ],
+        "max_overrun_s": 0.0008280410012230276
+      },
+      "hybrid": {
+        "p50_s": 0.005920145980780944,
+        "p95_s": 0.006080624996684492,
+        "score_examples": [
+          "(0.41509433962264153, 3.0, 13.2, 181000.0, 43.6)"
+        ],
+        "success_count": 20,
+        "on_time_verified_count": 0,
+        "on_time_scores": [],
+        "statuses": [
+          "feasible"
+        ],
+        "max_overrun_s": 0.0010892080073244869
+      }
+    },
+    "probabilistic:0.03": {
+      "strong": {
+        "p50_s": 0.006069291499443352,
+        "p95_s": 0.006287082971539348,
+        "score_examples": [
+          "(0.41509433962264153, 3.0, 3.2, 190400.0, 6.4)"
+        ],
+        "success_count": 20,
+        "on_time_verified_count": 20,
+        "on_time_scores": [
+          "(0.41509433962264153, 3.0, 3.2, 190400.0, 6.4)"
+        ],
+        "statuses": [
+          "heuristic"
+        ],
+        "max_overrun_s": 0
+      },
+      "milp": {
+        "p50_s": 0.00928474951069802,
+        "p95_s": 0.00949533301172778,
+        "score_examples": [
+          "(0.41509433962264153, 3.0, 3.2, 190400.0, 6.4)"
+        ],
+        "success_count": 20,
+        "on_time_verified_count": 20,
+        "on_time_scores": [
+          "(0.41509433962264153, 3.0, 3.2, 190400.0, 6.4)"
+        ],
+        "statuses": [
+          "optimal"
+        ],
+        "max_overrun_s": 0
+      },
+      "hybrid": {
+        "p50_s": 0.015088791493326426,
+        "p95_s": 0.015841707994695753,
+        "score_examples": [
+          "(0.41509433962264153, 3.0, 3.2, 190400.0, 6.4)"
+        ],
+        "success_count": 20,
+        "on_time_verified_count": 20,
+        "on_time_scores": [
+          "(0.41509433962264153, 3.0, 3.2, 190400.0, 6.4)"
+        ],
+        "statuses": [
+          "optimal"
+        ],
+        "max_overrun_s": 0
+      }
+    }
+  },
+  "frozen_forecast_stress": {
+    "frozen_status": "infeasible",
+    "reason": "overloaded leg early-upper"
+  },
+  "frozen_probability_sensitivity": {
+    "0": {
+      "weights": [
+        0.85,
+        0.1,
+        0.05
+      ],
+      "shortage_t": 1.5,
+      "probability_deficit": 0.15000000000000002,
+      "cost_rub": 197200.0
+    },
+    "1": {
+      "weights": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "shortage_t": 3.0,
+      "probability_deficit": 0.30000000000000004,
+      "cost_rub": 190400.0
+    },
+    "2": {
+      "weights": [
+        0.45,
+        0.25,
+        0.3
+      ],
+      "shortage_t": 7.6,
+      "probability_deficit": 0.55,
+      "cost_rub": 163900.0
+    }
+  },
+  "rolling": {
+    "provenance": "SYNTHETIC sublot replay",
+    "tonnes": 14,
+    "initial_performed": [
+      "demo-upstream-executed"
+    ],
+    "handoff_performed": [
+      "demo-upstream-executed",
+      "early-lower"
+    ],
+    "locked_onward_plan": {
+      "closed": {
+        "demo-diesel:early-lower/early-upper": 14
+      }
+    },
+    "settlements": [
+      [
+        "demo-diesel",
+        14,
+        "demo-receipt-at-upper-point",
+        "ust-kuiga"
+      ]
+    ],
+    "receipt_snapshot_status": "optimal",
+    "previous_version": "yana-rolling:handoff"
+  },
+  "whole_experiment_s": 1.5972164159757085
+}

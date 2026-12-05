@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zavoz-kernel"
+version = "0.2.0"
+description = "Offline scenario supply planning and independent execution simulator"
+requires-python = ">=3.11,<3.14"
+dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
+
+[project.optional-dependencies]
+validation = ["pytest==8.4.2", "hypothesis==6.140.2", "matplotlib==3.10.6"]
+
+service = ["fastapi==0.121.3", "pydantic==2.12.4", "uvicorn==0.38.0", "httpx==0.28.1"]
+
+[project.scripts]
+zavoz = "zavoz.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["zavoz*"]
+
+[tool.setuptools.package-data]
+"zavoz.service" = ["migrations/*.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

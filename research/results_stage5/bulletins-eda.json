@@ -1,0 +1,103 @@
+{
+  "stations": {
+    "Усть-Куйга": {
+      "days": 44,
+      "years": {
+        "2026": {
+          "observed_days": 44,
+          "missing_within_span": 1,
+          "months": {
+            "8": 15,
+            "9": 29
+          }
+        }
+      },
+      "first": "2026-08-17",
+      "last": "2026-09-30",
+      "min_cm": 412.0,
+      "max_cm": 700.0,
+      "monthly_median_cm": {
+        "8": 655.0,
+        "9": 507.0
+      },
+      "autocorrelation": {
+        "1": {
+          "paired_days": 42,
+          "pearson": 0.9907437831994259
+        },
+        "3": {
+          "paired_days": 40,
+          "pearson": 0.9218902558743821
+        },
+        "5": {
+          "paired_days": 38,
+          "pearson": 0.8157377629742237
+        },
+        "7": {
+          "paired_days": 36,
+          "pearson": 0.6935005911409866
+        }
+      },
+      "daily_change_quantiles_cm": [
+        -30.0,
+        -18.9,
+        -8.5,
+        12.199999999999989,
+        31.0
+      ],
+      "future_or_unavailable_values_in_operational_features": false
+    },
+    "Нижнеянск": {
+      "days": 45,
+      "years": {
+        "2026": {
+          "observed_days": 45,
+          "missing_within_span": 0,
+          "months": {
+            "8": 15,
+            "9": 30
+          }
+        }
+      },
+      "first": "2026-08-17",
+      "last": "2026-09-30",
+      "min_cm": 53.0,
+      "max_cm": 182.0,
+      "monthly_median_cm": {
+        "8": 137.0,
+        "9": 102.0
+      },
+      "autocorrelation": {
+        "1": {
+          "paired_days": 44,
+          "pearson": 0.6046031882572156
+        },
+        "3": {
+          "paired_days": 42,
+          "pearson": 0.35000731388643547
+        },
+        "5": {
+          "paired_days": 40,
+          "pearson": 0.3313965922502087
+        },
+        "7": {
+          "paired_days": 38,
+          "pearson": 0.21721810782795814
+        }
+      },
+      "daily_change_quantiles_cm": [
+        -55.0,
+        -32.0,
+        0.0,
+        35.400000000000006,
+        76.0
+      ],
+      "future_or_unavailable_values_in_operational_features": false
+    }
+  },
+  "cross_station": {
+    "overlap": 44,
+    "pearson": 0.5737744216982322,
+    "used_as_feature": false
+  }
+}

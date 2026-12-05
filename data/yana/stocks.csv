@@ -1,0 +1,17 @@
+case,site,timestamp,mass_unit,rate_unit,stock_t,capacity_t,rate_t_per_day,commitment_t,source,status,observed
+normal,severny,2027-07-13T00:00:00+10:00,t,t/day,21,70,4,18,fixture-v1,SYNTHETIC,2026-12-04
+normal,ust-kuiga,2027-07-13T00:00:00+10:00,t,t/day,31,70,5,22,fixture-v1,SYNTHETIC,2026-12-04
+early,severny,2027-07-13T00:00:00+10:00,t,t/day,21,70,4,18,fixture-v1,SYNTHETIC,2026-12-04
+early,ust-kuiga,2027-07-13T00:00:00+10:00,t,t/day,31,70,5,22,fixture-v1,SYNTHETIC,2026-12-04
+late,severny,2027-07-16T00:00:00+10:00,t,t/day,9,70,4,18,fixture-v1,SYNTHETIC,2026-12-04
+late,ust-kuiga,2027-07-16T00:00:00+10:00,t,t/day,16,70,5,22,fixture-v1,SYNTHETIC,2026-12-04
+limited_reserve,severny,2027-07-13T00:00:00+10:00,t,t/day,21,70,4,18,fixture-v1,SYNTHETIC,2026-12-04
+limited_reserve,ust-kuiga,2027-07-13T00:00:00+10:00,t,t/day,31,70,5,22,fixture-v1,SYNTHETIC,2026-12-04
+no_reserve,severny,2027-07-13T00:00:00+10:00,t,t/day,21,70,4,18,fixture-v1,SYNTHETIC,2026-12-04
+no_reserve,ust-kuiga,2027-07-13T00:00:00+10:00,t,t/day,31,70,5,22,fixture-v1,SYNTHETIC,2026-12-04
+forecast_error,severny,2027-07-13T00:00:00+10:00,t,t/day,21,70,4,18,fixture-v1,SYNTHETIC,2026-12-04
+forecast_error,ust-kuiga,2027-07-13T00:00:00+10:00,t,t/day,31,70,5,22,fixture-v1,SYNTHETIC,2026-12-04
+probabilistic,severny,2027-07-13T00:00:00+10:00,t,t/day,21,70,4,18,fixture-v1,SYNTHETIC,2026-12-04
+probabilistic,ust-kuiga,2027-07-13T00:00:00+10:00,t,t/day,31,70,5,22,fixture-v1,SYNTHETIC,2026-12-04
+stale,severny,2027-07-13T00:00:00+10:00,t,t/day,9,70,4,18,fixture-v1,SYNTHETIC,2026-12-04
+stale,ust-kuiga,2027-07-13T00:00:00+10:00,t,t/day,16,70,5,22,fixture-v1,SYNTHETIC,2026-12-04

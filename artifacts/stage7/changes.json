@@ -1,0 +1,196 @@
+{
+  "baseline_sha256": "4b1cff9d3712b9793dfbd4ea25dfa0ec4566f89b59bed3b5b9d9459c1f5686ae",
+  "unchanged": 210,
+  "changed": {
+    "PROJECT_CONTEXT.md": {
+      "before": "0226da355c21dcbfef77170475814016109190ffa76cfa84b1f52ae636b7da1a",
+      "after": "44c848a4f9bb360f999376d4e54a320ec972a28c788018f1d66f4e5b4f54b16f"
+    },
+    "README.md": {
+      "before": "ec52812e73616be7dc28bc1141017676601d248ac62132beb38c872ca8ee69f3",
+      "after": "d0eaec0947fd0d65a0dd0c076e4c23b1995cf40775a5e061811845cf035cd150"
+    },
+    "docs/REQUIREMENTS_TRACEABILITY.md": {
+      "before": "05d76faa1f53593fb1da9e9299666218f8dcc8ce27859423c23595116b9fca83",
+      "after": "f9cdeff9dc5c06615be8f1d2d67722beccc02d40da64ff3b318ae5e56e6534f4"
+    },
+    "docs/design/ARCHITECTURE.md": {
+      "before": "86a4b42fd216ff4d8cf8521bb06b177bc1d4d1257448f3efc6cc467e530e87db",
+      "after": "4f1138ad0ebcadd051016858729ee182b3bbdeec4f4625115e843092fbe1ba47"
+    },
+    "docs/design/CONNECT_CARRIER.md": {
+      "before": "f14588592e893e43234ae01e0e57724fa206db885765cc4bac015e1e9eb2b80f",
+      "after": "499e2ca64ac134c41180ef95e80569dbe5fe94c2bb9253106c510ac70db77f2b"
+    },
+    "docs/design/DATA_CONTRACTS.md": {
+      "before": "ed1043c17b205f084c14cb3640b15866be584ca79458afbb1f8f37a68c4401f0",
+      "after": "046ed6bf4c49b7c7ec31ea74b348b1da5c6bd1ad97e1dd25e1a4952c247282c1"
+    },
+    "docs/design/MATH_MODEL.md": {
+      "before": "569478bd65ec7c52ec1fc4956c5b54d1b6cdfb2c54fb3deacafd8e216431000f",
+      "after": "572464975685fc834d8d8ec4cba6f72b337b08a354c8776924552d8ae7706676"
+    },
+    "docs/design/SECURITY.md": {
+      "before": "064108bd23f39ee64675a3386ff40738bb538829e97934dec793ea09f564fb56",
+      "after": "31ca1e872a1bd7fba1422437663175d182aedef4cf8827b02b8d83c5b61cc7e8"
+    },
+    "frontend/package.json": {
+      "before": "4a1cdb6a016c1b83dd3a271ab5ada6860abc07fd145745e60ce072123030885e",
+      "after": "af93cf0dc8bdd20358946e80046cb47bd865f13cb5757b04289641d5e1dc27a9"
+    },
+    "frontend/src/app.tsx": {
+      "before": "84be5dbcb15b54beb7e6c2ed56104e3d9fded7f719a3a033f6df6afab7f59d99",
+      "after": "42d5c8359c49d2487400afd73d59062ab5f12828f16d713a3a64c4498cccc637"
+    },
+    "frontend/src/operations.tsx": {
+      "before": "f11ad29e915a2641228ddd630926de8b43db7079b1f806836dddf13f002536d9",
+      "after": "cff5e6a159de5131fabb9587a6e36af719ae51d26137c68626637f31348c8d1f"
+    },
+    "frontend/src/planning.tsx": {
+      "before": "a53599f5a19e24bce6c1586aa11d87e4f1bd9d5fa06d201f2eeafb34f6582a7f",
+      "after": "13434e988bf50d04064f19ff8ebfa830ba0a48e0be4d15a1c3e543812abb6cc4"
+    },
+    "frontend/src/schema.ts": {
+      "before": "3eabfa09a173771894af84c4165e45a72513d24545388954da121af4e3423265",
+      "after": "6d7c3f30e9cf9d0a60df0e120487b641406e8e91b5bd5241992f3734b3ec97ce"
+    },
+    "frontend/src/secondary.tsx": {
+      "before": "d2c8ea661c938938277d92b63a011225d6df40a0bd5eddff1990be528c3610fb",
+      "after": "48dfd4f901c2e7139a70e9405657ad629422488a0fab7723f42745c88f2fd5ff"
+    },
+    "frontend/src/styles.css": {
+      "before": "2fa5322eb8ce4eb1f5bac23410b97ca2821ff59d92b0287218c563fc9dac6e45",
+      "after": "0b9436713a97a391d40e43eef92c306e847ccab094fd6a923afcc3d242b0ca80"
+    },
+    "frontend/src/workspace.tsx": {
+      "before": "f18292ddcc55eef8dafecfde03e4d540fcddc1985e105d0ed28f8a77c67f5cb2",
+      "after": "db8318267987b742716e09537701cb9c8523d4ed74bcf1c64e6007181a66722b"
+    },
+    "zavoz/codec.py": {
+      "before": "b8a1d3a1a8f9894bdfb6024c4e8e8e3481a6013993e3d4d3c5af75d3e92c22ad",
+      "after": "43e2ea371e07b7d60f2e8fbf86b6c353a443bec6cc78a4fa92c55ff55631912c"
+    },
+    "zavoz/domain.py": {
+      "before": "baf8ed5498dae7d306ff967523f1feb00780f4869e4380146bb6ed312e4bf3b8",
+      "after": "af8a9c577c81951b23339d93d6154691e0a5d5070237967bbf61fa9a7ab23a1e"
+    },
+    "zavoz/heuristics.py": {
+      "before": "5e3e91b85134ac5a02706ac241c9fe0c52a9ce188f0bd8794ee5180b2ed4a00b",
+      "after": "c3e3587dbdf281b1455103a5512d69b6507cbd5d84a125363ead1544efc4d47d"
+    },
+    "zavoz/optimization.py": {
+      "before": "9fff820645429bbf54cd56c81555af201c2997b35257ac3b806ce50ede643442",
+      "after": "920857bfeef2ff3a76fd4e8d06ecc61ce255565db07be1245a724a6993c6063e"
+    },
+    "zavoz/planning.py": {
+      "before": "0877a85933c6783f8ad01f5bad3e1f540ef824a8128bdff8ba31269312bf9ffc",
+      "after": "163bfa7bf72276915ed1ef6b9f06778f04d12a22bf29bebdd4425a3f6660472b"
+    },
+    "zavoz/service/api.py": {
+      "before": "dd8b38e135a4d8674b8ec11a1f1dcc4c59e11e7c7b0b87f506735b242b22dc0b",
+      "after": "26a718f856efb29c826049c2c9fe66938480da9b8875071d1d3aa40c711a74ac"
+    },
+    "zavoz/service/contracts.py": {
+      "before": "047ddf1d577c8e395ba7403bb89acd5ac43f30bcc4a085fec0f7222397e333d5",
+      "after": "8e4a1c83f0918c8e550191fba3c5c6cc92602e720840674d504c0a7917085928"
+    },
+    "zavoz/service/products.py": {
+      "before": "ba88600a3d1c0533463460fbbaa658069b7a5fb7d358fb30250287de931df491",
+      "after": "b113f9ffa47e9c7879dffe28e1a63c469803922e465a0aa5f9fbc9adcabf2249"
+    },
+    "zavoz/service/store.py": {
+      "before": "cce70c1009b51ee31d4459ff6f0d75d32209b673edf0860370288b67c7abd09c",
+      "after": "44ae8e549cbed06350444703a82913dd1bc0651bc6284ebf118cd269a153109a"
+    },
+    "zavoz/service/work.py": {
+      "before": "d862ad0f5d9ae359e2d767e6d7ae43ad71875b494a7b4794a9c58bfbc9b7e24b",
+      "after": "dcb962cd2875ae09e5a8c837df73747dfc3b210df471ac2064ec8b0b17e2f136"
+    },
+    "zavoz/service/worker.py": {
+      "before": "73e5b295dea0c6ea2b0ec5a0deebb1aa9d065a5d8586968016b5c61104eeb8d8",
+      "after": "5c77103097949bbcd3b6706cb3a911426d59e4ab7e1411cc819d5679e25cfb52"
+    },
+    "zavoz/simulation.py": {
+      "before": "2e7fb8244bc832ec7d00b377b28a5d2d310a0a1c850e2af99109183b89ce8a13",
+      "after": "c51bc4cb50ac0a819e7eeb1307f1a3247f6c20e7ad6c284be68ea65c583b4a49"
+    }
+  },
+  "added": {
+    "STAGE7_PITCH_FACTS.md": "6d04570327da90b3e939a3d9bbf6f599aa5b0e345d6df615ed7b76af46805bae",
+    "artifacts/stage7/01-critical-dashboard-lorp.png": "e18a7bf66d8be9d4054213e73fdebfe1fa485b2f01361e01cda642843bb98a14",
+    "artifacts/stage7/02-priority-plan-lorp.png": "33a56abcf57665ba609b9fb7fa41777bba09b9de81e8c66386b91e9798c622a9",
+    "artifacts/stage7/03-economics-v2.png": "5aaf63488eeb8b707775a89db3430c2f6a0f328a9f4a2ed5ad71a405e2f217fb",
+    "artifacts/stage7/04-priority-mobile-b.png": "ba4a64b1e51d04341b9415305f129b9d877a5b544f84a9a9f18a4263c86c36f3",
+    "artifacts/stage7/checks/api-types-stderr.log": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c",
+    "artifacts/stage7/checks/api-types.log": "119940dc25c5d290264173580b473b59ea684ecf48575791b50323797fc02861",
+    "artifacts/stage7/checks/baseline-build.log": "5620029ae36752091e29c17ca0b3d037d6e1a6553ada672a9775f3b8a25e82a2",
+    "artifacts/stage7/checks/baseline-e2e.log": "7a453c2d255c47ed898279cf334b9713847aa56cc8079046cc28a182070882d2",
+    "artifacts/stage7/checks/baseline-files.json": "d78719791ded52e482df6a9e2c674a89b26f4ee8cbff88bcefe03cda80903304",
+    "artifacts/stage7/checks/baseline-http.json": "ca563812ea48ba0b97b24f97173927b81fac54fbfd0655345599c93cfa31d2d3",
+    "artifacts/stage7/checks/baseline-legacy-http.json": "b5bbacbc406c88e693843c15b9cd0c556832b14c7b491e44661db4bcf6cb95a3",
+    "artifacts/stage7/checks/baseline-lint.log": "dc291dee580584ceceaa96404a741a3972adab9a0d8888fd6f59c0975ceb9cf4",
+    "artifacts/stage7/checks/baseline-npm-ci.log": "bfb7d9037cd73f85636041b18cf43226045e7a57e28f3d87fc0a9ae25dcd4cc4",
+    "artifacts/stage7/checks/baseline-pytest.log": "0b88793777e9b4ae60b721685a6c158e669ec22d80c0476b031be165529f3475",
+    "artifacts/stage7/checks/baseline-unit.log": "39b6a72ea302d0060dc6a13408d69fe875c0c3e45833cede1092a772bcd50653",
+    "artifacts/stage7/checks/baseline-upgrade.json": "3c9e253b7ff3473d527972348c5b4cdb54ad368b546b72ced14cb4cf252c06cc",
+    "artifacts/stage7/checks/build-stderr.log": "3682eddc0141b0bd8b9fc4400edd7b843ce70741b5c9d91f43cb85fb0eb77eff",
+    "artifacts/stage7/checks/build.log": "ed6093b386ba623eeeaeeba9ffe6901eebbd0df728d41076608fc1ea8b1f1e71",
+    "artifacts/stage7/checks/chromium-stderr.log": "4f89e2eebe90017923549a3407419bbd4b56a1bc980549cac3592fbc803ec647",
+    "artifacts/stage7/checks/chromium.log": "8b6e46bfadfab7d046845b63489af0999d4f2233ef543e69870e162c99bdd27b",
+    "artifacts/stage7/checks/client-tests-stderr.log": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c",
+    "artifacts/stage7/checks/client-tests.log": "116a56d0e920cc4045f40edc2cf8ff3d7a38b56703fac134c6b394a7b5d60f30",
+    "artifacts/stage7/checks/legacy-http-stderr.log": "7b66ae052f7165dde597ab0422234d953c4cddb5be5cdc0a38c4eb80d935a017",
+    "artifacts/stage7/checks/legacy-http.json": "56c2e3470684471f8c18d78326ecd8b9f6718d52f76d5b418f4e5bfce27779b1",
+    "artifacts/stage7/checks/legacy-multicarrier-stderr.log": "d2b7429ed852295e28512d654cd8a9df184f0d4e03fd76c4baf3f3af058ab094",
+    "artifacts/stage7/checks/legacy-multicarrier.json": "1ff818ba376c79291c6a9eef9521d09583e62390e982b710d5333aa1f227e490",
+    "artifacts/stage7/checks/legacy-upgrade.json": "3c9e253b7ff3473d527972348c5b4cdb54ad368b546b72ced14cb4cf252c06cc",
+    "artifacts/stage7/checks/lint-stderr.log": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c",
+    "artifacts/stage7/checks/lint.log": "3603e34e1f4b304eba07127f4163a739f32204691116d682b4fdf94b85728011",
+    "artifacts/stage7/checks/npm-ci-stderr.log": "94c59e3cae7518c451b5566a258f7a93104c79dc953c045153bedbe4cda0ddda",
+    "artifacts/stage7/checks/npm-ci.log": "df386ef0486e41739b81927b3a8db48f96a87be573f4fd0bae31bb32865fc0cd",
+    "artifacts/stage7/checks/npm-production-audit.json": "08c8abf7f94715e406a6ba75d48bc1bcc5a3bf598a86f2c268892259eaeb7505",
+    "artifacts/stage7/checks/priority-http-stderr.log": "4956b07c2c0325946bf97a0df11afb4500e5de7b9191e8e2001b3eca79db1902",
+    "artifacts/stage7/checks/priority-http.json": "1ad1d1214792692a1136e2ee09cb572720996344a55edc17ef50496424a0e614",
+    "artifacts/stage7/checks/product-compatibility.json": "7e9e0511898551289419834d628cbaff2220cb3b4c9711be4f5bcd036875c8fa",
+    "artifacts/stage7/checks/product-history-compat.json": "e8617e86c53011a85cb9eb1dc8b1bfb664d9e339e1918651c4186ed800da69d1",
+    "artifacts/stage7/checks/pytest.log": "57bf206f3303e485d4c1d071483aa58bb4b98c2edd2b24ae66a5e6f9958b6cae",
+    "artifacts/stage7/checks/typecheck-stderr.log": "71870d531a13db31627d7f72157b1e6994ed752d58170ca9f31c0e6771bd0a4c",
+    "artifacts/stage7/checks/typecheck.log": "9e341a32f6d99cb74956baa1629c589c82bcb494c0d3b62f89fcd265f3f91202",
+    "artifacts/stage7/checks/webkit.log": "4a23f77d26d60bf2fb41e3a14d4280f9f50091e03ef9351c72451fe66c23ccd3",
+    "data/stage7/criticality-v1.json": "8160a85c828eea2fe11e142edc7f5b94586ae6d615eceea85456c46efde175e7",
+    "docs/STAGE7_DEMO.md": "bb443f2fffeb1d1811334a8117cfab1d02942ea9c13e527dca760db71f0dda11",
+    "docs/STAGE7_DEMO_EVIDENCE.md": "d1db0cdebff0b2dadda2393066c502ebd0de48f69a08c3884c8833e265f7934d",
+    "docs/STAGE7_ECONOMICS.md": "8cb9606a40e5c90f69e704cf1a1d8590a55853ef134943b6094c6e42e87329f2",
+    "docs/STAGE7_PILOT_2027.md": "5a45c83b70cfd66ee0c74a6f78bb2ff98930297ca811a6e0a172304dc5b84346",
+    "docs/STAGE7_PITCH_FACTS.md": "205bfe6629a96edd05127545e91de1f645ef351193459d993afac76a428136a8",
+    "docs/STAGE7_REQUIREMENTS_AUDIT.md": "fa35cae3ec4e9144acafd83cd6e712add273ddff675a5bbf1c54e72aa2eca26d",
+    "frontend/e2e/stage7.spec.ts": "aaad0d8265afc036a9dac6da5a770bf84ba96df2955b312a9a3a0a0d1e6526ac",
+    "frontend/src/final-validation.tsx": "ea70a30915058650753907dd6ddbaa397f02e3148bf21a08b3069e65919f05cd",
+    "research/results_stage7/economics-sensitivity.csv": "59ca07e2c86ca3e312b0f259151476c5126d9555e4ec3bb1ea6f02c70260f674",
+    "research/results_stage7/economics-sensitivity.png": "9ba1d7aacb8ddeed0dfe3716aefe03cf457754e0cb959809b185550f20cb83e1",
+    "research/results_stage7/economics.csv": "6218ae39c475363eecf1e5050e764d70b5cdb4a93c79b1c5cbb45dbbb0444879",
+    "research/results_stage7/economics.json": "9a225c4b9c45896c9e1192f893a4827e5a4bca67e2c5ebe329be28db57955b73",
+    "research/results_stage7/legacy-multicarrier-http.json": "1ff818ba376c79291c6a9eef9521d09583e62390e982b710d5333aa1f227e490",
+    "research/results_stage7/legacy-service-http.json": "56c2e3470684471f8c18d78326ecd8b9f6718d52f76d5b418f4e5bfce27779b1",
+    "research/results_stage7/legacy-upgrade.json": "3c9e253b7ff3473d527972348c5b4cdb54ad368b546b72ced14cb4cf252c06cc",
+    "research/results_stage7/openapi.json": "ea01defcf6aaa03c32fe2c8f17f17f6790bbe60d8e773bfacc623584e7946e48",
+    "research/results_stage7/priority-budget.csv": "59846b71c141a6f710d29a397d81bef652170081da0c5d81ca07e44468231253",
+    "research/results_stage7/priority-budget.json": "784920958d20a0791f14c1fb552839ff932ad5205e750169503c6620e705bdf3",
+    "research/results_stage7/priority-budget.png": "b27de46b4e6501bb82b9adad5aa4b06ed23416949a85640f0f43c21c0395c74a",
+    "research/results_stage7/priority-http.json": "1ad1d1214792692a1136e2ee09cb572720996344a55edc17ef50496424a0e614",
+    "research/results_stage7/size-check.json": "26f101428f0cf43738d7e00ca968df624572c67da8927e7de6b751c07c7c0b5a",
+    "research/results_stage7/verification.json": "77b51aafa6eaa7b09c020655cc176d7b03be28b4ad07c3ecc64652bb1ede9a99",
+    "research/stage7_economics.py": "cc49c7244bbf54955d0ffb5932ffc8db58d117e48f97fbf8412a27b4ace9eccf",
+    "research/stage7_priority.py": "3e4ce2c659229878d23205f0e22d6b72dbeb20c4b9162156b53c0ec972040308",
+    "research/stage7_size_check.py": "be7a91b9542daae63504790514b226f0d6854a60b2c548aaadea3608ab09eff1",
+    "research/verify_stage7.py": "471333a332d8096c9737b9f06e7f8caf6b8277f8761ee42cf426498cf3192696",
+    "tests/test_criticality.py": "9901879430ac94c0e19e16f1b1974da5e5eac1eb93899dd8380f4b28ab6ddc94",
+    "tests/test_economics_stage7.py": "0ee392b23d2beaf2874ae42bf56e0fd878593a009f2e22cf01cecdd6a87574ca",
+    "zavoz/criticality.py": "91a91c4140af2a85d3b65548268fb551b80c5233cbc56f1b8a4ffecdbb7d3b6f",
+    "zavoz/economics_stage7.py": "dd63127e980e52cbe8154826939e8186de934037498dae277bc773e326d1afdd",
+    "zavoz/service/priority.py": "34abea9dec8d8d012a47f391e7eb58483e12dce2c853307e3893c67b81791d51",
+    "zavoz/stage7_cases.py": "e6f3637b97a330673b6f6b3c8412da98578c8afbb2d6514f3830a9399924c117"
+  },
+  "index": "artifacts/stage7/changes.json",
+  "removed": []
+}

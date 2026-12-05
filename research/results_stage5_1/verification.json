@@ -1,0 +1,48 @@
+{
+  "baseline_archive_sha256": "d267e065ec3c35ac07566c1609c170a69d40f43120fec030b651ecf65f4222de",
+  "baseline": {
+    "tests_passed": 100,
+    "http_exit_status": 0
+  },
+  "final": {
+    "tests": 122,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "exit_status": 0
+  },
+  "pytest_duration_s": 22.953,
+  "environment": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "fastapi": "0.121.3",
+      "pytest": "8.4.2",
+      "hypothesis": "6.140.2",
+      "uvicorn": "0.38.0"
+    }
+  },
+  "http_exit_status": 0,
+  "stage51_case_count": 6,
+  "bulletin_fit_s": 0.421563817999413,
+  "bulletin_inference_s": 0.001977657999304938,
+  "gmvo_seconds": {
+    "0": 14.156835429000239,
+    "1": 12.699249889000384,
+    "3": 11.42975663300058
+  },
+  "commands": [
+    "python -m research.forecast_stage5",
+    "python -m research.stage5_replay",
+    "python -m research.stage51_hydro",
+    "python -m research.stage51_decisions",
+    "python -m research.stage51_fleet",
+    "python -m research.control_case",
+    "python -m pytest -q -p no:cacheprovider",
+    "python -m research.verify_service --stage5 --stage51"
+  ],
+  "pytest_warning": "unchanged Starlette TestClient deprecation in AnyIO compatibility"
+}

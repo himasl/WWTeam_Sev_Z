@@ -1,0 +1,84 @@
+{
+  "lorp": {
+    "budget": 72000,
+    "case": "zavoz.criticality.v1",
+    "snapshot_registered_once": true,
+    "branches": {
+      "closed": {
+        "weight": 1,
+        "controllable_rub": 70500,
+        "activation_rub": 0,
+        "variable_rub": 70500,
+        "sunk_rub": 180000,
+        "budget_rub": 72000,
+        "unused_rub": 1500,
+        "critical_shortage_t": 18,
+        "total_shortage_t": 32,
+        "receivers": {
+          "severny": {
+            "on_time_t": 1,
+            "delivered_t": 1,
+            "shortage_t": 14,
+            "reserve_gap_t_days": 0,
+            "contract_gap_t": 17,
+            "minimum_stock_t": 0
+          },
+          "ust-kuiga": {
+            "on_time_t": 7,
+            "delivered_t": 7,
+            "shortage_t": 18,
+            "reserve_gap_t_days": 0,
+            "contract_gap_t": 15,
+            "minimum_stock_t": 0
+          }
+        }
+      }
+    },
+    "v1": "zavoz.economics.v1",
+    "v2": "zavoz.economics.v2",
+    "compare": "planned_reliability_tradeoff",
+    "snapshot_after_restart": true,
+    "database_schema": 3
+  },
+  "demo_river_b": {
+    "budget": 4720,
+    "case": "zavoz.criticality.v1",
+    "snapshot_registered_once": true,
+    "branches": {
+      "limited": {
+        "weight": 1.0,
+        "controllable_rub": 4720,
+        "activation_rub": 0,
+        "variable_rub": 4720,
+        "sunk_rub": 0,
+        "budget_rub": 4720,
+        "unused_rub": 0,
+        "critical_shortage_t": 7,
+        "total_shortage_t": 13,
+        "receivers": {
+          "b1": {
+            "on_time_t": 4,
+            "delivered_t": 4,
+            "shortage_t": 7,
+            "reserve_gap_t_days": 0,
+            "contract_gap_t": 4,
+            "minimum_stock_t": 0
+          },
+          "b2": {
+            "on_time_t": 0,
+            "delivered_t": 0,
+            "shortage_t": 6,
+            "reserve_gap_t_days": 0,
+            "contract_gap_t": 6,
+            "minimum_stock_t": 0
+          }
+        }
+      }
+    },
+    "v1": "zavoz.economics.v1",
+    "v2": "zavoz.economics.v2",
+    "compare": "planned_reliability_tradeoff",
+    "snapshot_after_restart": true,
+    "database_schema": 3
+  }
+}

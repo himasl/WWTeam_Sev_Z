@@ -1,0 +1,303 @@
+{
+  "forecast": {
+    "private_research": {
+      "schema": "zavoz.portable-forecast.v1",
+      "target": "water_level",
+      "station_id": "private-gauge",
+      "source_id": "demo-private",
+      "unit": "cm",
+      "vertical_datum": "private-gauge-datum",
+      "horizon_days": 1,
+      "as_of": "2027-07-02",
+      "issued_at": "2027-07-02",
+      "available_at": "2027-07-02",
+      "valid_time": "2027-07-03",
+      "observation_time": "2027-07-02",
+      "status": "available",
+      "point": 252.5680325743676,
+      "interval": null,
+      "model_id": "ridge_ar",
+      "model_version": "hydro-rolling-1-afd471062c0397c8",
+      "model_status": "research",
+      "artifact_sha256": "9d0368640664390e1c4ebfe279ec692779f85f0c4b62dd5316a3175b4658f44d",
+      "dataset_sha256": "d17c32977681c988f02aebd7c4f73dd90448710aae1cc62ce0110c94ab87db54",
+      "provenance": "SYNTHETIC",
+      "quality": {
+        "status": "historical_holdout",
+        "validation_from": "2027-06-01",
+        "labels_available_through": "2027-06-20",
+        "frozen_training_pairs": 58,
+        "frozen_last_label_available_at": "2027-05-31",
+        "common_dates": [
+          {
+            "issued_at": "2027-06-01",
+            "valid_time": "2027-06-02",
+            "label_available_at": "2027-06-02"
+          },
+          {
+            "issued_at": "2027-06-02",
+            "valid_time": "2027-06-03",
+            "label_available_at": "2027-06-03"
+          },
+          {
+            "issued_at": "2027-06-03",
+            "valid_time": "2027-06-04",
+            "label_available_at": "2027-06-04"
+          },
+          {
+            "issued_at": "2027-06-04",
+            "valid_time": "2027-06-05",
+            "label_available_at": "2027-06-05"
+          },
+          {
+            "issued_at": "2027-06-05",
+            "valid_time": "2027-06-06",
+            "label_available_at": "2027-06-06"
+          },
+          {
+            "issued_at": "2027-06-06",
+            "valid_time": "2027-06-07",
+            "label_available_at": "2027-06-07"
+          },
+          {
+            "issued_at": "2027-06-07",
+            "valid_time": "2027-06-08",
+            "label_available_at": "2027-06-08"
+          },
+          {
+            "issued_at": "2027-06-08",
+            "valid_time": "2027-06-09",
+            "label_available_at": "2027-06-09"
+          },
+          {
+            "issued_at": "2027-06-09",
+            "valid_time": "2027-06-10",
+            "label_available_at": "2027-06-10"
+          },
+          {
+            "issued_at": "2027-06-10",
+            "valid_time": "2027-06-11",
+            "label_available_at": "2027-06-11"
+          },
+          {
+            "issued_at": "2027-06-11",
+            "valid_time": "2027-06-12",
+            "label_available_at": "2027-06-12"
+          },
+          {
+            "issued_at": "2027-06-12",
+            "valid_time": "2027-06-13",
+            "label_available_at": "2027-06-13"
+          },
+          {
+            "issued_at": "2027-06-13",
+            "valid_time": "2027-06-14",
+            "label_available_at": "2027-06-14"
+          },
+          {
+            "issued_at": "2027-06-14",
+            "valid_time": "2027-06-15",
+            "label_available_at": "2027-06-15"
+          },
+          {
+            "issued_at": "2027-06-15",
+            "valid_time": "2027-06-16",
+            "label_available_at": "2027-06-16"
+          },
+          {
+            "issued_at": "2027-06-16",
+            "valid_time": "2027-06-17",
+            "label_available_at": "2027-06-17"
+          },
+          {
+            "issued_at": "2027-06-17",
+            "valid_time": "2027-06-18",
+            "label_available_at": "2027-06-18"
+          },
+          {
+            "issued_at": "2027-06-18",
+            "valid_time": "2027-06-19",
+            "label_available_at": "2027-06-19"
+          },
+          {
+            "issued_at": "2027-06-19",
+            "valid_time": "2027-06-20",
+            "label_available_at": "2027-06-20"
+          }
+        ],
+        "comparison": {
+          "candidate_dates": 19,
+          "common_dates": 19,
+          "interval_common_dates": 0,
+          "interval_common_metrics": {
+            "persistence": null,
+            "local_drift": null,
+            "ridge_ar": null
+          },
+          "coverage": {
+            "persistence": 1.0,
+            "local_drift": 1.0,
+            "ridge_ar": 1.0
+          },
+          "metrics": {
+            "persistence": {
+              "n": 19,
+              "mae": 4.315789473684211,
+              "rmse": 5.380275868489703,
+              "bias": -0.8421052631578947,
+              "falling_n": 3,
+              "falling_mae": 11.0,
+              "interval_n": 0,
+              "interval_coverage": null,
+              "mean_interval_width": null,
+              "pinball_mean": null,
+              "relative_mae_improvement": 0.0
+            },
+            "local_drift": {
+              "n": 19,
+              "mae": 5.447368421052632,
+              "rmse": 7.127596479806315,
+              "bias": -0.07894736842105263,
+              "falling_n": 3,
+              "falling_mae": 14.0,
+              "interval_n": 0,
+              "interval_coverage": null,
+              "mean_interval_width": null,
+              "pinball_mean": null,
+              "relative_mae_improvement": -0.2621951219512195
+            },
+            "ridge_ar": {
+              "n": 19,
+              "mae": 3.5916459369745737,
+              "rmse": 5.060438859525919,
+              "bias": 0.30590816664577486,
+              "falling_n": 3,
+              "falling_mae": 11.361909203775573,
+              "interval_n": 0,
+              "interval_coverage": null,
+              "mean_interval_width": null,
+              "pinball_mean": null,
+              "relative_mae_improvement": 0.16778935606686707
+            }
+          }
+        },
+        "limitations": [
+          "Local historical evaluation only",
+          "No probability or interval calibration",
+          "Deployment coefficients refit through training cutoff"
+        ]
+      },
+      "fallback": {
+        "policy": "same_series_persistence",
+        "used": false,
+        "reason": null
+      },
+      "reason": null,
+      "limitations": [
+        "Daily gauge level above its declared datum",
+        "End of publication date cutoff",
+        "No navigation clearance or calibrated delivery risk"
+      ],
+      "authorizes_navigation": false
+    },
+    "missing_station_series": "no_matching_series",
+    "stale": true,
+    "before_model_release": {
+      "policy": "same_series_persistence",
+      "used": true,
+      "reason": "no_applicable_model"
+    }
+  },
+  "parallel_verified": true,
+  "lorp": {
+    "early_kpis": {
+      "delivered_t": 40.0,
+      "on_time_t": 40.0,
+      "shortage_t": 0.0,
+      "transport_cost_rub": 316000.0,
+      "loaded_transport_legs": 4.0,
+      "fleet_load_factor": 0.7380952380952381
+    },
+    "elapsed_seconds": [
+      0.910407,
+      0.890068,
+      1.011116,
+      1.008161,
+      0.950094
+    ],
+    "median_seconds": 0.950094,
+    "parallel_seconds": 1.413748
+  },
+  "demo_river_b": {
+    "early_kpis": {
+      "delivered_t": 14.0,
+      "on_time_t": 14.0,
+      "shortage_t": 0.0,
+      "transport_cost_rub": 13220.0,
+      "loaded_transport_legs": 2.0,
+      "fleet_load_factor": 1.0
+    },
+    "elapsed_seconds": [
+      0.860707,
+      0.416916,
+      0.370647,
+      0.668793,
+      0.380678
+    ],
+    "median_seconds": 0.416916,
+    "parallel_seconds": 1.29971,
+    "normal_kpis": {
+      "delivered_t": 14.0,
+      "on_time_t": 14.0,
+      "shortage_t": 0.0,
+      "transport_cost_rub": 10580.0,
+      "loaded_transport_legs": 2.0,
+      "fleet_load_factor": 0.875
+    },
+    "no_resources_kpis": {
+      "delivered_t": 0.0,
+      "on_time_t": 0.0,
+      "shortage_t": 14.0,
+      "transport_cost_rub": 0.0,
+      "loaded_transport_legs": 0.0,
+      "fleet_load_factor": null
+    }
+  },
+  "economic_base_pilot_rub": {
+    "demo_river_b": -800.0,
+    "lorp": -600000.0
+  },
+  "isolation": "passed across both orgs, direct and nested references, roles and headers",
+  "cold_start_seconds": 3.476533,
+  "databases": {
+    "lorp": {
+      "schema": 3,
+      "snapshots": 21,
+      "runs": 6,
+      "integrity": "ok"
+    },
+    "demo_river_b": {
+      "schema": 3,
+      "snapshots": 3,
+      "runs": 8,
+      "integrity": "ok"
+    }
+  },
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "linux": "Debian GNU/Linux 13 (trixie)",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "cpu_available": 3,
+    "dependencies": {
+      "fastapi": "0.121.3",
+      "pydantic": "2.12.4",
+      "uvicorn": "0.38.0",
+      "scipy": "1.15.3",
+      "numpy": "2.2.6",
+      "httpx": "0.28.1",
+      "pytest": "8.4.2",
+      "hypothesis": "6.140.2"
+    }
+  }
+}

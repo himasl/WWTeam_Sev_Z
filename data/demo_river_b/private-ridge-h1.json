@@ -1,0 +1,198 @@
+{
+  "schema": "zavoz.portable-hydro-model.v1",
+  "key": {
+    "target": "water_level",
+    "station_id": "private-gauge",
+    "source_id": "demo-private",
+    "unit": "cm",
+    "vertical_datum": "private-gauge-datum",
+    "horizon_days": 1
+  },
+  "provenance": "SYNTHETIC",
+  "model_id": "ridge_ar",
+  "model_version": "hydro-rolling-1-afd471062c0397c8",
+  "status": "research",
+  "algorithm_version": "hydro-rolling-1",
+  "trained_through": "2027-06-20",
+  "trained_at": "2027-06-22",
+  "available_at": "2027-06-22",
+  "valid_from": "2027-06-22",
+  "valid_through": "2027-07-31",
+  "dataset_sha256": "54ffc67073e931e60547cd594398a8be8ccbaca518ce078ebad8ed6c6e9ab1bd",
+  "fallback_policy": "same_series_persistence",
+  "fit": {
+    "offset": 1.4186070253165894,
+    "slope": [
+      -0.19157092484183744,
+      -0.19157092484183744
+    ],
+    "n_train": 78,
+    "last_label_available_at": "2027-06-20"
+  },
+  "quality": {
+    "status": "historical_holdout",
+    "validation_from": "2027-06-01",
+    "labels_available_through": "2027-06-20",
+    "frozen_training_pairs": 58,
+    "frozen_last_label_available_at": "2027-05-31",
+    "common_dates": [
+      {
+        "issued_at": "2027-06-01",
+        "valid_time": "2027-06-02",
+        "label_available_at": "2027-06-02"
+      },
+      {
+        "issued_at": "2027-06-02",
+        "valid_time": "2027-06-03",
+        "label_available_at": "2027-06-03"
+      },
+      {
+        "issued_at": "2027-06-03",
+        "valid_time": "2027-06-04",
+        "label_available_at": "2027-06-04"
+      },
+      {
+        "issued_at": "2027-06-04",
+        "valid_time": "2027-06-05",
+        "label_available_at": "2027-06-05"
+      },
+      {
+        "issued_at": "2027-06-05",
+        "valid_time": "2027-06-06",
+        "label_available_at": "2027-06-06"
+      },
+      {
+        "issued_at": "2027-06-06",
+        "valid_time": "2027-06-07",
+        "label_available_at": "2027-06-07"
+      },
+      {
+        "issued_at": "2027-06-07",
+        "valid_time": "2027-06-08",
+        "label_available_at": "2027-06-08"
+      },
+      {
+        "issued_at": "2027-06-08",
+        "valid_time": "2027-06-09",
+        "label_available_at": "2027-06-09"
+      },
+      {
+        "issued_at": "2027-06-09",
+        "valid_time": "2027-06-10",
+        "label_available_at": "2027-06-10"
+      },
+      {
+        "issued_at": "2027-06-10",
+        "valid_time": "2027-06-11",
+        "label_available_at": "2027-06-11"
+      },
+      {
+        "issued_at": "2027-06-11",
+        "valid_time": "2027-06-12",
+        "label_available_at": "2027-06-12"
+      },
+      {
+        "issued_at": "2027-06-12",
+        "valid_time": "2027-06-13",
+        "label_available_at": "2027-06-13"
+      },
+      {
+        "issued_at": "2027-06-13",
+        "valid_time": "2027-06-14",
+        "label_available_at": "2027-06-14"
+      },
+      {
+        "issued_at": "2027-06-14",
+        "valid_time": "2027-06-15",
+        "label_available_at": "2027-06-15"
+      },
+      {
+        "issued_at": "2027-06-15",
+        "valid_time": "2027-06-16",
+        "label_available_at": "2027-06-16"
+      },
+      {
+        "issued_at": "2027-06-16",
+        "valid_time": "2027-06-17",
+        "label_available_at": "2027-06-17"
+      },
+      {
+        "issued_at": "2027-06-17",
+        "valid_time": "2027-06-18",
+        "label_available_at": "2027-06-18"
+      },
+      {
+        "issued_at": "2027-06-18",
+        "valid_time": "2027-06-19",
+        "label_available_at": "2027-06-19"
+      },
+      {
+        "issued_at": "2027-06-19",
+        "valid_time": "2027-06-20",
+        "label_available_at": "2027-06-20"
+      }
+    ],
+    "comparison": {
+      "candidate_dates": 19,
+      "common_dates": 19,
+      "interval_common_dates": 0,
+      "interval_common_metrics": {
+        "persistence": null,
+        "local_drift": null,
+        "ridge_ar": null
+      },
+      "coverage": {
+        "persistence": 1.0,
+        "local_drift": 1.0,
+        "ridge_ar": 1.0
+      },
+      "metrics": {
+        "persistence": {
+          "n": 19,
+          "mae": 4.315789473684211,
+          "rmse": 5.380275868489703,
+          "bias": -0.8421052631578947,
+          "falling_n": 3,
+          "falling_mae": 11.0,
+          "interval_n": 0,
+          "interval_coverage": null,
+          "mean_interval_width": null,
+          "pinball_mean": null,
+          "relative_mae_improvement": 0.0
+        },
+        "local_drift": {
+          "n": 19,
+          "mae": 5.447368421052632,
+          "rmse": 7.127596479806315,
+          "bias": -0.07894736842105263,
+          "falling_n": 3,
+          "falling_mae": 14.0,
+          "interval_n": 0,
+          "interval_coverage": null,
+          "mean_interval_width": null,
+          "pinball_mean": null,
+          "relative_mae_improvement": -0.2621951219512195
+        },
+        "ridge_ar": {
+          "n": 19,
+          "mae": 3.5916459369745737,
+          "rmse": 5.060438859525919,
+          "bias": 0.30590816664577486,
+          "falling_n": 3,
+          "falling_mae": 11.361909203775573,
+          "interval_n": 0,
+          "interval_coverage": null,
+          "mean_interval_width": null,
+          "pinball_mean": null,
+          "relative_mae_improvement": 0.16778935606686707
+        }
+      }
+    },
+    "limitations": [
+      "Local historical evaluation only",
+      "No probability or interval calibration",
+      "Deployment coefficients refit through training cutoff"
+    ]
+  },
+  "artifact_sha256": "9d0368640664390e1c4ebfe279ec692779f85f0c4b62dd5316a3175b4658f44d"
+}

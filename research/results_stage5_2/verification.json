@@ -1,0 +1,58 @@
+{
+  "archive_input_sha256": "b415c902fcb08804e17c5ef335f67ebc0062bb6c2e33331cb369ef7329e33118",
+  "baseline": {
+    "passed": 122,
+    "skipped": 0,
+    "local_research_console": {
+      "hydro": "ALBВVP: 274 rows; fit 0.303s; inference 0.002s",
+      "decisions": "5 cuts × 6 policies",
+      "fleet": "Fleet experiment written to research/results_stage5_1/fleet.json"
+    }
+  },
+  "pytest": {
+    "passed": 161,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "hypothesis": true,
+    "working_tree_seconds": 62.13,
+    "command": "python -m pytest -q -p no:cacheprovider"
+  },
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "linux": "Debian GNU/Linux 13 (trixie)",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "cpu_available": 3,
+    "dependencies": {
+      "fastapi": "0.121.3",
+      "pydantic": "2.12.4",
+      "uvicorn": "0.38.0",
+      "scipy": "1.15.3",
+      "numpy": "2.2.6",
+      "httpx": "0.28.1",
+      "pytest": "8.4.2",
+      "hypothesis": "6.140.2"
+    },
+    "cpu_model": "AMD EPYC 9V74",
+    "openblas_threads": 1,
+    "omp_threads": 1
+  },
+  "pip_check": "No broken requirements found.",
+  "commands": [
+    "python -m research.stage51_hydro",
+    "python -m research.stage51_decisions",
+    "python -m research.stage51_fleet",
+    "python -m research.control_case",
+    "python -m research.verify_service --stage5 --stage51",
+    "python -m research.verify_multicarrier --openapi research/results_stage5_2/openapi.json",
+    "python -m research.verify_legacy_upgrade --stage51-root /path/to/trusted/zavoz-stage5-1"
+  ],
+  "untouched_previous_outputs": [
+    "research/results_stage5_1",
+    "data/yana",
+    "zavoz/optimization.py",
+    "zavoz/simulation.py",
+    "zavoz/business.py"
+  ]
+}

@@ -1,0 +1,695 @@
+{
+  "schema": "zavoz.data-forecast-evaluation.v1",
+  "hydro_archive_sha256": "2ca2594ece5fb8dbf134583aed5921ae2ed3d3b11fa3dd6d4f0b5e83d57a1070",
+  "chronological_quality": {
+    "Нижнеянск": {
+      "1": {
+        "n": 8,
+        "metrics": {
+          "persistence": {
+            "n": 8,
+            "mae": 32.375,
+            "rmse": 40.288025516274686
+          },
+          "local_drift": {
+            "n": 8,
+            "mae": 49.0,
+            "rmse": 56.81439078261774
+          },
+          "ridge_ar": {
+            "n": 8,
+            "mae": 36.07316996604641,
+            "rmse": 41.13532775217778
+          }
+        },
+        "predictions": [
+          {
+            "status": "forecast",
+            "as_of": "2026-09-22",
+            "last_observed": "2026-09-22",
+            "target": "2026-09-23",
+            "training_pairs": 5,
+            "forecasts": {
+              "persistence": 113.0,
+              "local_drift": 114.5,
+              "ridge_ar": 116.00930882770608
+            },
+            "observed_target": 93.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-23",
+            "last_observed": "2026-09-23",
+            "target": "2026-09-24",
+            "training_pairs": 6,
+            "forecasts": {
+              "persistence": 93.0,
+              "local_drift": 81.5,
+              "ridge_ar": 89.10675896937637
+            },
+            "observed_target": 53.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-24",
+            "last_observed": "2026-09-24",
+            "target": "2026-09-25",
+            "training_pairs": 7,
+            "forecasts": {
+              "persistence": 53.0,
+              "local_drift": 23.0,
+              "ridge_ar": 26.60276334958258
+            },
+            "observed_target": 53.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-25",
+            "last_observed": "2026-09-25",
+            "target": "2026-09-26",
+            "training_pairs": 8,
+            "forecasts": {
+              "persistence": 53.0,
+              "local_drift": 33.0,
+              "ridge_ar": 56.20993795232445
+            },
+            "observed_target": 129.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-26",
+            "last_observed": "2026-09-26",
+            "target": "2026-09-27",
+            "training_pairs": 9,
+            "forecasts": {
+              "persistence": 129.0,
+              "local_drift": 167.0,
+              "ridge_ar": 154.58236492834567
+            },
+            "observed_target": 127.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-27",
+            "last_observed": "2026-09-27",
+            "target": "2026-09-28",
+            "training_pairs": 10,
+            "forecasts": {
+              "persistence": 127.0,
+              "local_drift": 164.0,
+              "ridge_ar": 66.99929936992015
+            },
+            "observed_target": 72.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-28",
+            "last_observed": "2026-09-28",
+            "target": "2026-09-29",
+            "training_pairs": 11,
+            "forecasts": {
+              "persistence": 72.0,
+              "local_drift": 43.5,
+              "ridge_ar": 65.81811501476822
+            },
+            "observed_target": 106.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-29",
+            "last_observed": "2026-09-29",
+            "target": "2026-09-30",
+            "training_pairs": 12,
+            "forecasts": {
+              "persistence": 106.0,
+              "local_drift": 95.5,
+              "ridge_ar": 131.51704268953853
+            },
+            "observed_target": 74.0
+          }
+        ],
+        "persistence_all_dates": {
+          "n": 15,
+          "mae": 20.533333333333335,
+          "rmse": 30.115333857245105
+        },
+        "unit": "cm"
+      },
+      "2": {
+        "n": 6,
+        "metrics": {
+          "persistence": {
+            "n": 6,
+            "mae": 45.0,
+            "rmse": 52.51349033026339
+          },
+          "local_drift": {
+            "n": 6,
+            "mae": 92.33333333333333,
+            "rmse": 101.63332786706009
+          },
+          "ridge_ar": {
+            "n": 6,
+            "mae": 49.89008846835995,
+            "rmse": 58.372189451617615
+          }
+        },
+        "predictions": [
+          {
+            "status": "forecast",
+            "as_of": "2026-09-23",
+            "last_observed": "2026-09-23",
+            "target": "2026-09-25",
+            "training_pairs": 5,
+            "forecasts": {
+              "persistence": 93.0,
+              "local_drift": 70.0,
+              "ridge_ar": 101.8140214047255
+            },
+            "observed_target": 53.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-24",
+            "last_observed": "2026-09-24",
+            "target": "2026-09-26",
+            "training_pairs": 6,
+            "forecasts": {
+              "persistence": 53.0,
+              "local_drift": -7.0,
+              "ridge_ar": 33.21584222079543
+            },
+            "observed_target": 129.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-25",
+            "last_observed": "2026-09-25",
+            "target": "2026-09-27",
+            "training_pairs": 7,
+            "forecasts": {
+              "persistence": 53.0,
+              "local_drift": 13.0,
+              "ridge_ar": 57.354673673947275
+            },
+            "observed_target": 127.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-26",
+            "last_observed": "2026-09-26",
+            "target": "2026-09-28",
+            "training_pairs": 8,
+            "forecasts": {
+              "persistence": 129.0,
+              "local_drift": 205.0,
+              "ridge_ar": 85.62497254149358
+            },
+            "observed_target": 72.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-27",
+            "last_observed": "2026-09-27",
+            "target": "2026-09-29",
+            "training_pairs": 9,
+            "forecasts": {
+              "persistence": 127.0,
+              "local_drift": 201.0,
+              "ridge_ar": 44.80594028644492
+            },
+            "observed_target": 106.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-28",
+            "last_observed": "2026-09-28",
+            "target": "2026-09-30",
+            "training_pairs": 10,
+            "forecasts": {
+              "persistence": 72.0,
+              "local_drift": 15.0,
+              "ridge_ar": 84.27799304512826
+            },
+            "observed_target": 74.0
+          }
+        ],
+        "persistence_all_dates": {
+          "n": 14,
+          "mae": 28.714285714285715,
+          "rmse": 39.242833740697165
+        },
+        "unit": "cm"
+      },
+      "3": {
+        "n": 4,
+        "metrics": {
+          "persistence": {
+            "n": 4,
+            "mae": 42.25,
+            "rmse": 47.893110151670044
+          },
+          "local_drift": {
+            "n": 4,
+            "mae": 136.0,
+            "rmse": 140.35846964112997
+          },
+          "ridge_ar": {
+            "n": 4,
+            "mae": 33.77434261140393,
+            "rmse": 37.5080019889129
+          }
+        },
+        "predictions": [
+          {
+            "status": "forecast",
+            "as_of": "2026-09-24",
+            "last_observed": "2026-09-24",
+            "target": "2026-09-27",
+            "training_pairs": 5,
+            "forecasts": {
+              "persistence": 53.0,
+              "local_drift": -37.0,
+              "ridge_ar": 90.01942139554185
+            },
+            "observed_target": 127.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-25",
+            "last_observed": "2026-09-25",
+            "target": "2026-09-28",
+            "training_pairs": 6,
+            "forecasts": {
+              "persistence": 53.0,
+              "local_drift": -7.0,
+              "ridge_ar": 59.61172633624437
+            },
+            "observed_target": 72.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-26",
+            "last_observed": "2026-09-26",
+            "target": "2026-09-29",
+            "training_pairs": 7,
+            "forecasts": {
+              "persistence": 129.0,
+              "local_drift": 243.0,
+              "ridge_ar": 48.444265150402856
+            },
+            "observed_target": 106.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-27",
+            "last_observed": "2026-09-27",
+            "target": "2026-09-30",
+            "training_pairs": 8,
+            "forecasts": {
+              "persistence": 127.0,
+              "local_drift": 238.0,
+              "ridge_ar": 45.827216672195206
+            },
+            "observed_target": 74.0
+          }
+        ],
+        "persistence_all_dates": {
+          "n": 13,
+          "mae": 30.23076923076923,
+          "rmse": 38.22705445502822
+        },
+        "unit": "cm"
+      }
+    },
+    "Усть-Куйга": {
+      "1": {
+        "n": 8,
+        "metrics": {
+          "persistence": {
+            "n": 8,
+            "mae": 5.125,
+            "rmse": 5.5565276927232174
+          },
+          "local_drift": {
+            "n": 8,
+            "mae": 1.75,
+            "rmse": 2.207940216581962
+          },
+          "ridge_ar": {
+            "n": 8,
+            "mae": 2.680354525742679,
+            "rmse": 3.1862611696662744
+          }
+        },
+        "predictions": [
+          {
+            "status": "forecast",
+            "as_of": "2026-09-22",
+            "last_observed": "2026-09-22",
+            "target": "2026-09-23",
+            "training_pairs": 5,
+            "forecasts": {
+              "persistence": 453.0,
+              "local_drift": 443.5,
+              "ridge_ar": 442.29152971914806
+            },
+            "observed_target": 446.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-23",
+            "last_observed": "2026-09-23",
+            "target": "2026-09-24",
+            "training_pairs": 6,
+            "forecasts": {
+              "persistence": 446.0,
+              "local_drift": 437.5,
+              "ridge_ar": 435.8112892695369
+            },
+            "observed_target": 437.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-24",
+            "last_observed": "2026-09-24",
+            "target": "2026-09-25",
+            "training_pairs": 7,
+            "forecasts": {
+              "persistence": 437.0,
+              "local_drift": 429.0,
+              "ridge_ar": 427.5525412529777
+            },
+            "observed_target": 430.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-25",
+            "last_observed": "2026-09-25",
+            "target": "2026-09-26",
+            "training_pairs": 8,
+            "forecasts": {
+              "persistence": 430.0,
+              "local_drift": 422.0,
+              "ridge_ar": 420.71434596083435
+            },
+            "observed_target": 427.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-26",
+            "last_observed": "2026-09-26",
+            "target": "2026-09-27",
+            "training_pairs": 9,
+            "forecasts": {
+              "persistence": 427.0,
+              "local_drift": 422.0,
+              "ridge_ar": 420.1660354630815
+            },
+            "observed_target": 423.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-27",
+            "last_observed": "2026-09-27",
+            "target": "2026-09-28",
+            "training_pairs": 10,
+            "forecasts": {
+              "persistence": 423.0,
+              "local_drift": 419.5,
+              "ridge_ar": 418.0250974377735
+            },
+            "observed_target": 418.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-28",
+            "last_observed": "2026-09-28",
+            "target": "2026-09-29",
+            "training_pairs": 11,
+            "forecasts": {
+              "persistence": 418.0,
+              "local_drift": 413.5,
+              "ridge_ar": 412.1680649029551
+            },
+            "observed_target": 415.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-29",
+            "last_observed": "2026-09-29",
+            "target": "2026-09-30",
+            "training_pairs": 12,
+            "forecasts": {
+              "persistence": 415.0,
+              "local_drift": 411.0,
+              "ridge_ar": 409.87845466329844
+            },
+            "observed_target": 412.0
+          }
+        ],
+        "persistence_all_dates": {
+          "n": 15,
+          "mae": 7.8,
+          "rmse": 8.621678104251709
+        },
+        "unit": "cm"
+      },
+      "2": {
+        "n": 6,
+        "metrics": {
+          "persistence": {
+            "n": 6,
+            "mae": 9.333333333333334,
+            "rmse": 9.882644720249063
+          },
+          "local_drift": {
+            "n": 6,
+            "mae": 3.5,
+            "rmse": 4.636809247747852
+          },
+          "ridge_ar": {
+            "n": 6,
+            "mae": 6.170787391704995,
+            "rmse": 6.8633193029999155
+          }
+        },
+        "predictions": [
+          {
+            "status": "forecast",
+            "as_of": "2026-09-23",
+            "last_observed": "2026-09-23",
+            "target": "2026-09-25",
+            "training_pairs": 5,
+            "forecasts": {
+              "persistence": 446.0,
+              "local_drift": 429.0,
+              "ridge_ar": 425.89609380823293
+            },
+            "observed_target": 430.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-24",
+            "last_observed": "2026-09-24",
+            "target": "2026-09-26",
+            "training_pairs": 6,
+            "forecasts": {
+              "persistence": 437.0,
+              "local_drift": 421.0,
+              "ridge_ar": 418.39884102401896
+            },
+            "observed_target": 427.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-25",
+            "last_observed": "2026-09-25",
+            "target": "2026-09-27",
+            "training_pairs": 7,
+            "forecasts": {
+              "persistence": 430.0,
+              "local_drift": 414.0,
+              "ridge_ar": 411.7474816494733
+            },
+            "observed_target": 423.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-26",
+            "last_observed": "2026-09-26",
+            "target": "2026-09-28",
+            "training_pairs": 8,
+            "forecasts": {
+              "persistence": 427.0,
+              "local_drift": 417.0,
+              "ridge_ar": 411.65497613865557
+            },
+            "observed_target": 418.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-27",
+            "last_observed": "2026-09-27",
+            "target": "2026-09-29",
+            "training_pairs": 9,
+            "forecasts": {
+              "persistence": 423.0,
+              "local_drift": 416.0,
+              "ridge_ar": 412.7199142376177
+            },
+            "observed_target": 415.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-28",
+            "last_observed": "2026-09-28",
+            "target": "2026-09-30",
+            "training_pairs": 10,
+            "forecasts": {
+              "persistence": 418.0,
+              "local_drift": 409.0,
+              "ridge_ar": 407.5579687917716
+            },
+            "observed_target": 412.0
+          }
+        ],
+        "persistence_all_dates": {
+          "n": 14,
+          "mae": 15.5,
+          "rmse": 16.70115479326419
+        },
+        "unit": "cm"
+      },
+      "3": {
+        "n": 4,
+        "metrics": {
+          "persistence": {
+            "n": 4,
+            "mae": 12.25,
+            "rmse": 12.298373876248844
+          },
+          "local_drift": {
+            "n": 4,
+            "mae": 6.375,
+            "rmse": 7.956915231419774
+          },
+          "ridge_ar": {
+            "n": 4,
+            "mae": 11.830825123731032,
+            "rmse": 12.278650237013979
+          }
+        },
+        "predictions": [
+          {
+            "status": "forecast",
+            "as_of": "2026-09-24",
+            "last_observed": "2026-09-24",
+            "target": "2026-09-27",
+            "training_pairs": 5,
+            "forecasts": {
+              "persistence": 437.0,
+              "local_drift": 413.0,
+              "ridge_ar": 408.92211468676317
+            },
+            "observed_target": 423.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-25",
+            "last_observed": "2026-09-25",
+            "target": "2026-09-28",
+            "training_pairs": 6,
+            "forecasts": {
+              "persistence": 430.0,
+              "local_drift": 406.0,
+              "ridge_ar": 402.72127195383564
+            },
+            "observed_target": 418.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-26",
+            "last_observed": "2026-09-26",
+            "target": "2026-09-29",
+            "training_pairs": 7,
+            "forecasts": {
+              "persistence": 427.0,
+              "local_drift": 412.0,
+              "ridge_ar": 403.77682411066706
+            },
+            "observed_target": 415.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-27",
+            "last_observed": "2026-09-27",
+            "target": "2026-09-30",
+            "training_pairs": 8,
+            "forecasts": {
+              "persistence": 423.0,
+              "local_drift": 412.5,
+              "ridge_ar": 405.25648875381
+            },
+            "observed_target": 412.0
+          }
+        ],
+        "persistence_all_dates": {
+          "n": 13,
+          "mae": 23.53846153846154,
+          "rmse": 25.148788011781768
+        },
+        "unit": "cm"
+      }
+    }
+  },
+  "first_gauge_threshold_forecast_before_restriction": {
+    "persistence": {
+      "available_eod": "2026-09-23",
+      "valid_for": "2026-09-24",
+      "value_cm": 446.0,
+      "calendar_days_before_restriction": 2
+    },
+    "local_drift": {
+      "available_eod": "2026-09-19",
+      "valid_for": "2026-09-22",
+      "value_cm": 442.0,
+      "calendar_days_before_restriction": 6
+    },
+    "ridge_ar": {
+      "available_eod": "2026-09-22",
+      "valid_for": "2026-09-23",
+      "value_cm": 442.29152971914806,
+      "calendar_days_before_restriction": 3
+    }
+  },
+  "official_forecast_window_check": {
+    "Усть-Куйга": {
+      "published_daily_n": 10,
+      "forecast_minimum_cm": 430,
+      "observed_daily_minimum_cm": 412.0,
+      "forecast_minus_daily_minimum_cm": 18.0
+    },
+    "Нижнеянск": {
+      "published_daily_n": 10,
+      "forecast_minimum_cm": 75,
+      "observed_daily_minimum_cm": 53.0,
+      "forecast_minus_daily_minimum_cm": 22.0
+    }
+  },
+  "ice_climatology": {
+    "freeze_up": {
+      "status": "insufficient_comparable_seasons",
+      "n": 0
+    },
+    "breakup": {
+      "status": "insufficient_comparable_seasons",
+      "n": 0
+    }
+  },
+  "forecast_risk_calibration": {
+    "status": "insufficient_labels",
+    "n": 0,
+    "brier": null
+  }
+}

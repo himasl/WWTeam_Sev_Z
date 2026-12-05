@@ -1,0 +1,91 @@
+{
+  "startup_seconds": 0.9925,
+  "measurements": [
+    {
+      "submit_http_seconds": 0.0074,
+      "until_terminal_http_seconds": 0.3691,
+      "child_seconds": 0.0431,
+      "queue_and_child_seconds": 0.3609,
+      "solver_seconds": 0.0113,
+      "submit_through_kpis_seconds": 0.3786
+    },
+    {
+      "submit_http_seconds": 0.007,
+      "until_terminal_http_seconds": 0.448,
+      "child_seconds": 0.0519,
+      "queue_and_child_seconds": 0.4396,
+      "solver_seconds": 0.0133,
+      "submit_through_kpis_seconds": 0.4574
+    },
+    {
+      "submit_http_seconds": 0.0071,
+      "until_terminal_http_seconds": 0.3645,
+      "child_seconds": 0.0431,
+      "queue_and_child_seconds": 0.3471,
+      "solver_seconds": 0.0099,
+      "submit_through_kpis_seconds": 0.3738
+    },
+    {
+      "submit_http_seconds": 0.0072,
+      "until_terminal_http_seconds": 0.3845,
+      "child_seconds": 0.0494,
+      "queue_and_child_seconds": 0.3664,
+      "solver_seconds": 0.0109,
+      "submit_through_kpis_seconds": 0.3959
+    },
+    {
+      "submit_http_seconds": 0.0071,
+      "until_terminal_http_seconds": 0.4014,
+      "child_seconds": 0.048,
+      "queue_and_child_seconds": 0.3819,
+      "solver_seconds": 0.0121,
+      "submit_through_kpis_seconds": 0.4152
+    }
+  ],
+  "approved": "prototype_approved",
+  "audit_events": 41,
+  "forecast_posts": 2,
+  "negative_checks": {
+    "anonymous": 401,
+    "analyst_cannot_enqueue": 403,
+    "repeat_approval": 409,
+    "invalid_budget": 422,
+    "invalid_route": 422,
+    "stale_forecast": "stale_latest_observation",
+    "approval_after_snapshot_change": 409,
+    "historical_result_preserved": true,
+    "cancelled": {
+      "status": "cancelled",
+      "result_http_status": 409
+    },
+    "timed_out": {
+      "status": "timed_out",
+      "result_http_status": 409
+    },
+    "no_transport": "infeasible",
+    "rejected_alternative_cannot_be_drafted": 409
+  },
+  "audit_actions": [
+    "draft_created",
+    "draft_prototype_approved",
+    "draft_requires_approval",
+    "run_cancelled",
+    "run_infeasible",
+    "run_queued",
+    "run_started",
+    "run_timed_out",
+    "run_verified",
+    "snapshot_created",
+    "snapshot_head_changed"
+  ],
+  "openapi_paths": 28,
+  "sensitivity_effect_rub": {
+    "cautious": -16000000.0,
+    "base": 5000000.0
+  },
+  "database": {
+    "migration": 3,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0
+  }
+}

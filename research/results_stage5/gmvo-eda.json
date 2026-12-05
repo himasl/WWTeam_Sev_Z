@@ -1,0 +1,411 @@
+{
+  "stations": {
+    "Усть-Куйга": {
+      "days": 1952,
+      "years": {
+        "2008": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2009": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2010": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2011": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2012": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2013": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2014": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2015": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2016": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2017": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2018": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2019": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2020": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2021": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2022": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2023": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        }
+      },
+      "first": "2008-06-01",
+      "last": "2023-09-30",
+      "min_cm": 365.0,
+      "max_cm": 1383.0,
+      "monthly_median_cm": {
+        "6": 777.0,
+        "7": 608.0,
+        "8": 596.5,
+        "9": 554.5
+      },
+      "autocorrelation": {
+        "1": {
+          "paired_days": 1936,
+          "pearson": 0.9759884385182263
+        },
+        "3": {
+          "paired_days": 1904,
+          "pearson": 0.8652012625368749
+        },
+        "5": {
+          "paired_days": 1872,
+          "pearson": 0.7536634407491185
+        },
+        "7": {
+          "paired_days": 1840,
+          "pearson": 0.6625883060274612
+        }
+      },
+      "daily_change_quantiles_cm": [
+        -155.0,
+        -34.5,
+        -8.0,
+        35.5,
+        213.0
+      ],
+      "future_or_unavailable_values_in_operational_features": false
+    },
+    "Нижнеянск": {
+      "days": 1952,
+      "years": {
+        "2008": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2009": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2010": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2011": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2012": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2013": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2014": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2015": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2016": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2017": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2018": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2019": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2020": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2021": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2022": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        },
+        "2023": {
+          "observed_days": 122,
+          "missing_within_span": 0,
+          "months": {
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        }
+      },
+      "first": "2008-06-01",
+      "last": "2023-09-30",
+      "min_cm": 38.0,
+      "max_cm": 454.0,
+      "monthly_median_cm": {
+        "6": 210.0,
+        "7": 160.0,
+        "8": 141.0,
+        "9": 136.0
+      },
+      "autocorrelation": {
+        "1": {
+          "paired_days": 1936,
+          "pearson": 0.9627093455176942
+        },
+        "3": {
+          "paired_days": 1904,
+          "pearson": 0.8474028880454348
+        },
+        "5": {
+          "paired_days": 1872,
+          "pearson": 0.749458808528771
+        },
+        "7": {
+          "paired_days": 1840,
+          "pearson": 0.675554781543868
+        }
+      },
+      "daily_change_quantiles_cm": [
+        -96.0,
+        -17.5,
+        -2.0,
+        17.0,
+        107.0
+      ],
+      "future_or_unavailable_values_in_operational_features": false
+    }
+  },
+  "cross_station": {
+    "overlap": 1952,
+    "pearson": 0.7442868152910257,
+    "used_as_feature": false
+  }
+}

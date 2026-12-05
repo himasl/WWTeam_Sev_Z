@@ -1,0 +1,316 @@
+{
+  "operational_provenance": "SYNTHETIC",
+  "consolidation": {
+    "before": {
+      "delivered_t": 12.0,
+      "shortage_t": 0.0,
+      "transport_cost_rub": 20000.0,
+      "fleet_load_factor": 0.5,
+      "loaded_transport_legs": 2.0,
+      "river_movement_ticks": 4.0,
+      "tonne_km": 240.0,
+      "cost_per_delivered_t_rub": 1666.6666666666667,
+      "on_time_delivery_share": 1.0
+    },
+    "after": {
+      "delivered_t": 12.0,
+      "shortage_t": 0.0,
+      "transport_cost_rub": 16000.0,
+      "fleet_load_factor": 1.0,
+      "loaded_transport_legs": 1.0,
+      "river_movement_ticks": 2.0,
+      "tonne_km": 240.0,
+      "cost_per_delivered_t_rub": 1333.3333333333333,
+      "on_time_delivery_share": 1.0
+    }
+  },
+  "closed_slots_and_reserve": {
+    "before": {
+      "delivered_t": 0.0,
+      "shortage_t": 12.0,
+      "transport_cost_rub": 0.0,
+      "fleet_load_factor": null,
+      "loaded_transport_legs": 0.0,
+      "river_movement_ticks": 0.0,
+      "tonne_km": 0.0,
+      "cost_per_delivered_t_rub": null,
+      "on_time_delivery_share": null
+    },
+    "after": {
+      "delivered_t": 12.0,
+      "shortage_t": 0.0,
+      "transport_cost_rub": 28000.0,
+      "fleet_load_factor": 1.0,
+      "loaded_transport_legs": 1.0,
+      "river_movement_ticks": 2.0,
+      "tonne_km": 240.0,
+      "cost_per_delivered_t_rub": 2333.3333333333335,
+      "on_time_delivery_share": 1.0
+    }
+  },
+  "yana_strong_vs_milp": {
+    "policies": {
+      "strong": {
+        "delivered_t": 40.0,
+        "shortage_t": 0.0,
+        "transport_cost_rub": 326000.0,
+        "fleet_load_factor": 0.7380952380952381,
+        "loaded_transport_legs": 4.0,
+        "river_movement_ticks": 13.0,
+        "tonne_km": 10692.0,
+        "cost_per_delivered_t_rub": 8150.0,
+        "on_time_delivery_share": 1.0
+      },
+      "milp": {
+        "delivered_t": 40.0,
+        "shortage_t": 0.0,
+        "transport_cost_rub": 316000.0,
+        "fleet_load_factor": 0.7380952380952381,
+        "loaded_transport_legs": 4.0,
+        "river_movement_ticks": 13.0,
+        "tonne_km": 10692.0,
+        "cost_per_delivered_t_rub": 7900.0,
+        "on_time_delivery_share": 1.0
+      }
+    },
+    "cost_reduction_percent": 3.067484662576687,
+    "solver_status": "optimal",
+    "proven_levels": [
+      "worst",
+      "shortage",
+      "targets",
+      "cost",
+      "changes"
+    ],
+    "action_window": {
+      "status": "verified",
+      "latest": 6,
+      "remaining": 3,
+      "service_limit": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "early_vs_late": {
+    "early": {
+      "cost": 316000.0,
+      "shortage": 0.0
+    },
+    "late": {
+      "cost": 192000.0,
+      "shortage": 6.0
+    },
+    "tradeoff": {
+      "additional_cost_rub": 124000.0,
+      "prevented_shortage_t": 6.0,
+      "break_even_prevented_loss_rub": 124000.0,
+      "cost_per_prevented_shortage_t_rub": 20666.666666666668
+    },
+    "published_context": {
+      "published_date": "2026-09-21",
+      "time_as_listed": "12:14:56",
+      "timezone_recorded": false,
+      "window": "2026-09-21/2026-09-30",
+      "minimum_gauge_ust_kuiga_cm": 430,
+      "minimum_depth_ust_kuiga_severny_cm": 130,
+      "calendar_days_before_restriction": 4,
+      "source": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?code=rech-22-sever-21-09-2026&section=north-bulletin"
+    }
+  },
+  "control_probability_030": {
+    "policies": {
+      "fixed": {
+        "cost_rub": 380000.0,
+        "shortage_t": 4.5
+      },
+      "strong": {
+        "cost_rub": 348000.0,
+        "shortage_t": 0.0
+      },
+      "milp": {
+        "cost_rub": 348000.0,
+        "shortage_t": 0.0
+      }
+    },
+    "solver_status": "optimal",
+    "proven_levels": [
+      "worst",
+      "shortage",
+      "targets",
+      "cost",
+      "changes"
+    ],
+    "analytical_combinations": 176
+  },
+  "illustrative_carrier_economics": {
+    "schema": "zavoz.economics.v1",
+    "currency": "RUB",
+    "perspective": "carrier",
+    "status": "assumption_based",
+    "scenarios": {
+      "cautious": {
+        "before": {
+          "inputs": {
+            "period_days": 365,
+            "avoidable_expense_pool_rub": 0,
+            "avoided_fraction": 0,
+            "available_extra_capacity_t": 0,
+            "paying_demand_t": 0,
+            "margin_per_t_rub": 0,
+            "additional_opex_rub": 0,
+            "implementation_rub": 0,
+            "recurring_cost_rub": 0
+          },
+          "avoided_expenses_rub": 0,
+          "additional_paid_volume_t": 0,
+          "additional_contribution_margin_rub": 0,
+          "incremental_expenses_rub": 0,
+          "net_effect_rub": 0,
+          "break_even_avoided_expenses_rub": 0,
+          "break_even_avoided_fraction": null,
+          "break_even_feasible_from_expense_pool": true,
+          "net_effect_at_avoided_fraction_plus_5pp_rub": 0.0,
+          "sensitivity_avoided_fraction_plus_one_pp_rub": 0.0,
+          "sensitivity_additional_opex_plus_one_rub": -1,
+          "sensitivity_margin_per_t_plus_one_rub": 0,
+          "net_effect_delta_from_before_rub": 0
+        },
+        "pilot": {
+          "inputs": {
+            "period_days": 365,
+            "avoidable_expense_pool_rub": 12000000,
+            "avoided_fraction": 0.1,
+            "available_extra_capacity_t": 0,
+            "paying_demand_t": 0,
+            "margin_per_t_rub": 0,
+            "additional_opex_rub": 700000,
+            "implementation_rub": 3600000,
+            "recurring_cost_rub": 1000000
+          },
+          "avoided_expenses_rub": 1200000.0,
+          "additional_paid_volume_t": 0,
+          "additional_contribution_margin_rub": 0,
+          "incremental_expenses_rub": 5300000,
+          "net_effect_rub": -4100000.0,
+          "break_even_avoided_expenses_rub": 5300000,
+          "break_even_avoided_fraction": 0.44166666666666665,
+          "break_even_feasible_from_expense_pool": true,
+          "net_effect_at_avoided_fraction_plus_5pp_rub": -3500000.0,
+          "sensitivity_avoided_fraction_plus_one_pp_rub": 120000.0,
+          "sensitivity_additional_opex_plus_one_rub": -1,
+          "sensitivity_margin_per_t_plus_one_rub": 0,
+          "net_effect_delta_from_before_rub": -4100000.0
+        },
+        "scale": {
+          "inputs": {
+            "period_days": 365,
+            "avoidable_expense_pool_rub": 60000000,
+            "avoided_fraction": 0.1,
+            "available_extra_capacity_t": 0,
+            "paying_demand_t": 0,
+            "margin_per_t_rub": 0,
+            "additional_opex_rub": 4000000,
+            "implementation_rub": 14000000,
+            "recurring_cost_rub": 4000000
+          },
+          "avoided_expenses_rub": 6000000.0,
+          "additional_paid_volume_t": 0,
+          "additional_contribution_margin_rub": 0,
+          "incremental_expenses_rub": 22000000,
+          "net_effect_rub": -16000000.0,
+          "break_even_avoided_expenses_rub": 22000000,
+          "break_even_avoided_fraction": 0.36666666666666664,
+          "break_even_feasible_from_expense_pool": true,
+          "net_effect_at_avoided_fraction_plus_5pp_rub": -13000000.0,
+          "sensitivity_avoided_fraction_plus_one_pp_rub": 600000.0,
+          "sensitivity_additional_opex_plus_one_rub": -1,
+          "sensitivity_margin_per_t_plus_one_rub": 0,
+          "net_effect_delta_from_before_rub": -16000000.0
+        }
+      },
+      "base": {
+        "before": {
+          "inputs": {
+            "period_days": 365,
+            "avoidable_expense_pool_rub": 0,
+            "avoided_fraction": 0,
+            "available_extra_capacity_t": 0,
+            "paying_demand_t": 0,
+            "margin_per_t_rub": 0,
+            "additional_opex_rub": 0,
+            "implementation_rub": 0,
+            "recurring_cost_rub": 0
+          },
+          "avoided_expenses_rub": 0,
+          "additional_paid_volume_t": 0,
+          "additional_contribution_margin_rub": 0,
+          "incremental_expenses_rub": 0,
+          "net_effect_rub": 0,
+          "break_even_avoided_expenses_rub": 0,
+          "break_even_avoided_fraction": null,
+          "break_even_feasible_from_expense_pool": true,
+          "net_effect_at_avoided_fraction_plus_5pp_rub": 0.0,
+          "sensitivity_avoided_fraction_plus_one_pp_rub": 0.0,
+          "sensitivity_additional_opex_plus_one_rub": -1,
+          "sensitivity_margin_per_t_plus_one_rub": 0,
+          "net_effect_delta_from_before_rub": 0
+        },
+        "pilot": {
+          "inputs": {
+            "period_days": 365,
+            "avoidable_expense_pool_rub": 20000000,
+            "avoided_fraction": 0.25,
+            "available_extra_capacity_t": 0,
+            "paying_demand_t": 0,
+            "margin_per_t_rub": 0,
+            "additional_opex_rub": 1000000,
+            "implementation_rub": 3600000,
+            "recurring_cost_rub": 1000000
+          },
+          "avoided_expenses_rub": 5000000.0,
+          "additional_paid_volume_t": 0,
+          "additional_contribution_margin_rub": 0,
+          "incremental_expenses_rub": 5600000,
+          "net_effect_rub": -600000.0,
+          "break_even_avoided_expenses_rub": 5600000,
+          "break_even_avoided_fraction": 0.28,
+          "break_even_feasible_from_expense_pool": true,
+          "net_effect_at_avoided_fraction_plus_5pp_rub": 400000.0,
+          "sensitivity_avoided_fraction_plus_one_pp_rub": 200000.0,
+          "sensitivity_additional_opex_plus_one_rub": -1,
+          "sensitivity_margin_per_t_plus_one_rub": 0,
+          "net_effect_delta_from_before_rub": -600000.0
+        },
+        "scale": {
+          "inputs": {
+            "period_days": 365,
+            "avoidable_expense_pool_rub": 120000000,
+            "avoided_fraction": 0.25,
+            "available_extra_capacity_t": 0,
+            "paying_demand_t": 0,
+            "margin_per_t_rub": 0,
+            "additional_opex_rub": 7000000,
+            "implementation_rub": 14000000,
+            "recurring_cost_rub": 4000000
+          },
+          "avoided_expenses_rub": 30000000.0,
+          "additional_paid_volume_t": 0,
+          "additional_contribution_margin_rub": 0,
+          "incremental_expenses_rub": 25000000,
+          "net_effect_rub": 5000000.0,
+          "break_even_avoided_expenses_rub": 25000000,
+          "break_even_avoided_fraction": 0.20833333333333334,
+          "break_even_feasible_from_expense_pool": true,
+          "net_effect_at_avoided_fraction_plus_5pp_rub": 11000000.0,
+          "sensitivity_avoided_fraction_plus_one_pp_rub": 1200000.0,
+          "sensitivity_additional_opex_plus_one_rub": -1,
+          "sensitivity_margin_per_t_plus_one_rub": 0,
+          "net_effect_delta_from_before_rub": 5000000.0
+        }
+      }
+    },
+    "scope": "Carrier expenses and contribution margin only. Regional budget and social effects are excluded.",
+    "input_rule": "Use distinct avoidable expenses and extra operating costs. Paid-cargo unit margin must already deduct its variable cost; do not enter that cost twice."
+  }
+}

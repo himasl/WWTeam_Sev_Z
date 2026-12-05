@@ -1,0 +1,144 @@
+{
+  "startup_seconds": 1.7563,
+  "measurements": [
+    {
+      "submit_http_seconds": 0.009,
+      "until_terminal_http_seconds": 0.6436,
+      "child_seconds": 0.0639,
+      "queue_and_child_seconds": 0.6265,
+      "solver_seconds": 0.0121,
+      "submit_through_kpis_seconds": 0.6573
+    },
+    {
+      "submit_http_seconds": 0.0083,
+      "until_terminal_http_seconds": 0.4737,
+      "child_seconds": 0.0764,
+      "queue_and_child_seconds": 0.4376,
+      "solver_seconds": 0.0111,
+      "submit_through_kpis_seconds": 0.4846
+    },
+    {
+      "submit_http_seconds": 0.0084,
+      "until_terminal_http_seconds": 0.4874,
+      "child_seconds": 0.0715,
+      "queue_and_child_seconds": 0.4759,
+      "solver_seconds": 0.03,
+      "submit_through_kpis_seconds": 0.4973
+    },
+    {
+      "submit_http_seconds": 0.0078,
+      "until_terminal_http_seconds": 0.5051,
+      "child_seconds": 0.0587,
+      "queue_and_child_seconds": 0.4899,
+      "solver_seconds": 0.0132,
+      "submit_through_kpis_seconds": 0.5199
+    },
+    {
+      "submit_http_seconds": 0.0097,
+      "until_terminal_http_seconds": 0.4391,
+      "child_seconds": 0.0702,
+      "queue_and_child_seconds": 0.4212,
+      "solver_seconds": 0.0143,
+      "submit_through_kpis_seconds": 0.4659
+    }
+  ],
+  "approved": "prototype_approved",
+  "audit_events": 79,
+  "forecast_posts": 2,
+  "negative_checks": {
+    "anonymous": 401,
+    "analyst_cannot_enqueue": 403,
+    "repeat_approval": 409,
+    "invalid_budget": 422,
+    "invalid_route": 422,
+    "stale_forecast": "stale_latest_observation",
+    "approval_after_snapshot_change": 409,
+    "historical_result_preserved": true,
+    "cancelled": {
+      "status": "cancelled",
+      "result_http_status": 409
+    },
+    "timed_out": {
+      "status": "timed_out",
+      "result_http_status": 409
+    },
+    "no_transport": "infeasible",
+    "rejected_alternative_cannot_be_drafted": 409
+  },
+  "audit_actions": [
+    "draft_created",
+    "draft_prototype_approved",
+    "draft_requires_approval",
+    "run_cancelled",
+    "run_infeasible",
+    "run_queued",
+    "run_started",
+    "run_timed_out",
+    "run_verified",
+    "snapshot_created",
+    "snapshot_head_changed"
+  ],
+  "openapi_paths": 34,
+  "stage5": {
+    "artifact": "d713d45f7faf3542db67009d5402bc55b16351c05c6e7c970d781d2bcb4a5a2b",
+    "stale_status": "stale",
+    "rolling_cases": 4,
+    "cases": {
+      "persistence": {
+        "model_cost_rub": 204000,
+        "forecast_id": "42c680c2dd888207547cebe060dc10bd6cce1a994afbab04d8928c4f5d2129f4",
+        "signal": "no_gauge_alert"
+      },
+      "trend-candidate": {
+        "model_cost_rub": 316000,
+        "forecast_id": "42c680c2dd888207547cebe060dc10bd6cce1a994afbab04d8928c4f5d2129f4",
+        "signal": "predicted_restriction"
+      }
+    }
+  },
+  "stage51": {
+    "forecast_artifact": "39a59ec1507b6c1fadd969dd8bf4116a3be1ccb35411a8aa7a7822d3b52336d8",
+    "measurements": {
+      "stage51-2026-09-21-reactive": {
+        "elapsed_submit_to_verified_kpi_s": 0.5118,
+        "signaled": "no_early_information",
+        "solver_status": "optimal"
+      },
+      "stage51-2026-09-21-persistence": {
+        "elapsed_submit_to_verified_kpi_s": 0.4649,
+        "signaled": "no_gauge_alert",
+        "solver_status": "optimal"
+      },
+      "stage51-2026-09-21-external": {
+        "elapsed_submit_to_verified_kpi_s": 0.4254,
+        "signaled": "predicted_restriction",
+        "solver_status": "optimal"
+      },
+      "stage51-2026-09-21-trend": {
+        "elapsed_submit_to_verified_kpi_s": 0.4481,
+        "signaled": "predicted_restriction",
+        "solver_status": "optimal"
+      },
+      "stage51-2026-09-21-ridge": {
+        "elapsed_submit_to_verified_kpi_s": 0.4984,
+        "signaled": "predicted_restriction",
+        "solver_status": "optimal"
+      },
+      "stage51-2026-09-21-interval-stress": {
+        "elapsed_submit_to_verified_kpi_s": 0.6435,
+        "signaled": "predicted_restriction",
+        "solver_status": "optimal"
+      }
+    },
+    "roles_and_prior_results_verified": true
+  },
+  "sensitivity_effect_rub": {
+    "cautious": -16000000.0,
+    "base": 5000000.0
+  },
+  "database": {
+    "migration": 3,
+    "integrity_check": "ok",
+    "foreign_key_violations": 0
+  }
+}

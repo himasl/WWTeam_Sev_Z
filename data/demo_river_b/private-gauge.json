@@ -1,0 +1,480 @@
+{
+  "schema": "zavoz.gauge-observations.v1",
+  "station_id": "private-gauge",
+  "source_id": "demo-private",
+  "unit": "cm",
+  "vertical_datum": "private-gauge-datum",
+  "provenance": "SYNTHETIC",
+  "observations": [
+    {
+      "observed_at": "2027-04-01",
+      "available_at": "2027-04-01",
+      "level": 154
+    },
+    {
+      "observed_at": "2027-04-02",
+      "available_at": "2027-04-02",
+      "level": 158
+    },
+    {
+      "observed_at": "2027-04-03",
+      "available_at": "2027-04-03",
+      "level": 162
+    },
+    {
+      "observed_at": "2027-04-04",
+      "available_at": "2027-04-04",
+      "level": 163
+    },
+    {
+      "observed_at": "2027-04-05",
+      "available_at": "2027-04-05",
+      "level": 167
+    },
+    {
+      "observed_at": "2027-04-06",
+      "available_at": "2027-04-06",
+      "level": 171
+    },
+    {
+      "observed_at": "2027-04-07",
+      "available_at": "2027-04-07",
+      "level": 172
+    },
+    {
+      "observed_at": "2027-04-08",
+      "available_at": "2027-04-08",
+      "level": 162
+    },
+    {
+      "observed_at": "2027-04-09",
+      "available_at": "2027-04-09",
+      "level": 166
+    },
+    {
+      "observed_at": "2027-04-10",
+      "available_at": "2027-04-10",
+      "level": 167
+    },
+    {
+      "observed_at": "2027-04-11",
+      "available_at": "2027-04-11",
+      "level": 171
+    },
+    {
+      "observed_at": "2027-04-12",
+      "available_at": "2027-04-12",
+      "level": 175
+    },
+    {
+      "observed_at": "2027-04-13",
+      "available_at": "2027-04-13",
+      "level": 176
+    },
+    {
+      "observed_at": "2027-04-14",
+      "available_at": "2027-04-14",
+      "level": 180
+    },
+    {
+      "observed_at": "2027-04-15",
+      "available_at": "2027-04-15",
+      "level": 170
+    },
+    {
+      "observed_at": "2027-04-16",
+      "available_at": "2027-04-16",
+      "level": 171
+    },
+    {
+      "observed_at": "2027-04-17",
+      "available_at": "2027-04-17",
+      "level": 175
+    },
+    {
+      "observed_at": "2027-04-18",
+      "available_at": "2027-04-18",
+      "level": 179
+    },
+    {
+      "observed_at": "2027-04-19",
+      "available_at": "2027-04-19",
+      "level": 180
+    },
+    {
+      "observed_at": "2027-04-20",
+      "available_at": "2027-04-20",
+      "level": 184
+    },
+    {
+      "observed_at": "2027-04-21",
+      "available_at": "2027-04-21",
+      "level": 188
+    },
+    {
+      "observed_at": "2027-04-22",
+      "available_at": "2027-04-22",
+      "level": 175
+    },
+    {
+      "observed_at": "2027-04-23",
+      "available_at": "2027-04-23",
+      "level": 179
+    },
+    {
+      "observed_at": "2027-04-24",
+      "available_at": "2027-04-24",
+      "level": 183
+    },
+    {
+      "observed_at": "2027-04-25",
+      "available_at": "2027-04-25",
+      "level": 184
+    },
+    {
+      "observed_at": "2027-04-26",
+      "available_at": "2027-04-26",
+      "level": 188
+    },
+    {
+      "observed_at": "2027-04-27",
+      "available_at": "2027-04-27",
+      "level": 192
+    },
+    {
+      "observed_at": "2027-04-28",
+      "available_at": "2027-04-28",
+      "level": 193
+    },
+    {
+      "observed_at": "2027-04-29",
+      "available_at": "2027-04-29",
+      "level": 183
+    },
+    {
+      "observed_at": "2027-04-30",
+      "available_at": "2027-04-30",
+      "level": 187
+    },
+    {
+      "observed_at": "2027-05-01",
+      "available_at": "2027-05-01",
+      "level": 188
+    },
+    {
+      "observed_at": "2027-05-02",
+      "available_at": "2027-05-02",
+      "level": 192
+    },
+    {
+      "observed_at": "2027-05-03",
+      "available_at": "2027-05-03",
+      "level": 196
+    },
+    {
+      "observed_at": "2027-05-04",
+      "available_at": "2027-05-04",
+      "level": 197
+    },
+    {
+      "observed_at": "2027-05-05",
+      "available_at": "2027-05-05",
+      "level": 201
+    },
+    {
+      "observed_at": "2027-05-06",
+      "available_at": "2027-05-06",
+      "level": 191
+    },
+    {
+      "observed_at": "2027-05-07",
+      "available_at": "2027-05-07",
+      "level": 192
+    },
+    {
+      "observed_at": "2027-05-08",
+      "available_at": "2027-05-08",
+      "level": 196
+    },
+    {
+      "observed_at": "2027-05-09",
+      "available_at": "2027-05-09",
+      "level": 200
+    },
+    {
+      "observed_at": "2027-05-10",
+      "available_at": "2027-05-10",
+      "level": 201
+    },
+    {
+      "observed_at": "2027-05-11",
+      "available_at": "2027-05-11",
+      "level": 205
+    },
+    {
+      "observed_at": "2027-05-12",
+      "available_at": "2027-05-12",
+      "level": 209
+    },
+    {
+      "observed_at": "2027-05-13",
+      "available_at": "2027-05-13",
+      "level": 196
+    },
+    {
+      "observed_at": "2027-05-14",
+      "available_at": "2027-05-14",
+      "level": 200
+    },
+    {
+      "observed_at": "2027-05-15",
+      "available_at": "2027-05-15",
+      "level": 204
+    },
+    {
+      "observed_at": "2027-05-16",
+      "available_at": "2027-05-16",
+      "level": 205
+    },
+    {
+      "observed_at": "2027-05-17",
+      "available_at": "2027-05-17",
+      "level": 209
+    },
+    {
+      "observed_at": "2027-05-18",
+      "available_at": "2027-05-18",
+      "level": 213
+    },
+    {
+      "observed_at": "2027-05-19",
+      "available_at": "2027-05-19",
+      "level": 214
+    },
+    {
+      "observed_at": "2027-05-20",
+      "available_at": "2027-05-20",
+      "level": 204
+    },
+    {
+      "observed_at": "2027-05-21",
+      "available_at": "2027-05-21",
+      "level": 208
+    },
+    {
+      "observed_at": "2027-05-22",
+      "available_at": "2027-05-22",
+      "level": 209
+    },
+    {
+      "observed_at": "2027-05-23",
+      "available_at": "2027-05-23",
+      "level": 213
+    },
+    {
+      "observed_at": "2027-05-24",
+      "available_at": "2027-05-24",
+      "level": 217
+    },
+    {
+      "observed_at": "2027-05-25",
+      "available_at": "2027-05-25",
+      "level": 218
+    },
+    {
+      "observed_at": "2027-05-26",
+      "available_at": "2027-05-26",
+      "level": 222
+    },
+    {
+      "observed_at": "2027-05-27",
+      "available_at": "2027-05-27",
+      "level": 212
+    },
+    {
+      "observed_at": "2027-05-28",
+      "available_at": "2027-05-28",
+      "level": 213
+    },
+    {
+      "observed_at": "2027-05-29",
+      "available_at": "2027-05-29",
+      "level": 217
+    },
+    {
+      "observed_at": "2027-05-30",
+      "available_at": "2027-05-30",
+      "level": 221
+    },
+    {
+      "observed_at": "2027-05-31",
+      "available_at": "2027-05-31",
+      "level": 222
+    },
+    {
+      "observed_at": "2027-06-01",
+      "available_at": "2027-06-01",
+      "level": 226
+    },
+    {
+      "observed_at": "2027-06-02",
+      "available_at": "2027-06-02",
+      "level": 230
+    },
+    {
+      "observed_at": "2027-06-03",
+      "available_at": "2027-06-03",
+      "level": 217
+    },
+    {
+      "observed_at": "2027-06-04",
+      "available_at": "2027-06-04",
+      "level": 221
+    },
+    {
+      "observed_at": "2027-06-05",
+      "available_at": "2027-06-05",
+      "level": 225
+    },
+    {
+      "observed_at": "2027-06-06",
+      "available_at": "2027-06-06",
+      "level": 226
+    },
+    {
+      "observed_at": "2027-06-07",
+      "available_at": "2027-06-07",
+      "level": 230
+    },
+    {
+      "observed_at": "2027-06-08",
+      "available_at": "2027-06-08",
+      "level": 234
+    },
+    {
+      "observed_at": "2027-06-09",
+      "available_at": "2027-06-09",
+      "level": 235
+    },
+    {
+      "observed_at": "2027-06-10",
+      "available_at": "2027-06-10",
+      "level": 225
+    },
+    {
+      "observed_at": "2027-06-11",
+      "available_at": "2027-06-11",
+      "level": 229
+    },
+    {
+      "observed_at": "2027-06-12",
+      "available_at": "2027-06-12",
+      "level": 230
+    },
+    {
+      "observed_at": "2027-06-13",
+      "available_at": "2027-06-13",
+      "level": 234
+    },
+    {
+      "observed_at": "2027-06-14",
+      "available_at": "2027-06-14",
+      "level": 238
+    },
+    {
+      "observed_at": "2027-06-15",
+      "available_at": "2027-06-15",
+      "level": 239
+    },
+    {
+      "observed_at": "2027-06-16",
+      "available_at": "2027-06-16",
+      "level": 243
+    },
+    {
+      "observed_at": "2027-06-17",
+      "available_at": "2027-06-17",
+      "level": 233
+    },
+    {
+      "observed_at": "2027-06-18",
+      "available_at": "2027-06-18",
+      "level": 234
+    },
+    {
+      "observed_at": "2027-06-19",
+      "available_at": "2027-06-19",
+      "level": 238
+    },
+    {
+      "observed_at": "2027-06-20",
+      "available_at": "2027-06-20",
+      "level": 242
+    },
+    {
+      "observed_at": "2027-06-21",
+      "available_at": "2027-06-21",
+      "level": 243
+    },
+    {
+      "observed_at": "2027-06-22",
+      "available_at": "2027-06-22",
+      "level": 247
+    },
+    {
+      "observed_at": "2027-06-23",
+      "available_at": "2027-06-23",
+      "level": 251
+    },
+    {
+      "observed_at": "2027-06-24",
+      "available_at": "2027-06-24",
+      "level": 238
+    },
+    {
+      "observed_at": "2027-06-25",
+      "available_at": "2027-06-25",
+      "level": 242
+    },
+    {
+      "observed_at": "2027-06-26",
+      "available_at": "2027-06-26",
+      "level": 246
+    },
+    {
+      "observed_at": "2027-06-27",
+      "available_at": "2027-06-27",
+      "level": 247
+    },
+    {
+      "observed_at": "2027-06-28",
+      "available_at": "2027-06-28",
+      "level": 251
+    },
+    {
+      "observed_at": "2027-06-29",
+      "available_at": "2027-06-29",
+      "level": 255
+    },
+    {
+      "observed_at": "2027-06-30",
+      "available_at": "2027-06-30",
+      "level": 256
+    },
+    {
+      "observed_at": "2027-07-01",
+      "available_at": "2027-07-01",
+      "level": 246
+    },
+    {
+      "observed_at": "2027-07-02",
+      "available_at": "2027-07-02",
+      "level": 250
+    },
+    {
+      "observed_at": "2027-07-03",
+      "available_at": "2027-07-03",
+      "level": 251
+    }
+  ]
+}

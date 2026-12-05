@@ -1,0 +1,10 @@
+{
+  "scoped_history": true,
+  "ordered_keyset_pagination": true,
+  "foreign_cursors_404": true,
+  "foreign_snapshot_filter_empty": true,
+  "limit_enforced": true,
+  "old_result_unchanged": true,
+  "retired_drafts_rejected_409": true,
+  "new_case_hash_changed": true
+}

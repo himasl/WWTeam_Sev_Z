@@ -1,0 +1,92 @@
+{
+  "status": "verified",
+  "sources": {
+    "Усть-Куйга": {
+      "publisher": "АИС ГМВО via Уровень-Спутник",
+      "post_code": "3446",
+      "url": "https://level-satellite.ru/api/export",
+      "sha256": "08d22a0b32e3e7e377ab865ee79f19b44e4ecb170fa354623033a7c3b0694dee",
+      "raw_rows": 2824,
+      "first_observation": "2008-05-18",
+      "last_observation": "2023-10-31",
+      "modeled_rows": 1952,
+      "datum_metadata": [
+        "0.0",
+        "БС | усл."
+      ],
+      "actual_available_at": null,
+      "assumed_lag_days": 1,
+      "series_id": "44c3b2a55b418e51736f33a6d7678466251228d17fc298954658726383b875d2",
+      "scope": "archival research, unverified equivalence to bulletin datum"
+    },
+    "Нижнеянск": {
+      "publisher": "АИС ГМВО via Уровень-Спутник",
+      "post_code": "3864",
+      "url": "https://level-satellite.ru/api/export",
+      "sha256": "c9e887ece7205e20ea49b06f6df7485cb4477f22a37995dbf337062c098fb4ae",
+      "raw_rows": 5844,
+      "first_observation": "2008-01-01",
+      "last_observation": "2023-12-31",
+      "modeled_rows": 1952,
+      "datum_metadata": [
+        "0.0",
+        "БС | усл."
+      ],
+      "actual_available_at": null,
+      "assumed_lag_days": 1,
+      "series_id": "a8178fd9c7d51f3261f411352878d598b97b008c62250f7e9be391a1e88ab078",
+      "scope": "archival research, unverified equivalence to bulletin datum"
+    }
+  },
+  "version_verification": {
+    "Усть-Куйга": {
+      "expected": "08d22a0b32e3e7e377ab865ee79f19b44e4ecb170fa354623033a7c3b0694dee",
+      "observed": "08d22a0b32e3e7e377ab865ee79f19b44e4ecb170fa354623033a7c3b0694dee",
+      "matches_stage5": true,
+      "season_days": {
+        "2008": 122,
+        "2009": 122,
+        "2010": 122,
+        "2011": 122,
+        "2012": 122,
+        "2013": 122,
+        "2014": 122,
+        "2015": 122,
+        "2016": 122,
+        "2017": 122,
+        "2018": 122,
+        "2019": 122,
+        "2020": 122,
+        "2021": 122,
+        "2022": 122,
+        "2023": 122
+      }
+    },
+    "Нижнеянск": {
+      "expected": "c9e887ece7205e20ea49b06f6df7485cb4477f22a37995dbf337062c098fb4ae",
+      "observed": "c9e887ece7205e20ea49b06f6df7485cb4477f22a37995dbf337062c098fb4ae",
+      "matches_stage5": true,
+      "season_days": {
+        "2008": 122,
+        "2009": 122,
+        "2010": 122,
+        "2011": 122,
+        "2012": 122,
+        "2013": 122,
+        "2014": 122,
+        "2015": 122,
+        "2016": 122,
+        "2017": 122,
+        "2018": 122,
+        "2019": 122,
+        "2020": 122,
+        "2021": 122,
+        "2022": 122,
+        "2023": 122
+      }
+    }
+  },
+  "operational_cutoff_supported": false,
+  "shared_vertical_datum_verified": false,
+  "raw_redistribution": false
+}

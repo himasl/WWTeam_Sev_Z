@@ -1,0 +1,22 @@
+{
+  "old_code": "stage5-1/zavoz",
+  "new_code": "stage5-2/zavoz-stage5-1",
+  "unchanged_api_responses": 9,
+  "foreign_history_404": 8,
+  "old_user_version": 3,
+  "adopted_user_version": 3,
+  "old_database_unchanged": true,
+  "same_rows": {
+    "runs": 1,
+    "drafts": 1,
+    "audit": 27
+  },
+  "snapshots_old_and_adopted": [
+    21,
+    21
+  ],
+  "forecasts_old_and_adopted": [
+    6,
+    6
+  ]
+}

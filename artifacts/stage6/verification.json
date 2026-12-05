@@ -1,0 +1,227 @@
+{
+  "input_sha256": "642757566b0f6d5f087821be8c3a104c0b764c7d5aca107810aaf022e811c9cb",
+  "verified_clean_source": true,
+  "backend_source_changed": false,
+  "baseline": {
+    "pytest": {
+      "passed": 161,
+      "seconds": 32.06,
+      "exit_code": 0
+    },
+    "multicarrier_http": {
+      "exit_code": 0
+    }
+  },
+  "commands": {
+    "python -m pytest -q -p no:cacheprovider": {
+      "exit_code": 0,
+      "passed": 161,
+      "skipped": 0,
+      "hypothesis": true,
+      "duration_seconds": 79.82
+    },
+    "python -m research.verify_multicarrier": {
+      "exit_code": 0,
+      "profiles": 2,
+      "actual_http": true
+    },
+    "npm ci --offline": {
+      "exit_code": 0,
+      "cached_dependencies": true
+    },
+    "npm run typecheck": {
+      "exit_code": 0
+    },
+    "npm run lint": {
+      "exit_code": 0
+    },
+    "npm test": {
+      "exit_code": 0,
+      "passed": 8,
+      "skipped": 0
+    },
+    "npm run build": {
+      "exit_code": 0,
+      "assets": [
+        "dist/index.html                       0.74 kB │ gzip:   0.45 kB",
+        "dist/assets/index-Y1fO7kgC.css       97.71 kB │ gzip:  16.63 kB",
+        "dist/assets/charts-CmXi7Vxt.js      384.71 kB │ gzip: 113.82 kB",
+        "dist/assets/index-CYFuBKvg.js       437.16 kB │ gzip: 141.13 kB",
+        "dist/assets/maplibre-BLMSJHck.js  1,054.11 kB │ gzip: 285.01 kB"
+      ]
+    },
+    "npm run e2e -- --reporter=list": {
+      "exit_code": 0,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "conditions": [
+        "real FastAPI and SQLite",
+        "Chromium with reduced motion",
+        "isolated test credentials",
+        "production preview"
+      ],
+      "cases": [
+        {
+          "source": "e2e/geo-forecast.spec.ts:5:1",
+          "case": "при переходе с desktop на 390 px карта Яны сохраняет узлы и подписи в кадре",
+          "elapsed": "4.4s",
+          "outcome": "passed"
+        },
+        {
+          "source": "e2e/operations.spec.ts:62:1",
+          "case": "ЛОРП, карта, архивный прогноз, реальный расчёт и решение по проекту",
+          "elapsed": "12.8s",
+          "outcome": "passed"
+        },
+        {
+          "source": "e2e/operations.spec.ts:137:1",
+          "case": "смена организации, частный ряд, закрытие слотов, запрет архивной истории",
+          "elapsed": "7.9s",
+          "outcome": "passed"
+        },
+        {
+          "source": "e2e/operations.spec.ts:176:1",
+          "case": "состояния ошибок и завершение polling",
+          "elapsed": "8.4s",
+          "outcome": "passed"
+        },
+        {
+          "source": "e2e/operations.spec.ts:214:1",
+          "case": "визуальные размеры и клавиатура",
+          "elapsed": "4.9s",
+          "outcome": "passed"
+        },
+        {
+          "source": "e2e/operations.spec.ts:235:1",
+          "case": "устаревший черновик остаётся историей, а пустая геометрия показана явно",
+          "elapsed": "4.3s",
+          "outcome": "passed"
+        },
+        {
+          "source": "e2e/operations.spec.ts:268:1",
+          "case": "без WebGL остаётся доступен список участков",
+          "elapsed": "1.7s",
+          "outcome": "passed"
+        },
+        {
+          "source": "e2e/operations.spec.ts:286:1",
+          "case": "отмена отправляет серверную команду и учитывает гонку завершения",
+          "elapsed": "2.2s",
+          "outcome": "passed"
+        },
+        {
+          "source": "e2e/operations.spec.ts:314:1",
+          "case": "ответ запуска старого снимка не активируется в новом кейсе",
+          "elapsed": "2.4s",
+          "outcome": "passed"
+        },
+        {
+          "source": "e2e/secondary.spec.ts:27:1",
+          "case": "demo carrier uses backend economics, verified recipient volumes and scoped sources",
+          "elapsed": "4.9s",
+          "outcome": "passed"
+        },
+        {
+          "source": "e2e/secondary.spec.ts:73:1",
+          "case": "LORP history separates dated publications from model outcomes and opens the actual replay case",
+          "elapsed": "2.8s",
+          "outcome": "passed"
+        },
+        {
+          "source": "e2e/secondary.spec.ts:94:1",
+          "case": "a rejected alternative with simulated KPI stays out of verified selectors",
+          "elapsed": "4.1s",
+          "outcome": "passed"
+        }
+      ]
+    },
+    "WebKit launch": {
+      "exit_code": 1,
+      "skipped_tests": true,
+      "reason": "missing libgtk-4, libgraphene, libharfbuzz-icu and additional host shared libraries"
+    }
+  },
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "linux": "Debian GNU/Linux 13 (trixie)",
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "cpu_available": 3,
+    "dependencies": {
+      "fastapi": "0.121.3",
+      "pydantic": "2.12.4",
+      "uvicorn": "0.38.0",
+      "scipy": "1.15.3",
+      "numpy": "2.2.6",
+      "httpx": "0.28.1",
+      "pytest": "8.4.2",
+      "hypothesis": "6.140.2"
+    },
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "browser": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+    "frontend_packages": {
+      "@tanstack/react-query": "5.90.21",
+      "lucide-react": "0.577.0",
+      "maplibre-gl": "5.24.1",
+      "react": "19.2.7",
+      "react-dom": "19.2.7",
+      "react-router-dom": "7.18.7",
+      "recharts": "3.8.0",
+      "@eslint/js": "9.39.4",
+      "@playwright/test": "1.61.0",
+      "@types/node": "24.10.13",
+      "@types/react": "19.2.14",
+      "@types/react-dom": "19.2.3",
+      "eslint": "9.39.4",
+      "openapi-typescript": "7.13.0",
+      "typescript": "5.9.3",
+      "typescript-eslint": "8.74.0",
+      "vite": "7.3.8",
+      "vitest": "5.1.2"
+    }
+  },
+  "browser_timing": {
+    "browser": "Chromium",
+    "viewport": [
+      1440,
+      900
+    ],
+    "loginThroughMapMs": 1723,
+    "enqueueThroughVerifiedKpisMs": 2028,
+    "browserPageErrors": 0
+  },
+  "viewport_checks": [
+    [
+      1920,
+      1080
+    ],
+    [
+      1440,
+      900
+    ],
+    [
+      1280,
+      800
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      375,
+      812
+    ]
+  ],
+  "audit": {
+    "runtime_findings": 0,
+    "development_findings": 1,
+    "development_severity": "low",
+    "full_audit_exit_code": 1
+  }
+}

@@ -1,0 +1,2839 @@
+{
+  "schema": "zavoz.corridor-report.v1",
+  "data_version": "yana-demo-1:early:b7e470a25040",
+  "snapshot_sha256": "b66f3d1341e5c487ad161b270ddeff97da058269a594618ea5218feeacbff4ed",
+  "units": "t,RUB,event_tick",
+  "provenance": "SYNTHETIC",
+  "as_of": 3,
+  "previous_version": null,
+  "reconciled": [],
+  "original": {
+    "closed": {
+      "demo-diesel:regular-lower": 18,
+      "demo-diesel:regular-lower/regular-upper": 22
+    }
+  },
+  "recommended": {
+    "closed": {
+      "demo-diesel:regular-lower": 18,
+      "demo-diesel:regular-lower/late-upper": 8,
+      "demo-diesel:early-lower/early-upper": 14
+    }
+  },
+  "alternatives": {
+    "fixed": {
+      "closed": {
+        "demo-diesel:regular-lower": 18
+      }
+    },
+    "reactive": {
+      "closed": {
+        "demo-diesel:regular-lower": 18,
+        "demo-diesel:early-lower/early-upper": 18,
+        "demo-diesel:regular-lower/late-upper": 4
+      }
+    },
+    "stock": {
+      "closed": {
+        "demo-diesel:regular-lower": 18,
+        "demo-diesel:early-lower/early-upper": 18,
+        "demo-diesel:regular-lower/late-upper": 4
+      }
+    },
+    "strong": {
+      "closed": {
+        "demo-diesel:regular-lower": 18,
+        "demo-diesel:early-lower/early-upper": 18,
+        "demo-diesel:regular-lower/late-upper": 4
+      }
+    },
+    "milp": {
+      "closed": {
+        "demo-diesel:regular-lower": 18,
+        "demo-diesel:regular-lower/late-upper": 8,
+        "demo-diesel:early-lower/early-upper": 14
+      }
+    }
+  },
+  "reference_execution": {
+    "policy": "unlocked route groups reduced to confirmed route capacity; no unmodeled cancellation fee",
+    "independently_simulated": true,
+    "cancelled_t": {
+      "closed": {
+        "demo-diesel:regular-lower/regular-upper": 22
+      }
+    }
+  },
+  "locks": {},
+  "budget_rub": 600000,
+  "in_transit": [
+    {
+      "id": "demo-diesel",
+      "node": "nizhneyansk",
+      "quantity": 40,
+      "release": 9,
+      "destination": null,
+      "performed": [
+        "demo-upstream-executed"
+      ],
+      "sunk": 180000
+    }
+  ],
+  "metadata": {
+    "information_reveal": 3,
+    "draft_requires_confirmation": true,
+    "scope": "conditional scenario comparison over candidate schedules"
+  },
+  "reference_risk": {
+    "severny": {
+      "probability_deficit": 0,
+      "expected_shortage_t": 0,
+      "expected_duration_days": 0,
+      "expected_start_day_given_deficit": null,
+      "first_zero_stock_day": {
+        "closed": null
+      },
+      "expected_tonnes_on_time": 18,
+      "on_time_share_of_commitment": 1.0,
+      "minimum_stock": 1,
+      "expected_terminal_stock_t": 3,
+      "expected_contract_gap_t": 0,
+      "expected_reserve_gap_tonne_days": 0,
+      "expected_terminal_gap_t": 0
+    },
+    "ust-kuiga": {
+      "probability_deficit": 1,
+      "expected_shortage_t": 14,
+      "expected_duration_days": 3,
+      "expected_start_day_given_deficit": 7.0,
+      "first_zero_stock_day": {
+        "closed": 7
+      },
+      "expected_tonnes_on_time": 0,
+      "on_time_share_of_commitment": 0.0,
+      "minimum_stock": 0,
+      "expected_terminal_stock_t": 0,
+      "expected_contract_gap_t": 22,
+      "expected_reserve_gap_tonne_days": 0,
+      "expected_terminal_gap_t": 0
+    }
+  },
+  "transport_risk": {
+    "demo-diesel:regular-lower": {
+      "unavailable_probability": 0.0,
+      "late_probability": 0.0,
+      "capacity_loss_probability": 0.0
+    },
+    "demo-diesel:regular-lower/regular-upper": {
+      "unavailable_probability": 1.0,
+      "late_probability": 0.0,
+      "capacity_loss_probability": 0.0
+    }
+  },
+  "recommended_risk": {
+    "severny": {
+      "probability_deficit": 0,
+      "expected_shortage_t": 0,
+      "expected_duration_days": 0,
+      "expected_start_day_given_deficit": null,
+      "first_zero_stock_day": {
+        "closed": null
+      },
+      "expected_tonnes_on_time": 18,
+      "on_time_share_of_commitment": 1.0,
+      "minimum_stock": 1,
+      "expected_terminal_stock_t": 3,
+      "expected_contract_gap_t": 0,
+      "expected_reserve_gap_tonne_days": 0,
+      "expected_terminal_gap_t": 0
+    },
+    "ust-kuiga": {
+      "probability_deficit": 0,
+      "expected_shortage_t": 0,
+      "expected_duration_days": 0,
+      "expected_start_day_given_deficit": null,
+      "first_zero_stock_day": {
+        "closed": null
+      },
+      "expected_tonnes_on_time": 22,
+      "on_time_share_of_commitment": 1.0,
+      "minimum_stock": 6,
+      "expected_terminal_stock_t": 8,
+      "expected_contract_gap_t": 0,
+      "expected_reserve_gap_tonne_days": 0,
+      "expected_terminal_gap_t": 0
+    }
+  },
+  "changes": [
+    {
+      "scenario": "closed",
+      "route": "demo-diesel:early-lower/early-upper",
+      "before_t": 0,
+      "after_t": 14,
+      "future_legs": [
+        "early-lower",
+        "early-upper"
+      ],
+      "approval": "requires_consent",
+      "book_tick": 6,
+      "site": "ust-kuiga",
+      "handles_same_cargo_at": [
+        "severny"
+      ],
+      "nominal_arrival_tick": 18,
+      "modes": [
+        "river",
+        "river"
+      ],
+      "vehicle_ids": [
+        "demo-reserve",
+        "demo-reserve"
+      ],
+      "scenario_arrival_tick": 18,
+      "explanation": {
+        "type": "isolated_reversal_holding_other_orders_fixed",
+        "expected_shortage_without_change_t": 6.0,
+        "expected_shortage_with_change_t": 0.0,
+        "target_penalty_without_change": 14.0,
+        "target_penalty_with_change": 0.0,
+        "expected_cost_without_change_rub": 148000.0,
+        "expected_cost_with_change_rub": 316000.0
+      }
+    },
+    {
+      "scenario": "closed",
+      "route": "demo-diesel:regular-lower/late-upper",
+      "before_t": 0,
+      "after_t": 8,
+      "future_legs": [
+        "regular-lower",
+        "late-upper"
+      ],
+      "approval": "requires_consent",
+      "book_tick": 12,
+      "site": "ust-kuiga",
+      "handles_same_cargo_at": [
+        "severny"
+      ],
+      "nominal_arrival_tick": 24,
+      "modes": [
+        "river",
+        "river"
+      ],
+      "vehicle_ids": [
+        "demo-main",
+        "demo-late"
+      ],
+      "scenario_arrival_tick": 24,
+      "explanation": {
+        "type": "isolated_reversal_holding_other_orders_fixed",
+        "expected_shortage_without_change_t": 0.0,
+        "expected_shortage_with_change_t": 0.0,
+        "target_penalty_without_change": 8.0,
+        "target_penalty_with_change": 0.0,
+        "expected_cost_without_change_rub": 240000.0,
+        "expected_cost_with_change_rub": 316000.0
+      }
+    },
+    {
+      "scenario": "closed",
+      "route": "demo-diesel:regular-lower/regular-upper",
+      "before_t": 22,
+      "after_t": 0,
+      "future_legs": [
+        "regular-lower",
+        "regular-upper"
+      ],
+      "approval": "internal",
+      "book_tick": 12,
+      "site": "ust-kuiga",
+      "handles_same_cargo_at": [
+        "severny"
+      ],
+      "nominal_arrival_tick": 21,
+      "modes": [
+        "river",
+        "river"
+      ],
+      "vehicle_ids": [
+        "demo-main",
+        "demo-main"
+      ],
+      "explanation": {
+        "type": "scenario_route_unavailable"
+      }
+    }
+  ],
+  "reason_evidence": {
+    "reference_shortage_t": 14.0,
+    "recommended_shortage_t": 0.0,
+    "zero_shortage_proven_impossible_in_candidate_network": false,
+    "hard_infeasibility": false,
+    "lower_bound_additional_timely_supply_t_for_selected_plan": {
+      "closed": 0
+    }
+  },
+  "decision_window": {
+    "status": "verified",
+    "latest": 6,
+    "remaining": 3,
+    "service_limit": [
+      0.0,
+      0.0
+    ],
+    "latest_calendar": "2027-07-14T00:00:00+10:00",
+    "conditional_on_approved_slots": true,
+    "operationally_authorized": false,
+    "assumed_consent": [
+      "demo-diesel:early-lower/early-upper",
+      "demo-diesel:regular-lower/late-upper"
+    ]
+  },
+  "solution": {
+    "status": "optimal",
+    "plan": {
+      "closed": {
+        "demo-diesel:regular-lower": 18,
+        "demo-diesel:regular-lower/late-upper": 8,
+        "demo-diesel:early-lower/early-upper": 14
+      }
+    },
+    "evaluation": {
+      "branches": {
+        "closed": {
+          "sites": {
+            "severny": {
+              "stock": [
+                21,
+                17,
+                13,
+                9,
+                5,
+                1,
+                15,
+                11,
+                7,
+                3
+              ],
+              "missed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "arrivals": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                0,
+                0
+              ],
+              "billed": 36,
+              "delivered": 18,
+              "on_time": 18,
+              "reserve_gap": 0,
+              "terminal_gap": 0,
+              "contract_gap": 0
+            },
+            "ust-kuiga": {
+              "stock": [
+                31,
+                26,
+                21,
+                16,
+                11,
+                6,
+                15,
+                10,
+                13,
+                8
+              ],
+              "missed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "arrivals": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                14,
+                0,
+                8,
+                0
+              ],
+              "billed": 45,
+              "delivered": 22,
+              "on_time": 22,
+              "reserve_gap": 0,
+              "terminal_gap": 0,
+              "contract_gap": 0
+            }
+          },
+          "cost": 316000,
+          "sunk": 180000,
+          "tonnes": 40,
+          "resource_peak": {
+            "advance-tonnes": 14
+          },
+          "activated_legs": [
+            "early-lower",
+            "early-upper",
+            "late-upper",
+            "regular-lower"
+          ],
+          "tonne_ticks": 230,
+          "cost_by_mode": {
+            "river": 316000
+          },
+          "leg_load": {
+            "regular-lower": 26,
+            "late-upper": 8,
+            "early-lower": 14,
+            "early-upper": 14
+          },
+          "leg_capacity": {
+            "regular-lower": 40,
+            "late-upper": 8,
+            "early-lower": 18,
+            "early-upper": 18
+          }
+        }
+      },
+      "cost": 316000.0,
+      "shortage": 0.0,
+      "probability": 0.0,
+      "worst": 0.0,
+      "targets": 0.0,
+      "changes": 44.0
+    },
+    "completed_levels": [
+      "worst",
+      "shortage",
+      "targets",
+      "cost",
+      "changes"
+    ],
+    "solver_status": "optimal",
+    "gap": 0.0,
+    "build_seconds": 0.00017362501239404082,
+    "solve_seconds": 0.004565000010188669,
+    "variables": 105,
+    "constraints": 157
+  },
+  "comparisons": {
+    "fixed": {
+      "branches": {
+        "closed": {
+          "sites": {
+            "severny": {
+              "stock": [
+                21,
+                17,
+                13,
+                9,
+                5,
+                1,
+                15,
+                11,
+                7,
+                3
+              ],
+              "missed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "arrivals": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                0,
+                0
+              ],
+              "billed": 36,
+              "delivered": 18,
+              "on_time": 18,
+              "reserve_gap": 0,
+              "terminal_gap": 0,
+              "contract_gap": 0
+            },
+            "ust-kuiga": {
+              "stock": [
+                31,
+                26,
+                21,
+                16,
+                11,
+                6,
+                1,
+                0,
+                0,
+                0
+              ],
+              "missed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4,
+                5,
+                5
+              ],
+              "arrivals": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "billed": 31,
+              "delivered": 0,
+              "on_time": 0,
+              "reserve_gap": 0,
+              "terminal_gap": 0,
+              "contract_gap": 22
+            }
+          },
+          "cost": 72000,
+          "sunk": 180000,
+          "tonnes": 18,
+          "resource_peak": {
+            "advance-tonnes": 0
+          },
+          "activated_legs": [
+            "regular-lower"
+          ],
+          "tonne_ticks": 90,
+          "cost_by_mode": {
+            "river": 72000
+          },
+          "leg_load": {
+            "regular-lower": 18
+          },
+          "leg_capacity": {
+            "regular-lower": 40
+          }
+        }
+      },
+      "cost": 72000.0,
+      "shortage": 14.0,
+      "probability": 1.0,
+      "worst": 0.3111111111111111,
+      "targets": 22.0,
+      "changes": 22.0
+    },
+    "reactive": {
+      "branches": {
+        "closed": {
+          "sites": {
+            "severny": {
+              "stock": [
+                21,
+                17,
+                13,
+                9,
+                5,
+                1,
+                15,
+                11,
+                7,
+                3
+              ],
+              "missed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "arrivals": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                0,
+                0
+              ],
+              "billed": 36,
+              "delivered": 18,
+              "on_time": 18,
+              "reserve_gap": 0,
+              "terminal_gap": 0,
+              "contract_gap": 0
+            },
+            "ust-kuiga": {
+              "stock": [
+                31,
+                26,
+                21,
+                16,
+                11,
+                6,
+                19,
+                14,
+                13,
+                8
+              ],
+              "missed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "arrivals": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                4,
+                0
+              ],
+              "billed": 45,
+              "delivered": 22,
+              "on_time": 22,
+              "reserve_gap": 0,
+              "terminal_gap": 0,
+              "contract_gap": 0
+            }
+          },
+          "cost": 326000,
+          "sunk": 180000,
+          "tonnes": 40,
+          "resource_peak": {
+            "advance-tonnes": 18
+          },
+          "activated_legs": [
+            "early-lower",
+            "early-upper",
+            "late-upper",
+            "regular-lower"
+          ],
+          "tonne_ticks": 226,
+          "cost_by_mode": {
+            "river": 326000
+          },
+          "leg_load": {
+            "regular-lower": 22,
+            "early-lower": 18,
+            "early-upper": 18,
+            "late-upper": 4
+          },
+          "leg_capacity": {
+            "regular-lower": 40,
+            "early-lower": 18,
+            "early-upper": 18,
+            "late-upper": 8
+          }
+        }
+      },
+      "cost": 326000.0,
+      "shortage": 0.0,
+      "probability": 0.0,
+      "worst": 0.0,
+      "targets": 0.0,
+      "changes": 44.0
+    },
+    "stock": {
+      "branches": {
+        "closed": {
+          "sites": {
+            "severny": {
+              "stock": [
+                21,
+                17,
+                13,
+                9,
+                5,
+                1,
+                15,
+                11,
+                7,
+                3
+              ],
+              "missed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "arrivals": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                0,
+                0
+              ],
+              "billed": 36,
+              "delivered": 18,
+              "on_time": 18,
+              "reserve_gap": 0,
+              "terminal_gap": 0,
+              "contract_gap": 0
+            },
+            "ust-kuiga": {
+              "stock": [
+                31,
+                26,
+                21,
+                16,
+                11,
+                6,
+                19,
+                14,
+                13,
+                8
+              ],
+              "missed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "arrivals": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                4,
+                0
+              ],
+              "billed": 45,
+              "delivered": 22,
+              "on_time": 22,
+              "reserve_gap": 0,
+              "terminal_gap": 0,
+              "contract_gap": 0
+            }
+          },
+          "cost": 326000,
+          "sunk": 180000,
+          "tonnes": 40,
+          "resource_peak": {
+            "advance-tonnes": 18
+          },
+          "activated_legs": [
+            "early-lower",
+            "early-upper",
+            "late-upper",
+            "regular-lower"
+          ],
+          "tonne_ticks": 226,
+          "cost_by_mode": {
+            "river": 326000
+          },
+          "leg_load": {
+            "regular-lower": 22,
+            "early-lower": 18,
+            "early-upper": 18,
+            "late-upper": 4
+          },
+          "leg_capacity": {
+            "regular-lower": 40,
+            "early-lower": 18,
+            "early-upper": 18,
+            "late-upper": 8
+          }
+        }
+      },
+      "cost": 326000.0,
+      "shortage": 0.0,
+      "probability": 0.0,
+      "worst": 0.0,
+      "targets": 0.0,
+      "changes": 44.0
+    },
+    "strong": {
+      "branches": {
+        "closed": {
+          "sites": {
+            "severny": {
+              "stock": [
+                21,
+                17,
+                13,
+                9,
+                5,
+                1,
+                15,
+                11,
+                7,
+                3
+              ],
+              "missed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "arrivals": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                0,
+                0
+              ],
+              "billed": 36,
+              "delivered": 18,
+              "on_time": 18,
+              "reserve_gap": 0,
+              "terminal_gap": 0,
+              "contract_gap": 0
+            },
+            "ust-kuiga": {
+              "stock": [
+                31,
+                26,
+                21,
+                16,
+                11,
+                6,
+                19,
+                14,
+                13,
+                8
+              ],
+              "missed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "arrivals": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                4,
+                0
+              ],
+              "billed": 45,
+              "delivered": 22,
+              "on_time": 22,
+              "reserve_gap": 0,
+              "terminal_gap": 0,
+              "contract_gap": 0
+            }
+          },
+          "cost": 326000,
+          "sunk": 180000,
+          "tonnes": 40,
+          "resource_peak": {
+            "advance-tonnes": 18
+          },
+          "activated_legs": [
+            "early-lower",
+            "early-upper",
+            "late-upper",
+            "regular-lower"
+          ],
+          "tonne_ticks": 226,
+          "cost_by_mode": {
+            "river": 326000
+          },
+          "leg_load": {
+            "regular-lower": 22,
+            "early-lower": 18,
+            "early-upper": 18,
+            "late-upper": 4
+          },
+          "leg_capacity": {
+            "regular-lower": 40,
+            "early-lower": 18,
+            "early-upper": 18,
+            "late-upper": 8
+          }
+        }
+      },
+      "cost": 326000.0,
+      "shortage": 0.0,
+      "probability": 0.0,
+      "worst": 0.0,
+      "targets": 0.0,
+      "changes": 44.0
+    },
+    "milp": {
+      "branches": {
+        "closed": {
+          "sites": {
+            "severny": {
+              "stock": [
+                21,
+                17,
+                13,
+                9,
+                5,
+                1,
+                15,
+                11,
+                7,
+                3
+              ],
+              "missed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "arrivals": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                18,
+                0,
+                0,
+                0
+              ],
+              "billed": 36,
+              "delivered": 18,
+              "on_time": 18,
+              "reserve_gap": 0,
+              "terminal_gap": 0,
+              "contract_gap": 0
+            },
+            "ust-kuiga": {
+              "stock": [
+                31,
+                26,
+                21,
+                16,
+                11,
+                6,
+                15,
+                10,
+                13,
+                8
+              ],
+              "missed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "arrivals": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                14,
+                0,
+                8,
+                0
+              ],
+              "billed": 45,
+              "delivered": 22,
+              "on_time": 22,
+              "reserve_gap": 0,
+              "terminal_gap": 0,
+              "contract_gap": 0
+            }
+          },
+          "cost": 316000,
+          "sunk": 180000,
+          "tonnes": 40,
+          "resource_peak": {
+            "advance-tonnes": 14
+          },
+          "activated_legs": [
+            "early-lower",
+            "early-upper",
+            "late-upper",
+            "regular-lower"
+          ],
+          "tonne_ticks": 230,
+          "cost_by_mode": {
+            "river": 316000
+          },
+          "leg_load": {
+            "regular-lower": 26,
+            "late-upper": 8,
+            "early-lower": 14,
+            "early-upper": 14
+          },
+          "leg_capacity": {
+            "regular-lower": 40,
+            "late-upper": 8,
+            "early-lower": 18,
+            "early-upper": 18
+          }
+        }
+      },
+      "cost": 316000.0,
+      "shortage": 0.0,
+      "probability": 0.0,
+      "worst": 0.0,
+      "targets": 0.0,
+      "changes": 44.0
+    }
+  },
+  "strategies_available": {
+    "fixed": true,
+    "reactive": true,
+    "stock": true,
+    "strong": true,
+    "milp": true
+  },
+  "aggregate_risk": {
+    "fixed": {
+      "probability_any_deficit": 1.0,
+      "expected_sites_with_deficit": 1,
+      "worst_relative_deficit": 0.3111111111111111,
+      "expected_rubles_per_delivered_tonne": 4000.0,
+      "expected_extra_rubles_vs_reference": 0.0,
+      "probability_cost_increase_vs_reference": 0,
+      "expected_positive_cost_overrun": 0,
+      "expected_mandatory_gap_t": 0,
+      "complies_with_mandatory": true
+    },
+    "reactive": {
+      "probability_any_deficit": 0.0,
+      "expected_sites_with_deficit": 0,
+      "worst_relative_deficit": 0.0,
+      "expected_rubles_per_delivered_tonne": 8150.0,
+      "expected_extra_rubles_vs_reference": 254000.0,
+      "probability_cost_increase_vs_reference": 1,
+      "expected_positive_cost_overrun": 254000,
+      "expected_mandatory_gap_t": 0,
+      "complies_with_mandatory": true
+    },
+    "stock": {
+      "probability_any_deficit": 0.0,
+      "expected_sites_with_deficit": 0,
+      "worst_relative_deficit": 0.0,
+      "expected_rubles_per_delivered_tonne": 8150.0,
+      "expected_extra_rubles_vs_reference": 254000.0,
+      "probability_cost_increase_vs_reference": 1,
+      "expected_positive_cost_overrun": 254000,
+      "expected_mandatory_gap_t": 0,
+      "complies_with_mandatory": true
+    },
+    "strong": {
+      "probability_any_deficit": 0.0,
+      "expected_sites_with_deficit": 0,
+      "worst_relative_deficit": 0.0,
+      "expected_rubles_per_delivered_tonne": 8150.0,
+      "expected_extra_rubles_vs_reference": 254000.0,
+      "probability_cost_increase_vs_reference": 1,
+      "expected_positive_cost_overrun": 254000,
+      "expected_mandatory_gap_t": 0,
+      "complies_with_mandatory": true
+    },
+    "milp": {
+      "probability_any_deficit": 0.0,
+      "expected_sites_with_deficit": 0,
+      "worst_relative_deficit": 0.0,
+      "expected_rubles_per_delivered_tonne": 7900.0,
+      "expected_extra_rubles_vs_reference": 244000.0,
+      "probability_cost_increase_vs_reference": 1,
+      "expected_positive_cost_overrun": 244000,
+      "expected_mandatory_gap_t": 0,
+      "complies_with_mandatory": true
+    }
+  },
+  "validation": "passed",
+  "corridor": {
+    "case": "early",
+    "source_digest": "b7e470a2504075de32125a0c3e174d6f73ac180799d504f346fbb3fa125b4c6b",
+    "as_of": "2027-07-13T00:00:00+10:00",
+    "scenarios": [
+      {
+        "id": "closed",
+        "probability": 1,
+        "signal": "closed",
+        "conditions": {
+          "regular-upper": {
+            "status": "closed"
+          }
+        },
+        "ust_kuiga_cold_extra_t_per_day": 0,
+        "probability_provenance": {
+          "source": "fixture-v1",
+          "status": "SYNTHETIC",
+          "observed": "2026-12-04"
+        },
+        "version": "yana-scenario-1",
+        "information_at": "2027-07-13T00:00:00+10:00"
+      }
+    ],
+    "geography": "mixed field-level provenance",
+    "stocks_provenance": {
+      "severny": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04",
+        "timestamp": "2027-07-13T00:00:00+10:00"
+      },
+      "ust-kuiga": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04",
+        "timestamp": "2027-07-13T00:00:00+10:00"
+      }
+    },
+    "slot_provenance": {
+      "regular-lower": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "regular-upper": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "early-lower": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "early-upper": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "late-lower": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "late-upper": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "unconfirmed-upper": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      }
+    },
+    "lot_provenance": {
+      "source": "fixture-v1",
+      "status": "SYNTHETIC",
+      "observed": "2026-12-04"
+    },
+    "priority_provenance": {
+      "source": "fixture-v1",
+      "status": "ASSUMPTION",
+      "observed": "2026-12-04"
+    },
+    "excluded_slots": {
+      "unconfirmed-upper": "availability_unconfirmed"
+    },
+    "candidate_count": 9,
+    "recommendations_operationally_authorized": false,
+    "candidate_catalog": {
+      "demo-diesel:regular-lower": {
+        "id": "demo-diesel:regular-lower",
+        "lot": "demo-diesel",
+        "legs": [
+          "regular-lower"
+        ],
+        "book": 12,
+        "approval": "internal",
+        "transfer": 0
+      },
+      "demo-diesel:regular-lower/regular-upper": {
+        "id": "demo-diesel:regular-lower/regular-upper",
+        "lot": "demo-diesel",
+        "legs": [
+          "regular-lower",
+          "regular-upper"
+        ],
+        "book": 12,
+        "approval": "internal",
+        "transfer": 1
+      },
+      "demo-diesel:regular-lower/late-upper": {
+        "id": "demo-diesel:regular-lower/late-upper",
+        "lot": "demo-diesel",
+        "legs": [
+          "regular-lower",
+          "late-upper"
+        ],
+        "book": 12,
+        "approval": "requires_consent",
+        "transfer": 1
+      },
+      "demo-diesel:early-lower": {
+        "id": "demo-diesel:early-lower",
+        "lot": "demo-diesel",
+        "legs": [
+          "early-lower"
+        ],
+        "book": 6,
+        "approval": "requires_consent",
+        "transfer": 0
+      },
+      "demo-diesel:early-lower/regular-upper": {
+        "id": "demo-diesel:early-lower/regular-upper",
+        "lot": "demo-diesel",
+        "legs": [
+          "early-lower",
+          "regular-upper"
+        ],
+        "book": 6,
+        "approval": "requires_consent",
+        "transfer": 1
+      },
+      "demo-diesel:early-lower/early-upper": {
+        "id": "demo-diesel:early-lower/early-upper",
+        "lot": "demo-diesel",
+        "legs": [
+          "early-lower",
+          "early-upper"
+        ],
+        "book": 6,
+        "approval": "requires_consent",
+        "transfer": 1
+      },
+      "demo-diesel:early-lower/late-upper": {
+        "id": "demo-diesel:early-lower/late-upper",
+        "lot": "demo-diesel",
+        "legs": [
+          "early-lower",
+          "late-upper"
+        ],
+        "book": 6,
+        "approval": "requires_consent",
+        "transfer": 1
+      },
+      "demo-diesel:late-lower": {
+        "id": "demo-diesel:late-lower",
+        "lot": "demo-diesel",
+        "legs": [
+          "late-lower"
+        ],
+        "book": 12,
+        "approval": "requires_consent",
+        "transfer": 0
+      },
+      "demo-diesel:late-lower/late-upper": {
+        "id": "demo-diesel:late-lower/late-upper",
+        "lot": "demo-diesel",
+        "legs": [
+          "late-lower",
+          "late-upper"
+        ],
+        "book": 12,
+        "approval": "requires_consent",
+        "transfer": 1
+      }
+    },
+    "commitment_semantics": "commitment_t is a soft target; optional mandatory_t is enforced",
+    "leg_to_display_edge": {
+      "regular-lower": "lower-yana",
+      "regular-upper": "upper-yana",
+      "early-lower": "lower-yana",
+      "early-upper": "upper-yana",
+      "late-lower": "lower-yana",
+      "late-upper": "upper-yana"
+    }
+  },
+  "map": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "id": "nizhneyansk",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            136.146944,
+            71.440556
+          ]
+        },
+        "properties": {
+          "kind": "node",
+          "label": "Нижнеянск",
+          "region": "Республика Саха (Якутия)",
+          "location_basis": "историческая акватория нефтебазы",
+          "transfer_ticks": null,
+          "storage_t": null,
+          "provenance": {
+            "location": {
+              "source": "lena-water",
+              "status": "VERIFIED",
+              "observed": "2011-10-14"
+            },
+            "transfer_and_storage": {
+              "source": "fixture-v1",
+              "status": "SYNTHETIC",
+              "observed": "2026-12-04"
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "severny",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            134.991389,
+            70.5675
+          ]
+        },
+        "properties": {
+          "kind": "node",
+          "label": "Северный",
+          "region": "Республика Саха (Якутия)",
+          "location_basis": "приближённый ориентир исторического посёлка, действующий объект не подтверждён",
+          "transfer_ticks": 1,
+          "storage_t": 30,
+          "provenance": {
+            "location": {
+              "source": "severny-location",
+              "status": "UNVERIFIED",
+              "observed": "2026-12-04"
+            },
+            "transfer_and_storage": {
+              "source": "fixture-v1",
+              "status": "SYNTHETIC",
+              "observed": "2026-12-04"
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "ust-kuiga",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            135.541111,
+            70.005833
+          ]
+        },
+        "properties": {
+          "kind": "node",
+          "label": "Усть-Куйга",
+          "region": "Республика Саха (Якутия)",
+          "location_basis": "историческая акватория нефтебазы",
+          "transfer_ticks": null,
+          "storage_t": null,
+          "provenance": {
+            "location": {
+              "source": "lena-water",
+              "status": "VERIFIED",
+              "observed": "2011-10-14"
+            },
+            "transfer_and_storage": {
+              "source": "fixture-v1",
+              "status": "SYNTHETIC",
+              "observed": "2026-12-04"
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "lower-yana",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              136.153159,
+              71.440331
+            ],
+            [
+              136.13579,
+              71.437503
+            ],
+            [
+              136.134667,
+              71.435603
+            ],
+            [
+              136.141275,
+              71.432074
+            ],
+            [
+              136.169881,
+              71.428633
+            ],
+            [
+              136.187004,
+              71.421364
+            ],
+            [
+              136.189304,
+              71.417629
+            ],
+            [
+              136.187028,
+              71.415762
+            ],
+            [
+              136.178756,
+              71.414504
+            ],
+            [
+              136.16615,
+              71.415159
+            ],
+            [
+              136.148894,
+              71.418326
+            ],
+            [
+              136.139704,
+              71.418345
+            ],
+            [
+              136.131032,
+              71.416509
+            ],
+            [
+              136.124983,
+              71.407554
+            ],
+            [
+              136.124947,
+              71.396847
+            ],
+            [
+              136.126866,
+              71.3869
+            ],
+            [
+              136.142692,
+              71.382843
+            ],
+            [
+              136.168351,
+              71.381924
+            ],
+            [
+              136.193769,
+              71.384374
+            ],
+            [
+              136.200004,
+              71.378173
+            ],
+            [
+              136.166912,
+              71.351047
+            ],
+            [
+              136.171577,
+              71.345746
+            ],
+            [
+              136.163228,
+              71.343979
+            ],
+            [
+              136.123205,
+              71.346234
+            ],
+            [
+              136.095328,
+              71.334822
+            ],
+            [
+              136.091338,
+              71.32303
+            ],
+            [
+              136.077876,
+              71.321211
+            ],
+            [
+              136.041427,
+              71.323668
+            ],
+            [
+              136.01879,
+              71.320842
+            ],
+            [
+              135.997879,
+              71.309472
+            ],
+            [
+              135.993851,
+              71.301541
+            ],
+            [
+              136.000565,
+              71.296804
+            ],
+            [
+              136.016679,
+              71.295574
+            ],
+            [
+              136.037973,
+              71.297666
+            ],
+            [
+              136.066557,
+              71.298711
+            ],
+            [
+              136.088618,
+              71.29299
+            ],
+            [
+              136.094374,
+              71.28739
+            ],
+            [
+              136.091688,
+              71.269903
+            ],
+            [
+              136.099169,
+              71.263249
+            ],
+            [
+              136.115859,
+              71.258504
+            ],
+            [
+              136.137921,
+              71.257148
+            ],
+            [
+              136.162476,
+              71.260908
+            ],
+            [
+              136.179741,
+              71.257949
+            ],
+            [
+              136.189184,
+              71.251364
+            ],
+            [
+              136.19106,
+              71.250366
+            ],
+            [
+              136.191635,
+              71.242225
+            ],
+            [
+              136.176864,
+              71.238647
+            ],
+            [
+              136.129672,
+              71.238461
+            ],
+            [
+              136.116051,
+              71.236549
+            ],
+            [
+              136.115092,
+              71.232969
+            ],
+            [
+              136.123725,
+              71.229204
+            ],
+            [
+              136.153843,
+              71.229266
+            ],
+            [
+              136.169958,
+              71.224142
+            ],
+            [
+              136.177631,
+              71.216113
+            ],
+            [
+              136.17389,
+              71.212514
+            ],
+            [
+              136.159263,
+              71.207648
+            ],
+            [
+              136.118977,
+              71.201622
+            ],
+            [
+              136.103825,
+              71.191593
+            ],
+            [
+              136.114916,
+              71.17015
+            ],
+            [
+              136.126733,
+              71.159448
+            ],
+            [
+              136.148679,
+              71.154144
+            ],
+            [
+              136.187354,
+              71.152161
+            ],
+            [
+              136.201012,
+              71.146855
+            ],
+            [
+              136.197176,
+              71.138621
+            ],
+            [
+              136.188428,
+              71.133708
+            ],
+            [
+              136.1717,
+              71.131277
+            ],
+            [
+              136.150367,
+              71.131872
+            ],
+            [
+              136.130109,
+              71.138621
+            ],
+            [
+              136.098188,
+              71.156622
+            ],
+            [
+              136.088672,
+              71.159497
+            ],
+            [
+              136.075627,
+              71.161083
+            ],
+            [
+              136.054602,
+              71.160241
+            ],
+            [
+              136.034344,
+              71.155234
+            ],
+            [
+              136.011324,
+              71.14378
+            ],
+            [
+              136.00319,
+              71.133212
+            ],
+            [
+              135.993521,
+              71.132021
+            ],
+            [
+              135.979436,
+              71.132254
+            ],
+            [
+              135.968254,
+              71.126834
+            ],
+            [
+              135.965494,
+              71.122518
+            ],
+            [
+              135.993433,
+              71.101949
+            ],
+            [
+              136.010668,
+              71.090782
+            ],
+            [
+              136.06762,
+              71.08143
+            ],
+            [
+              136.199883,
+              71.053956
+            ],
+            [
+              136.215038,
+              71.04972
+            ],
+            [
+              136.238479,
+              71.04103
+            ],
+            [
+              136.246738,
+              71.034299
+            ],
+            [
+              136.249341,
+              71.025347
+            ],
+            [
+              136.250214,
+              71.012531
+            ],
+            [
+              136.235409,
+              71.000129
+            ],
+            [
+              136.236705,
+              70.989866
+            ],
+            [
+              136.256449,
+              70.978218
+            ],
+            [
+              136.297599,
+              70.970088
+            ],
+            [
+              136.308568,
+              70.967467
+            ],
+            [
+              136.420196,
+              70.942819
+            ],
+            [
+              136.437671,
+              70.938568
+            ],
+            [
+              136.448672,
+              70.924092
+            ],
+            [
+              136.432561,
+              70.908902
+            ],
+            [
+              136.396591,
+              70.896889
+            ],
+            [
+              136.3378,
+              70.893519
+            ],
+            [
+              136.276318,
+              70.885114
+            ],
+            [
+              136.252338,
+              70.876032
+            ],
+            [
+              136.222364,
+              70.834622
+            ],
+            [
+              136.205503,
+              70.812961
+            ],
+            [
+              136.217493,
+              70.788811
+            ],
+            [
+              136.225384,
+              70.762729
+            ],
+            [
+              136.216993,
+              70.759012
+            ],
+            [
+              136.193629,
+              70.753877
+            ],
+            [
+              136.177187,
+              70.754816
+            ],
+            [
+              136.163164,
+              70.758459
+            ],
+            [
+              136.128383,
+              70.777292
+            ],
+            [
+              136.103486,
+              70.77944
+            ],
+            [
+              136.079951,
+              70.777235
+            ],
+            [
+              136.068959,
+              70.76858
+            ],
+            [
+              136.078744,
+              70.741591
+            ],
+            [
+              136.065013,
+              70.723128
+            ],
+            [
+              136.032574,
+              70.713039
+            ],
+            [
+              135.98451,
+              70.696023
+            ],
+            [
+              135.925609,
+              70.684541
+            ],
+            [
+              135.860796,
+              70.673327
+            ],
+            [
+              135.841784,
+              70.672174
+            ],
+            [
+              135.81348,
+              70.676961
+            ],
+            [
+              135.807483,
+              70.683896
+            ],
+            [
+              135.816823,
+              70.688844
+            ],
+            [
+              135.832786,
+              70.690192
+            ],
+            [
+              135.864573,
+              70.690985
+            ],
+            [
+              135.873542,
+              70.692915
+            ],
+            [
+              135.879192,
+              70.696311
+            ],
+            [
+              135.879618,
+              70.699865
+            ],
+            [
+              135.860422,
+              70.704946
+            ],
+            [
+              135.837662,
+              70.70479
+            ],
+            [
+              135.811787,
+              70.697724
+            ],
+            [
+              135.781955,
+              70.692221
+            ],
+            [
+              135.717066,
+              70.684671
+            ],
+            [
+              135.700744,
+              70.681316
+            ],
+            [
+              135.688556,
+              70.677813
+            ],
+            [
+              135.686373,
+              70.674821
+            ],
+            [
+              135.686177,
+              70.673229
+            ],
+            [
+              135.68791,
+              70.671304
+            ],
+            [
+              135.70029,
+              70.66707
+            ],
+            [
+              135.715514,
+              70.663014
+            ],
+            [
+              135.720659,
+              70.660877
+            ],
+            [
+              135.72479,
+              70.657421
+            ],
+            [
+              135.725319,
+              70.655295
+            ],
+            [
+              135.722682,
+              70.652508
+            ],
+            [
+              135.716361,
+              70.651042
+            ],
+            [
+              135.709064,
+              70.650277
+            ],
+            [
+              135.697975,
+              70.65048
+            ],
+            [
+              135.661639,
+              70.659331
+            ],
+            [
+              135.62765,
+              70.662742
+            ],
+            [
+              135.62259,
+              70.662847
+            ],
+            [
+              135.594175,
+              70.66888
+            ],
+            [
+              135.566182,
+              70.671097
+            ],
+            [
+              135.514508,
+              70.661094
+            ],
+            [
+              135.485678,
+              70.659218
+            ],
+            [
+              135.45531,
+              70.662059
+            ],
+            [
+              135.444158,
+              70.672794
+            ],
+            [
+              135.452569,
+              70.69142
+            ],
+            [
+              135.442185,
+              70.70981
+            ],
+            [
+              135.439093,
+              70.717579
+            ],
+            [
+              135.436601,
+              70.718539
+            ],
+            [
+              135.4216,
+              70.720763
+            ],
+            [
+              135.411815,
+              70.7215
+            ],
+            [
+              135.401688,
+              70.72099
+            ],
+            [
+              135.389843,
+              70.718496
+            ],
+            [
+              135.378857,
+              70.713734
+            ],
+            [
+              135.375791,
+              70.70918
+            ],
+            [
+              135.376625,
+              70.704547
+            ],
+            [
+              135.376282,
+              70.700122
+            ],
+            [
+              135.372848,
+              70.697171
+            ],
+            [
+              135.35963,
+              70.693936
+            ],
+            [
+              135.33474,
+              70.691382
+            ],
+            [
+              135.322895,
+              70.688033
+            ],
+            [
+              135.315685,
+              70.684399
+            ],
+            [
+              135.313625,
+              70.676619
+            ],
+            [
+              135.316715,
+              70.671279
+            ],
+            [
+              135.314827,
+              70.667472
+            ],
+            [
+              135.310707,
+              70.664119
+            ],
+            [
+              135.304557,
+              70.661775
+            ],
+            [
+              135.285473,
+              70.658832
+            ],
+            [
+              135.240447,
+              70.653474
+            ],
+            [
+              135.214062,
+              70.648254
+            ],
+            [
+              135.192776,
+              70.642622
+            ],
+            [
+              135.171318,
+              70.637728
+            ],
+            [
+              135.16016,
+              70.632719
+            ],
+            [
+              135.127399,
+              70.612656
+            ],
+            [
+              135.105915,
+              70.598877
+            ],
+            [
+              135.090493,
+              70.585742
+            ],
+            [
+              135.081196,
+              70.580792
+            ],
+            [
+              135.064062,
+              70.574671
+            ],
+            [
+              134.954552,
+              70.557995
+            ]
+          ]
+        },
+        "properties": {
+          "kind": "edge",
+          "from": "nizhneyansk",
+          "to": "severny",
+          "mode": "river",
+          "length_km": 198,
+          "physical": "validated_relation",
+          "geometry_kind": "approximate",
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. Display centerline only.",
+          "provenance": {
+            "relation": {
+              "source": "at442",
+              "status": "VERIFIED",
+              "observed": "2025-12-30"
+            },
+            "carrier": {
+              "source": "lorp-2024",
+              "status": "VERIFIED",
+              "observed": "2024-07-23"
+            },
+            "length": {
+              "source": "at442",
+              "status": "VERIFIED",
+              "observed": "2025-12-30"
+            },
+            "geometry": {
+              "source": "osm-yana",
+              "status": "DERIVED",
+              "observed": "2026-12-04"
+            }
+          }
+        }
+      },
+      {
+        "type": "Feature",
+        "id": "upper-yana",
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              134.954552,
+              70.557995
+            ],
+            [
+              134.929619,
+              70.55595
+            ],
+            [
+              134.908676,
+              70.558693
+            ],
+            [
+              134.817867,
+              70.5728
+            ],
+            [
+              134.800186,
+              70.573486
+            ],
+            [
+              134.79126,
+              70.572915
+            ],
+            [
+              134.780445,
+              70.570345
+            ],
+            [
+              134.773775,
+              70.566789
+            ],
+            [
+              134.764343,
+              70.557735
+            ],
+            [
+              134.766221,
+              70.5485
+            ],
+            [
+              134.76654,
+              70.544861
+            ],
+            [
+              134.774437,
+              70.539143
+            ],
+            [
+              134.78817,
+              70.534052
+            ],
+            [
+              134.813092,
+              70.531281
+            ],
+            [
+              134.828339,
+              70.525298
+            ],
+            [
+              134.838496,
+              70.519721
+            ],
+            [
+              134.840736,
+              70.519165
+            ],
+            [
+              134.898919,
+              70.500936
+            ],
+            [
+              134.910221,
+              70.495975
+            ],
+            [
+              134.917799,
+              70.487469
+            ],
+            [
+              134.92361,
+              70.480035
+            ],
+            [
+              134.924663,
+              70.474682
+            ],
+            [
+              134.916916,
+              70.466896
+            ],
+            [
+              134.905616,
+              70.461774
+            ],
+            [
+              134.870739,
+              70.455988
+            ],
+            [
+              134.845161,
+              70.453691
+            ],
+            [
+              134.812374,
+              70.448809
+            ],
+            [
+              134.797465,
+              70.444197
+            ],
+            [
+              134.792118,
+              70.439673
+            ],
+            [
+              134.791626,
+              70.434595
+            ],
+            [
+              134.79229,
+              70.429958
+            ],
+            [
+              134.79884,
+              70.426253
+            ],
+            [
+              134.835033,
+              70.416153
+            ],
+            [
+              134.860267,
+              70.410226
+            ],
+            [
+              134.880207,
+              70.401164
+            ],
+            [
+              134.904069,
+              70.381844
+            ],
+            [
+              134.914881,
+              70.371259
+            ],
+            [
+              134.919491,
+              70.365225
+            ],
+            [
+              134.922237,
+              70.352416
+            ],
+            [
+              134.929128,
+              70.343792
+            ],
+            [
+              134.959173,
+              70.320622
+            ],
+            [
+              134.98493,
+              70.313739
+            ],
+            [
+              135.001545,
+              70.311164
+            ],
+            [
+              135.023049,
+              70.309748
+            ],
+            [
+              135.066493,
+              70.314144
+            ],
+            [
+              135.086756,
+              70.322068
+            ],
+            [
+              135.109759,
+              70.344195
+            ],
+            [
+              135.131728,
+              70.356662
+            ],
+            [
+              135.157298,
+              70.362661
+            ],
+            [
+              135.176685,
+              70.364044
+            ],
+            [
+              135.190919,
+              70.362315
+            ],
+            [
+              135.200355,
+              70.357183
+            ],
+            [
+              135.215631,
+              70.343562
+            ],
+            [
+              135.217323,
+              70.338905
+            ],
+            [
+              135.214405,
+              70.332147
+            ],
+            [
+              135.194172,
+              70.309871
+            ],
+            [
+              135.198441,
+              70.303325
+            ],
+            [
+              135.210825,
+              70.292626
+            ],
+            [
+              135.214147,
+              70.284426
+            ],
+            [
+              135.215178,
+              70.282573
+            ],
+            [
+              135.214233,
+              70.280199
+            ],
+            [
+              135.209684,
+              70.275796
+            ],
+            [
+              135.20256,
+              70.272986
+            ],
+            [
+              135.1638,
+              70.265294
+            ],
+            [
+              135.135012,
+              70.259742
+            ],
+            [
+              135.116075,
+              70.255495
+            ],
+            [
+              135.10952,
+              70.253682
+            ],
+            [
+              135.105572,
+              70.250985
+            ],
+            [
+              135.106258,
+              70.247214
+            ],
+            [
+              135.110464,
+              70.244546
+            ],
+            [
+              135.127287,
+              70.24118
+            ],
+            [
+              135.137243,
+              70.238191
+            ],
+            [
+              135.150032,
+              70.233605
+            ],
+            [
+              135.152178,
+              70.230006
+            ],
+            [
+              135.148854,
+              70.226825
+            ],
+            [
+              135.143337,
+              70.224286
+            ],
+            [
+              135.133982,
+              70.221817
+            ],
+            [
+              135.123339,
+              70.222079
+            ],
+            [
+              135.113382,
+              70.225476
+            ],
+            [
+              135.10128,
+              70.230441
+            ],
+            [
+              135.089521,
+              70.233054
+            ],
+            [
+              135.080252,
+              70.233257
+            ],
+            [
+              135.074072,
+              70.23227
+            ],
+            [
+              135.067806,
+              70.23047
+            ],
+            [
+              135.046033,
+              70.220495
+            ],
+            [
+              135.032186,
+              70.213015
+            ],
+            [
+              135.029035,
+              70.210266
+            ],
+            [
+              135.028368,
+              70.207935
+            ],
+            [
+              135.027318,
+              70.203058
+            ],
+            [
+              135.017876,
+              70.194683
+            ],
+            [
+              135.019766,
+              70.189849
+            ],
+            [
+              135.033334,
+              70.186997
+            ],
+            [
+              135.043797,
+              70.182985
+            ],
+            [
+              135.043626,
+              70.174779
+            ],
+            [
+              135.048608,
+              70.170176
+            ],
+            [
+              135.059092,
+              70.167902
+            ],
+            [
+              135.085014,
+              70.168717
+            ],
+            [
+              135.092555,
+              70.167205
+            ],
+            [
+              135.100449,
+              70.161732
+            ],
+            [
+              135.115561,
+              70.154212
+            ],
+            [
+              135.155566,
+              70.151006
+            ],
+            [
+              135.200024,
+              70.146984
+            ],
+            [
+              135.222678,
+              70.14337
+            ],
+            [
+              135.237441,
+              70.137888
+            ],
+            [
+              135.251352,
+              70.136196
+            ],
+            [
+              135.281561,
+              70.133455
+            ],
+            [
+              135.330137,
+              70.121143
+            ],
+            [
+              135.372534,
+              70.109175
+            ],
+            [
+              135.390381,
+              70.098429
+            ],
+            [
+              135.383173,
+              70.081246
+            ],
+            [
+              135.361028,
+              70.068084
+            ],
+            [
+              135.356026,
+              70.061605
+            ],
+            [
+              135.355492,
+              70.056128
+            ],
+            [
+              135.35228,
+              70.053042
+            ],
+            [
+              135.3474,
+              70.05127
+            ],
+            [
+              135.339932,
+              70.051167
+            ],
+            [
+              135.3334,
+              70.050539
+            ],
+            [
+              135.317267,
+              70.046176
+            ],
+            [
+              135.302507,
+              70.046528
+            ],
+            [
+              135.297607,
+              70.045765
+            ],
+            [
+              135.285503,
+              70.040769
+            ],
+            [
+              135.265585,
+              70.03394
+            ],
+            [
+              135.264381,
+              70.029419
+            ],
+            [
+              135.286531,
+              70.023554
+            ],
+            [
+              135.290132,
+              70.020507
+            ],
+            [
+              135.291333,
+              70.008421
+            ],
+            [
+              135.297686,
+              69.999203
+            ],
+            [
+              135.30868,
+              69.994913
+            ],
+            [
+              135.323452,
+              69.99268
+            ],
+            [
+              135.344061,
+              69.992739
+            ],
+            [
+              135.406553,
+              70.001313
+            ],
+            [
+              135.440883,
+              70.012112
+            ],
+            [
+              135.456837,
+              70.01264
+            ],
+            [
+              135.475658,
+              70.011455
+            ],
+            [
+              135.51064,
+              70.004596
+            ]
+          ]
+        },
+        "properties": {
+          "kind": "edge",
+          "from": "severny",
+          "to": "ust-kuiga",
+          "mode": "river",
+          "length_km": 126,
+          "physical": "validated_relation",
+          "geometry_kind": "approximate",
+          "attribution": "© OpenStreetMap contributors, ODbL 1.0. Display centerline only.",
+          "provenance": {
+            "relation": {
+              "source": "at442",
+              "status": "VERIFIED",
+              "observed": "2025-12-30"
+            },
+            "carrier": {
+              "source": "lorp-2024",
+              "status": "VERIFIED",
+              "observed": "2024-07-23"
+            },
+            "length": {
+              "source": "at442",
+              "status": "VERIFIED",
+              "observed": "2025-12-30"
+            },
+            "geometry": {
+              "source": "osm-yana",
+              "status": "DERIVED",
+              "observed": "2026-12-04"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "model_version": "yana-compiler-2",
+  "timing_seconds": {
+    "load_validate": 0.000494459003675729,
+    "generate_normalize": 0.00016250001499429345,
+    "all_policies_independent_replay_window_report": 0.01850004098378122,
+    "pipeline_total": 0.01915708399610594
+  }
+}

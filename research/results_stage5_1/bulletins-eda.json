@@ -1,0 +1,119 @@
+{
+  "stations": {
+    "Усть-Куйга": {
+      "days": 136,
+      "years": {
+        "2026": {
+          "observed_days": 136,
+          "missing_within_span": 2,
+          "months": {
+            "10": 11,
+            "5": 5,
+            "6": 29,
+            "7": 31,
+            "8": 31,
+            "9": 29
+          }
+        }
+      },
+      "first": "2026-05-27",
+      "last": "2026-10-11",
+      "min_cm": 351.0,
+      "max_cm": 1080.0,
+      "monthly_median_cm": {
+        "5": 1010.0,
+        "6": 821.0,
+        "7": 849.0,
+        "8": 698.0,
+        "9": 507.0,
+        "10": 375.0
+      },
+      "autocorrelation": {
+        "1": {
+          "paired_days": 133,
+          "pearson": 0.9829102687993593
+        },
+        "3": {
+          "paired_days": 131,
+          "pearson": 0.913376806012217
+        },
+        "5": {
+          "paired_days": 129,
+          "pearson": 0.8322531936071275
+        },
+        "7": {
+          "paired_days": 127,
+          "pearson": 0.7322469391267775
+        }
+      },
+      "daily_change_quantiles_cm": [
+        -121.0,
+        -37.4,
+        -9.0,
+        34.999999999999986,
+        152.0
+      ],
+      "future_or_unavailable_values_in_operational_features": false
+    },
+    "Нижнеянск": {
+      "days": 138,
+      "years": {
+        "2026": {
+          "observed_days": 138,
+          "missing_within_span": 0,
+          "months": {
+            "10": 11,
+            "5": 5,
+            "6": 30,
+            "7": 31,
+            "8": 31,
+            "9": 30
+          }
+        }
+      },
+      "first": "2026-05-27",
+      "last": "2026-10-11",
+      "min_cm": 53.0,
+      "max_cm": 398.0,
+      "monthly_median_cm": {
+        "5": 135.0,
+        "6": 206.0,
+        "7": 167.0,
+        "8": 163.0,
+        "9": 102.0,
+        "10": 93.0
+      },
+      "autocorrelation": {
+        "1": {
+          "paired_days": 137,
+          "pearson": 0.9373570224974405
+        },
+        "3": {
+          "paired_days": 135,
+          "pearson": 0.7882522022666172
+        },
+        "5": {
+          "paired_days": 133,
+          "pearson": 0.6802105177349763
+        },
+        "7": {
+          "paired_days": 131,
+          "pearson": 0.5440126841159624
+        }
+      },
+      "daily_change_quantiles_cm": [
+        -55.0,
+        -27.799999999999997,
+        0.0,
+        31.200000000000017,
+        113.0
+      ],
+      "future_or_unavailable_values_in_operational_features": false
+    }
+  },
+  "cross_station": {
+    "overlap": 136,
+    "pearson": 0.6587051260963531,
+    "used_as_feature": false
+  }
+}

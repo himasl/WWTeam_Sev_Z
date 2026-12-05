@@ -1,0 +1,5648 @@
+{
+  "schema": "zavoz.priority-budget-experiment.v1",
+  "provenance": "SYNTHETIC",
+  "calibrated": false,
+  "profiles": {
+    "lorp": {
+      "assumptions": {
+        "schema": "zavoz.criticality.v1",
+        "policy": "criticality_v1",
+        "status": "ASSUMPTION",
+        "source": "published-in-snapshot stock, base demand and confirmed candidate schedule",
+        "as_of_tick": 3,
+        "budget_rub": 72000,
+        "sunk_rub": 180000,
+        "guard_reference": true,
+        "legal_cargo_category": null,
+        "cargo_category_status": "unconfirmed",
+        "operationally_authorized": false,
+        "sites": {
+          "severny": {
+            "class": "standard",
+            "reasons": [],
+            "stock_t": 21,
+            "demand_t_by_day": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "days_of_cover": 5,
+            "cover_reaches_horizon": false,
+            "first_deficit_day": 6,
+            "candidate_arrival_tick": 15,
+            "deficit_before_candidate_t": 0,
+            "capacity_t": 70,
+            "reserve_t": 0,
+            "mandatory_t": 0,
+            "commitment_t": 18,
+            "due_day": 9,
+            "alternatives": [
+              {
+                "route_id": "demo-diesel:early-lower",
+                "arrival_tick_latest": 15,
+                "variable_rub_per_t": 7300,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              },
+              {
+                "route_id": "demo-diesel:late-lower",
+                "arrival_tick_latest": 21,
+                "variable_rub_per_t": 9500,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              },
+              {
+                "route_id": "demo-diesel:regular-lower",
+                "arrival_tick_latest": 18,
+                "variable_rub_per_t": 4000,
+                "activation_rub": 0,
+                "approval": "internal"
+              }
+            ],
+            "first_deficit_date": "2027-07-18"
+          },
+          "ust-kuiga": {
+            "class": "critical",
+            "reasons": [
+              "shortage_before_candidate"
+            ],
+            "stock_t": 20,
+            "demand_t_by_day": [
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5
+            ],
+            "days_of_cover": 4,
+            "cover_reaches_horizon": false,
+            "first_deficit_day": 5,
+            "candidate_arrival_tick": 18,
+            "deficit_before_candidate_t": 5,
+            "capacity_t": 70,
+            "reserve_t": 0,
+            "mandatory_t": 0,
+            "commitment_t": 22,
+            "due_day": 9,
+            "alternatives": [
+              {
+                "route_id": "demo-diesel:early-lower/early-upper",
+                "arrival_tick_latest": 18,
+                "variable_rub_per_t": 12000,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              },
+              {
+                "route_id": "demo-diesel:early-lower/late-upper",
+                "arrival_tick_latest": 24,
+                "variable_rub_per_t": 12800,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              },
+              {
+                "route_id": "demo-diesel:late-lower/late-upper",
+                "arrival_tick_latest": 24,
+                "variable_rub_per_t": 15000,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              },
+              {
+                "route_id": "demo-diesel:regular-lower/late-upper",
+                "arrival_tick_latest": 24,
+                "variable_rub_per_t": 9500,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              }
+            ],
+            "first_deficit_date": "2027-07-17"
+          }
+        },
+        "as_of": "2027-07-13T00:00:00+10:00"
+      },
+      "budget_grid": [
+        {
+          "budget_rub": 0,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.00043850799920619465,
+          "solve_seconds": 0.010525525998673402,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 0,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 0,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 0,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 0,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 0,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            }
+          }
+        },
+        {
+          "budget_rub": 4000,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.00038403700091294013,
+          "solve_seconds": 0.024432471000181977,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 4000,
+                  "unused_rub": 4000,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower": 1
+                }
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                39.0,
+                39.0,
+                4000.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 4000,
+                  "activation_rub": 0,
+                  "variable_rub": 4000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 4000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 14,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 17,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 4000.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower": 1
+                }
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                39.0,
+                39.0,
+                4000.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 4000,
+                  "activation_rub": 0,
+                  "variable_rub": 4000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 4000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 14,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 17,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 4000.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower": 1
+                }
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                39.0,
+                39.0,
+                4000.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 4000,
+                  "activation_rub": 0,
+                  "variable_rub": 4000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 4000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 14,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 17,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 4000.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower": 1
+                }
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                39.0,
+                39.0,
+                4000.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 4000,
+                  "activation_rub": 0,
+                  "variable_rub": 4000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 4000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 14,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 17,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 4000.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            }
+          }
+        },
+        {
+          "budget_rub": 9499,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.00037571400025626644,
+          "solve_seconds": 0.012351258999842685,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 9499,
+                  "unused_rub": 9499,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower": 2
+                }
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                38.0,
+                38.0,
+                8000.0,
+                2.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 8000,
+                  "activation_rub": 0,
+                  "variable_rub": 8000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 9499,
+                  "unused_rub": 1499,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 38,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 2,
+                      "delivered_t": 2,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 16,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 8000.0,
+              "expected_shortage_t": 38.0,
+              "worst_branch_shortage_t": 38
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:early-lower": 1
+                }
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                39.0,
+                39.0,
+                7300.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 7300,
+                  "activation_rub": 0,
+                  "variable_rub": 7300,
+                  "sunk_rub": 180000,
+                  "budget_rub": 9499,
+                  "unused_rub": 2199,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 14,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 17,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 7300.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower": 2
+                }
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                38.0,
+                38.0,
+                8000.0,
+                2.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 8000,
+                  "activation_rub": 0,
+                  "variable_rub": 8000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 9499,
+                  "unused_rub": 1499,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 38,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 2,
+                      "delivered_t": 2,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 16,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 8000.0,
+              "expected_shortage_t": 38.0,
+              "worst_branch_shortage_t": 38
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower": 2
+                }
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                38.0,
+                38.0,
+                8000.0,
+                2.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 8000,
+                  "activation_rub": 0,
+                  "variable_rub": 8000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 9499,
+                  "unused_rub": 1499,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 38,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 2,
+                      "delivered_t": 2,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 16,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 8000.0,
+              "expected_shortage_t": 38.0,
+              "worst_branch_shortage_t": 38
+            }
+          }
+        },
+        {
+          "budget_rub": 9500,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.0003826949978247285,
+          "solve_seconds": 0.011782735000451794,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 9500,
+                  "unused_rub": 9500,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 1
+                }
+              },
+              "objective_vector": [
+                0.5333333333333333,
+                24.0,
+                0.5333333333333333,
+                39.0,
+                39.0,
+                9500.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 9500,
+                  "activation_rub": 0,
+                  "variable_rub": 9500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 9500,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 24,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 24,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 21,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9500.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 1
+                }
+              },
+              "objective_vector": [
+                0.5333333333333333,
+                24.0,
+                0.5333333333333333,
+                39.0,
+                39.0,
+                9500.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 9500,
+                  "activation_rub": 0,
+                  "variable_rub": 9500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 9500,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 24,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 24,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 21,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9500.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 1
+                }
+              },
+              "objective_vector": [
+                0.5333333333333333,
+                24.0,
+                0.5333333333333333,
+                39.0,
+                39.0,
+                9500.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 9500,
+                  "activation_rub": 0,
+                  "variable_rub": 9500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 9500,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 24,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 24,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 21,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9500.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 1
+                }
+              },
+              "objective_vector": [
+                0.5333333333333333,
+                24.0,
+                0.5333333333333333,
+                39.0,
+                39.0,
+                9500.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 9500,
+                  "activation_rub": 0,
+                  "variable_rub": 9500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 9500,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 24,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 24,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 21,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9500.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            }
+          }
+        },
+        {
+          "budget_rub": 11999,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.00039362099778372794,
+          "solve_seconds": 0.012541585001599742,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 11999,
+                  "unused_rub": 11999,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 1
+                }
+              },
+              "objective_vector": [
+                0.5333333333333333,
+                24.0,
+                0.5333333333333333,
+                39.0,
+                39.0,
+                9500.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 9500,
+                  "activation_rub": 0,
+                  "variable_rub": 9500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 11999,
+                  "unused_rub": 2499,
+                  "critical_shortage_t": 24,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 24,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 21,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9500.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 1
+                }
+              },
+              "objective_vector": [
+                0.5333333333333333,
+                24.0,
+                0.5333333333333333,
+                39.0,
+                39.0,
+                9500.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 9500,
+                  "activation_rub": 0,
+                  "variable_rub": 9500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 11999,
+                  "unused_rub": 2499,
+                  "critical_shortage_t": 24,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 24,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 21,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9500.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 1
+                }
+              },
+              "objective_vector": [
+                0.5333333333333333,
+                24.0,
+                0.5333333333333333,
+                39.0,
+                39.0,
+                9500.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 9500,
+                  "activation_rub": 0,
+                  "variable_rub": 9500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 11999,
+                  "unused_rub": 2499,
+                  "critical_shortage_t": 24,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 24,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 21,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9500.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 1
+                }
+              },
+              "objective_vector": [
+                0.5333333333333333,
+                24.0,
+                0.5333333333333333,
+                39.0,
+                39.0,
+                9500.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 9500,
+                  "activation_rub": 0,
+                  "variable_rub": 9500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 11999,
+                  "unused_rub": 2499,
+                  "critical_shortage_t": 24,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 24,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 21,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9500.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            }
+          }
+        },
+        {
+          "budget_rub": 12000,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.0004044380002596881,
+          "solve_seconds": 0.013404981000348926,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 12000,
+                  "unused_rub": 12000,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 1
+                }
+              },
+              "objective_vector": [
+                0.5333333333333333,
+                24.0,
+                0.5333333333333333,
+                39.0,
+                39.0,
+                9500.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 9500,
+                  "activation_rub": 0,
+                  "variable_rub": 9500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 12000,
+                  "unused_rub": 2500,
+                  "critical_shortage_t": 24,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 24,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 21,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9500.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:early-lower/early-upper": 1
+                }
+              },
+              "objective_vector": [
+                0.5333333333333333,
+                24.0,
+                0.5333333333333333,
+                39.0,
+                39.0,
+                12000.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 12000,
+                  "activation_rub": 0,
+                  "variable_rub": 12000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 12000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 24,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 24,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 21,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 12000.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 1
+                }
+              },
+              "objective_vector": [
+                0.5333333333333333,
+                24.0,
+                0.5333333333333333,
+                39.0,
+                39.0,
+                9500.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 9500,
+                  "activation_rub": 0,
+                  "variable_rub": 9500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 12000,
+                  "unused_rub": 2500,
+                  "critical_shortage_t": 24,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 24,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 21,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9500.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 1
+                }
+              },
+              "objective_vector": [
+                0.5333333333333333,
+                24.0,
+                0.5333333333333333,
+                39.0,
+                39.0,
+                9500.0,
+                1.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 9500,
+                  "activation_rub": 0,
+                  "variable_rub": 9500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 12000,
+                  "unused_rub": 2500,
+                  "critical_shortage_t": 24,
+                  "total_shortage_t": 39,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 24,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 21,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9500.0,
+              "expected_shortage_t": 39.0,
+              "worst_branch_shortage_t": 39
+            }
+          }
+        },
+        {
+          "budget_rub": 36000,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.00039628499871469103,
+          "solve_seconds": 0.016837164999742527,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 36000,
+                  "unused_rub": 36000,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 3,
+                  "demo-diesel:regular-lower": 1
+                }
+              },
+              "objective_vector": [
+                0.4888888888888889,
+                22.0,
+                0.4888888888888889,
+                36.0,
+                36.0,
+                32500.0,
+                4.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 32500,
+                  "activation_rub": 0,
+                  "variable_rub": 32500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 36000,
+                  "unused_rub": 3500,
+                  "critical_shortage_t": 22,
+                  "total_shortage_t": 36,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 14,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 17,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 3,
+                      "delivered_t": 3,
+                      "shortage_t": 22,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 19,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 32500.0,
+              "expected_shortage_t": 36.0,
+              "worst_branch_shortage_t": 36
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:early-lower/early-upper": 3
+                }
+              },
+              "objective_vector": [
+                0.4888888888888889,
+                22.0,
+                0.4888888888888889,
+                37.0,
+                37.0,
+                36000.0,
+                3.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 36000,
+                  "activation_rub": 0,
+                  "variable_rub": 36000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 36000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 22,
+                  "total_shortage_t": 37,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 3,
+                      "delivered_t": 3,
+                      "shortage_t": 22,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 19,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 36000.0,
+              "expected_shortage_t": 37.0,
+              "worst_branch_shortage_t": 37
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 3,
+                  "demo-diesel:regular-lower": 1
+                }
+              },
+              "objective_vector": [
+                0.4888888888888889,
+                22.0,
+                0.4888888888888889,
+                36.0,
+                36.0,
+                32500.0,
+                4.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 32500,
+                  "activation_rub": 0,
+                  "variable_rub": 32500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 36000,
+                  "unused_rub": 3500,
+                  "critical_shortage_t": 22,
+                  "total_shortage_t": 36,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 14,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 17,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 3,
+                      "delivered_t": 3,
+                      "shortage_t": 22,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 19,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 32500.0,
+              "expected_shortage_t": 36.0,
+              "worst_branch_shortage_t": 36
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower": 1,
+                  "demo-diesel:regular-lower/late-upper": 3
+                }
+              },
+              "objective_vector": [
+                0.4888888888888889,
+                22.0,
+                0.4888888888888889,
+                36.0,
+                36.0,
+                32500.0,
+                4.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 32500,
+                  "activation_rub": 0,
+                  "variable_rub": 32500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 36000,
+                  "unused_rub": 3500,
+                  "critical_shortage_t": 22,
+                  "total_shortage_t": 36,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 14,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 17,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 3,
+                      "delivered_t": 3,
+                      "shortage_t": 22,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 19,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 32500.0,
+              "expected_shortage_t": 36.0,
+              "worst_branch_shortage_t": 36
+            }
+          }
+        },
+        {
+          "budget_rub": 72000,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.0004067409972776659,
+          "solve_seconds": 0.0195441900032165,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 72000,
+                  "unused_rub": 72000,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 7,
+                  "demo-diesel:regular-lower": 1
+                }
+              },
+              "objective_vector": [
+                0.4,
+                18.0,
+                0.4,
+                32.0,
+                32.0,
+                70500.0,
+                8.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 70500,
+                  "activation_rub": 0,
+                  "variable_rub": 70500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 72000,
+                  "unused_rub": 1500,
+                  "critical_shortage_t": 18,
+                  "total_shortage_t": 32,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 14,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 17,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 7,
+                      "delivered_t": 7,
+                      "shortage_t": 18,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 15,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 70500.0,
+              "expected_shortage_t": 32.0,
+              "worst_branch_shortage_t": 32
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:early-lower/early-upper": 6
+                }
+              },
+              "objective_vector": [
+                0.4222222222222222,
+                19.0,
+                0.4222222222222222,
+                34.0,
+                34.0,
+                72000.0,
+                6.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 72000,
+                  "activation_rub": 0,
+                  "variable_rub": 72000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 72000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 19,
+                  "total_shortage_t": 34,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 6,
+                      "delivered_t": 6,
+                      "shortage_t": 19,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 16,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 72000.0,
+              "expected_shortage_t": 34.0,
+              "worst_branch_shortage_t": 34
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 7,
+                  "demo-diesel:regular-lower": 1
+                }
+              },
+              "objective_vector": [
+                0.4,
+                18.0,
+                0.4,
+                32.0,
+                32.0,
+                70500.0,
+                8.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 70500,
+                  "activation_rub": 0,
+                  "variable_rub": 70500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 72000,
+                  "unused_rub": 1500,
+                  "critical_shortage_t": 18,
+                  "total_shortage_t": 32,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 14,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 17,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 7,
+                      "delivered_t": 7,
+                      "shortage_t": 18,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 15,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 70500.0,
+              "expected_shortage_t": 32.0,
+              "worst_branch_shortage_t": 32
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower": 1,
+                  "demo-diesel:regular-lower/late-upper": 7
+                }
+              },
+              "objective_vector": [
+                0.4,
+                18.0,
+                0.4,
+                32.0,
+                32.0,
+                70500.0,
+                8.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 70500,
+                  "activation_rub": 0,
+                  "variable_rub": 70500,
+                  "sunk_rub": 180000,
+                  "budget_rub": 72000,
+                  "unused_rub": 1500,
+                  "critical_shortage_t": 18,
+                  "total_shortage_t": 32,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 14,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 17,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 7,
+                      "delivered_t": 7,
+                      "shortage_t": 18,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 15,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 70500.0,
+              "expected_shortage_t": 32.0,
+              "worst_branch_shortage_t": 32
+            }
+          }
+        },
+        {
+          "budget_rub": 108000,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.00041790799878071994,
+          "solve_seconds": 0.018333762000111165,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 108000,
+                  "unused_rub": 108000,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 8,
+                  "demo-diesel:early-lower/early-upper": 2,
+                  "demo-diesel:regular-lower": 2
+                }
+              },
+              "objective_vector": [
+                0.3333333333333333,
+                15.0,
+                0.3611111111111111,
+                28.0,
+                28.0,
+                108000.0,
+                12.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 108000,
+                  "activation_rub": 0,
+                  "variable_rub": 108000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 108000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 15,
+                  "total_shortage_t": 28,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 2,
+                      "delivered_t": 2,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 16,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 10,
+                      "delivered_t": 10,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 12,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 108000.0,
+              "expected_shortage_t": 28.0,
+              "worst_branch_shortage_t": 28
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:early-lower/early-upper": 9
+                }
+              },
+              "objective_vector": [
+                0.35555555555555557,
+                16.0,
+                0.4166666666666667,
+                31.0,
+                31.0,
+                108000.0,
+                9.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 108000,
+                  "activation_rub": 0,
+                  "variable_rub": 108000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 108000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 16,
+                  "total_shortage_t": 31,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 9,
+                      "delivered_t": 9,
+                      "shortage_t": 16,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 13,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 108000.0,
+              "expected_shortage_t": 31.0,
+              "worst_branch_shortage_t": 31
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 8,
+                  "demo-diesel:early-lower/early-upper": 2,
+                  "demo-diesel:regular-lower": 2
+                }
+              },
+              "objective_vector": [
+                0.3333333333333333,
+                15.0,
+                0.3611111111111111,
+                28.0,
+                28.0,
+                108000.0,
+                12.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 108000,
+                  "activation_rub": 0,
+                  "variable_rub": 108000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 108000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 15,
+                  "total_shortage_t": 28,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 2,
+                      "delivered_t": 2,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 16,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 10,
+                      "delivered_t": 10,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 12,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 108000.0,
+              "expected_shortage_t": 28.0,
+              "worst_branch_shortage_t": 28
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower": 2,
+                  "demo-diesel:regular-lower/late-upper": 8,
+                  "demo-diesel:early-lower/early-upper": 2
+                }
+              },
+              "objective_vector": [
+                0.3333333333333333,
+                15.0,
+                0.3611111111111111,
+                28.0,
+                28.0,
+                108000.0,
+                12.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 108000,
+                  "activation_rub": 0,
+                  "variable_rub": 108000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 108000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 15,
+                  "total_shortage_t": 28,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 2,
+                      "delivered_t": 2,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 16,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 10,
+                      "delivered_t": 10,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 12,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 108000.0,
+              "expected_shortage_t": 28.0,
+              "worst_branch_shortage_t": 28
+            }
+          }
+        },
+        {
+          "budget_rub": 144000,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.000496295000630198,
+          "solve_seconds": 0.022644716998911463,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 144000,
+                  "unused_rub": 144000,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:early-lower/early-upper": 12
+                }
+              },
+              "objective_vector": [
+                0.28888888888888886,
+                13.0,
+                0.4166666666666667,
+                28.0,
+                28.0,
+                144000.0,
+                12.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 144000,
+                  "activation_rub": 0,
+                  "variable_rub": 144000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 144000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 13,
+                  "total_shortage_t": 28,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 12,
+                      "delivered_t": 12,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 10,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 144000.0,
+              "expected_shortage_t": 28.0,
+              "worst_branch_shortage_t": 28
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:early-lower/early-upper": 12
+                }
+              },
+              "objective_vector": [
+                0.28888888888888886,
+                13.0,
+                0.4166666666666667,
+                28.0,
+                28.0,
+                144000.0,
+                12.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 144000,
+                  "activation_rub": 0,
+                  "variable_rub": 144000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 144000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 13,
+                  "total_shortage_t": 28,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 12,
+                      "delivered_t": 12,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 10,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 144000.0,
+              "expected_shortage_t": 28.0,
+              "worst_branch_shortage_t": 28
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:early-lower/early-upper": 12
+                }
+              },
+              "objective_vector": [
+                0.28888888888888886,
+                13.0,
+                0.4166666666666667,
+                28.0,
+                28.0,
+                144000.0,
+                12.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 144000,
+                  "activation_rub": 0,
+                  "variable_rub": 144000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 144000,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 13,
+                  "total_shortage_t": 28,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 12,
+                      "delivered_t": 12,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 10,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 144000.0,
+              "expected_shortage_t": 28.0,
+              "worst_branch_shortage_t": 28
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 8,
+                  "demo-diesel:early-lower/early-upper": 4
+                }
+              },
+              "objective_vector": [
+                0.28888888888888886,
+                13.0,
+                0.4166666666666667,
+                28.0,
+                28.0,
+                124000.0,
+                12.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 124000,
+                  "activation_rub": 0,
+                  "variable_rub": 124000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 144000,
+                  "unused_rub": 20000,
+                  "critical_shortage_t": 13,
+                  "total_shortage_t": 28,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 12,
+                      "delivered_t": 12,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 10,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 124000.0,
+              "expected_shortage_t": 28.0,
+              "worst_branch_shortage_t": 28
+            }
+          }
+        },
+        {
+          "budget_rub": 180000,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.0005189399998926092,
+          "solve_seconds": 0.021126816998730646,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "closed": {}
+              },
+              "objective_vector": [
+                0.5555555555555556,
+                25.0,
+                0.5555555555555556,
+                40.0,
+                40.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 180000,
+                  "budget_rub": 180000,
+                  "unused_rub": 180000,
+                  "critical_shortage_t": 25,
+                  "total_shortage_t": 40,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 25,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 22,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 40.0,
+              "worst_branch_shortage_t": 40
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:early-lower/early-upper": 12
+                }
+              },
+              "objective_vector": [
+                0.28888888888888886,
+                13.0,
+                0.4166666666666667,
+                28.0,
+                28.0,
+                144000.0,
+                12.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 144000,
+                  "activation_rub": 0,
+                  "variable_rub": 144000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 180000,
+                  "unused_rub": 36000,
+                  "critical_shortage_t": 13,
+                  "total_shortage_t": 28,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 12,
+                      "delivered_t": 12,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 10,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 144000.0,
+              "expected_shortage_t": 28.0,
+              "worst_branch_shortage_t": 28
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:early-lower/early-upper": 12
+                }
+              },
+              "objective_vector": [
+                0.28888888888888886,
+                13.0,
+                0.4166666666666667,
+                28.0,
+                28.0,
+                144000.0,
+                12.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 144000,
+                  "activation_rub": 0,
+                  "variable_rub": 144000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 180000,
+                  "unused_rub": 36000,
+                  "critical_shortage_t": 13,
+                  "total_shortage_t": 28,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 12,
+                      "delivered_t": 12,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 10,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 144000.0,
+              "expected_shortage_t": 28.0,
+              "worst_branch_shortage_t": 28
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:early-lower/early-upper": 12
+                }
+              },
+              "objective_vector": [
+                0.28888888888888886,
+                13.0,
+                0.4166666666666667,
+                28.0,
+                28.0,
+                144000.0,
+                12.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 144000,
+                  "activation_rub": 0,
+                  "variable_rub": 144000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 180000,
+                  "unused_rub": 36000,
+                  "critical_shortage_t": 13,
+                  "total_shortage_t": 28,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 12,
+                      "delivered_t": 12,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 10,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 144000.0,
+              "expected_shortage_t": 28.0,
+              "worst_branch_shortage_t": 28
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "closed": {
+                  "demo-diesel:regular-lower/late-upper": 8,
+                  "demo-diesel:early-lower/early-upper": 4
+                }
+              },
+              "objective_vector": [
+                0.28888888888888886,
+                13.0,
+                0.4166666666666667,
+                28.0,
+                28.0,
+                124000.0,
+                12.0
+              ],
+              "branches": {
+                "closed": {
+                  "weight": 1,
+                  "controllable_rub": 124000,
+                  "activation_rub": 0,
+                  "variable_rub": 124000,
+                  "sunk_rub": 180000,
+                  "budget_rub": 180000,
+                  "unused_rub": 56000,
+                  "critical_shortage_t": 13,
+                  "total_shortage_t": 28,
+                  "receivers": {
+                    "severny": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 15,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 18,
+                      "minimum_stock_t": 0
+                    },
+                    "ust-kuiga": {
+                      "on_time_t": 12,
+                      "delivered_t": 12,
+                      "shortage_t": 13,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 10,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 124000.0,
+              "expected_shortage_t": 28.0,
+              "worst_branch_shortage_t": 28
+            }
+          }
+        }
+      ],
+      "mandatory_at_zero_budget": "infeasible",
+      "demo_budget_rub": 72000
+    },
+    "demo_river_b": {
+      "assumptions": {
+        "schema": "zavoz.criticality.v1",
+        "policy": "criticality_v1",
+        "status": "ASSUMPTION",
+        "source": "published-in-snapshot stock, base demand and confirmed candidate schedule",
+        "as_of_tick": 3,
+        "budget_rub": 4720,
+        "sunk_rub": 0,
+        "guard_reference": true,
+        "legal_cargo_category": null,
+        "cargo_category_status": "unconfirmed",
+        "operationally_authorized": false,
+        "sites": {
+          "b1": {
+            "class": "critical",
+            "reasons": [
+              "first_day_shortage",
+              "shortage_before_candidate"
+            ],
+            "stock_t": 1,
+            "demand_t_by_day": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "days_of_cover": 0,
+            "cover_reaches_horizon": false,
+            "first_deficit_day": 1,
+            "candidate_arrival_tick": 6,
+            "deficit_before_candidate_t": 1,
+            "capacity_t": 18,
+            "reserve_t": 0,
+            "mandatory_t": 0,
+            "commitment_t": 8,
+            "due_day": 6,
+            "alternatives": [
+              {
+                "route_id": "demo-diesel:b-relief",
+                "arrival_tick_latest": 6,
+                "variable_rub_per_t": 1180,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              }
+            ],
+            "first_deficit_date": "2027-07-03"
+          },
+          "b2": {
+            "class": "standard",
+            "reasons": [],
+            "stock_t": 6,
+            "demand_t_by_day": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "days_of_cover": 3,
+            "cover_reaches_horizon": false,
+            "first_deficit_day": 4,
+            "candidate_arrival_tick": 6,
+            "deficit_before_candidate_t": 0,
+            "capacity_t": 18,
+            "reserve_t": 0,
+            "mandatory_t": 0,
+            "commitment_t": 6,
+            "due_day": 6,
+            "alternatives": [
+              {
+                "route_id": "demo-diesel:b-feeder",
+                "arrival_tick_latest": 6,
+                "variable_rub_per_t": 630,
+                "activation_rub": 0,
+                "approval": "internal"
+              }
+            ],
+            "first_deficit_date": "2027-07-06"
+          }
+        },
+        "as_of": "2027-07-03T00:00:00+08:00"
+      },
+      "budget_grid": [
+        {
+          "budget_rub": 0,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.00023844799943617545,
+          "solve_seconds": 0.007717069001955679,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "limited": {}
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                17.0,
+                14.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 0,
+                  "budget_rub": 0,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 17,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 17.0,
+              "worst_branch_shortage_t": 17
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "limited": {}
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                17.0,
+                14.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 0,
+                  "budget_rub": 0,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 17,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 17.0,
+              "worst_branch_shortage_t": 17
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "limited": {}
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                17.0,
+                14.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 0,
+                  "budget_rub": 0,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 17,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 17.0,
+              "worst_branch_shortage_t": 17
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "limited": {}
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                17.0,
+                14.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 0,
+                  "budget_rub": 0,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 17,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 17.0,
+              "worst_branch_shortage_t": 17
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "limited": {}
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                17.0,
+                14.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 0,
+                  "budget_rub": 0,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 17,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 17.0,
+              "worst_branch_shortage_t": 17
+            }
+          }
+        },
+        {
+          "budget_rub": 630,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.0002402909994998481,
+          "solve_seconds": 0.00795517599908635,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "limited": {}
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                17.0,
+                14.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 0,
+                  "budget_rub": 630,
+                  "unused_rub": 630,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 17,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 17.0,
+              "worst_branch_shortage_t": 17
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-feeder": 1
+                }
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                16.0,
+                13.0,
+                630.0,
+                1.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 630,
+                  "activation_rub": 0,
+                  "variable_rub": 630,
+                  "sunk_rub": 0,
+                  "budget_rub": 630,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 16,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 5,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 5,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 630.0,
+              "expected_shortage_t": 16.0,
+              "worst_branch_shortage_t": 16
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-feeder": 1
+                }
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                16.0,
+                13.0,
+                630.0,
+                1.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 630,
+                  "activation_rub": 0,
+                  "variable_rub": 630,
+                  "sunk_rub": 0,
+                  "budget_rub": 630,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 16,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 5,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 5,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 630.0,
+              "expected_shortage_t": 16.0,
+              "worst_branch_shortage_t": 16
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-feeder": 1
+                }
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                16.0,
+                13.0,
+                630.0,
+                1.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 630,
+                  "activation_rub": 0,
+                  "variable_rub": 630,
+                  "sunk_rub": 0,
+                  "budget_rub": 630,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 16,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 5,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 5,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 630.0,
+              "expected_shortage_t": 16.0,
+              "worst_branch_shortage_t": 16
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-feeder": 1
+                }
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                16.0,
+                13.0,
+                630.0,
+                1.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 630,
+                  "activation_rub": 0,
+                  "variable_rub": 630,
+                  "sunk_rub": 0,
+                  "budget_rub": 630,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 16,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 5,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 5,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 630.0,
+              "expected_shortage_t": 16.0,
+              "worst_branch_shortage_t": 16
+            }
+          }
+        },
+        {
+          "budget_rub": 1179,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.0002372960007051006,
+          "solve_seconds": 0.007862107999244472,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "limited": {}
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                17.0,
+                14.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 0,
+                  "budget_rub": 1179,
+                  "unused_rub": 1179,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 17,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 17.0,
+              "worst_branch_shortage_t": 17
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-feeder": 1
+                }
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                16.0,
+                13.0,
+                630.0,
+                1.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 630,
+                  "activation_rub": 0,
+                  "variable_rub": 630,
+                  "sunk_rub": 0,
+                  "budget_rub": 1179,
+                  "unused_rub": 549,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 16,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 5,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 5,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 630.0,
+              "expected_shortage_t": 16.0,
+              "worst_branch_shortage_t": 16
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-feeder": 1
+                }
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                16.0,
+                13.0,
+                630.0,
+                1.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 630,
+                  "activation_rub": 0,
+                  "variable_rub": 630,
+                  "sunk_rub": 0,
+                  "budget_rub": 1179,
+                  "unused_rub": 549,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 16,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 5,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 5,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 630.0,
+              "expected_shortage_t": 16.0,
+              "worst_branch_shortage_t": 16
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-feeder": 1
+                }
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                16.0,
+                13.0,
+                630.0,
+                1.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 630,
+                  "activation_rub": 0,
+                  "variable_rub": 630,
+                  "sunk_rub": 0,
+                  "budget_rub": 1179,
+                  "unused_rub": 549,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 16,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 5,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 5,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 630.0,
+              "expected_shortage_t": 16.0,
+              "worst_branch_shortage_t": 16
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-feeder": 1
+                }
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                16.0,
+                13.0,
+                630.0,
+                1.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 630,
+                  "activation_rub": 0,
+                  "variable_rub": 630,
+                  "sunk_rub": 0,
+                  "budget_rub": 1179,
+                  "unused_rub": 549,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 16,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 5,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 5,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 630.0,
+              "expected_shortage_t": 16.0,
+              "worst_branch_shortage_t": 16
+            }
+          }
+        },
+        {
+          "budget_rub": 1180,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.0002656290016602725,
+          "solve_seconds": 0.008023808997677406,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "limited": {}
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                17.0,
+                14.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 0,
+                  "budget_rub": 1180,
+                  "unused_rub": 1180,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 17,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 17.0,
+              "worst_branch_shortage_t": 17
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 1
+                }
+              },
+              "objective_vector": [
+                0.8333333333333334,
+                10.0,
+                0.8333333333333334,
+                16.0,
+                13.0,
+                1180.0,
+                1.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 1180,
+                  "activation_rub": 0,
+                  "variable_rub": 1180,
+                  "sunk_rub": 0,
+                  "budget_rub": 1180,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 10,
+                  "total_shortage_t": 16,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 10,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 7,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 1180.0,
+              "expected_shortage_t": 16.0,
+              "worst_branch_shortage_t": 16
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 1
+                }
+              },
+              "objective_vector": [
+                0.8333333333333334,
+                10.0,
+                0.8333333333333334,
+                16.0,
+                13.0,
+                1180.0,
+                1.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 1180,
+                  "activation_rub": 0,
+                  "variable_rub": 1180,
+                  "sunk_rub": 0,
+                  "budget_rub": 1180,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 10,
+                  "total_shortage_t": 16,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 10,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 7,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 1180.0,
+              "expected_shortage_t": 16.0,
+              "worst_branch_shortage_t": 16
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 1
+                }
+              },
+              "objective_vector": [
+                0.8333333333333334,
+                10.0,
+                0.8333333333333334,
+                16.0,
+                13.0,
+                1180.0,
+                1.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 1180,
+                  "activation_rub": 0,
+                  "variable_rub": 1180,
+                  "sunk_rub": 0,
+                  "budget_rub": 1180,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 10,
+                  "total_shortage_t": 16,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 10,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 7,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 1180.0,
+              "expected_shortage_t": 16.0,
+              "worst_branch_shortage_t": 16
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 1
+                }
+              },
+              "objective_vector": [
+                0.8333333333333334,
+                10.0,
+                0.8333333333333334,
+                16.0,
+                13.0,
+                1180.0,
+                1.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 1180,
+                  "activation_rub": 0,
+                  "variable_rub": 1180,
+                  "sunk_rub": 0,
+                  "budget_rub": 1180,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 10,
+                  "total_shortage_t": 16,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 1,
+                      "delivered_t": 1,
+                      "shortage_t": 10,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 7,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 1180.0,
+              "expected_shortage_t": 16.0,
+              "worst_branch_shortage_t": 16
+            }
+          }
+        },
+        {
+          "budget_rub": 2360,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.0002151830012735445,
+          "solve_seconds": 0.011081713000749005,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "limited": {}
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                17.0,
+                14.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 0,
+                  "budget_rub": 2360,
+                  "unused_rub": 2360,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 17,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 17.0,
+              "worst_branch_shortage_t": 17
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 2
+                }
+              },
+              "objective_vector": [
+                0.75,
+                9.0,
+                0.75,
+                15.0,
+                12.0,
+                2360.0,
+                2.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 2360,
+                  "activation_rub": 0,
+                  "variable_rub": 2360,
+                  "sunk_rub": 0,
+                  "budget_rub": 2360,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 9,
+                  "total_shortage_t": 15,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 2,
+                      "delivered_t": 2,
+                      "shortage_t": 9,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 2360.0,
+              "expected_shortage_t": 15.0,
+              "worst_branch_shortage_t": 15
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 2
+                }
+              },
+              "objective_vector": [
+                0.75,
+                9.0,
+                0.75,
+                15.0,
+                12.0,
+                2360.0,
+                2.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 2360,
+                  "activation_rub": 0,
+                  "variable_rub": 2360,
+                  "sunk_rub": 0,
+                  "budget_rub": 2360,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 9,
+                  "total_shortage_t": 15,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 2,
+                      "delivered_t": 2,
+                      "shortage_t": 9,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 2360.0,
+              "expected_shortage_t": 15.0,
+              "worst_branch_shortage_t": 15
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 2
+                }
+              },
+              "objective_vector": [
+                0.75,
+                9.0,
+                0.75,
+                15.0,
+                12.0,
+                2360.0,
+                2.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 2360,
+                  "activation_rub": 0,
+                  "variable_rub": 2360,
+                  "sunk_rub": 0,
+                  "budget_rub": 2360,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 9,
+                  "total_shortage_t": 15,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 2,
+                      "delivered_t": 2,
+                      "shortage_t": 9,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 2360.0,
+              "expected_shortage_t": 15.0,
+              "worst_branch_shortage_t": 15
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 2
+                }
+              },
+              "objective_vector": [
+                0.75,
+                9.0,
+                0.75,
+                15.0,
+                12.0,
+                2360.0,
+                2.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 2360,
+                  "activation_rub": 0,
+                  "variable_rub": 2360,
+                  "sunk_rub": 0,
+                  "budget_rub": 2360,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 9,
+                  "total_shortage_t": 15,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 2,
+                      "delivered_t": 2,
+                      "shortage_t": 9,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 2360.0,
+              "expected_shortage_t": 15.0,
+              "worst_branch_shortage_t": 15
+            }
+          }
+        },
+        {
+          "budget_rub": 4720,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.00025932900098268874,
+          "solve_seconds": 0.011267511999903945,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "limited": {}
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                17.0,
+                14.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 0,
+                  "budget_rub": 4720,
+                  "unused_rub": 4720,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 17,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 17.0,
+              "worst_branch_shortage_t": 17
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 4
+                }
+              },
+              "objective_vector": [
+                0.5833333333333334,
+                7.0,
+                0.5833333333333334,
+                13.0,
+                10.0,
+                4720.0,
+                4.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 4720,
+                  "activation_rub": 0,
+                  "variable_rub": 4720,
+                  "sunk_rub": 0,
+                  "budget_rub": 4720,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 7,
+                  "total_shortage_t": 13,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 4,
+                      "delivered_t": 4,
+                      "shortage_t": 7,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 4,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 4720.0,
+              "expected_shortage_t": 13.0,
+              "worst_branch_shortage_t": 13
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 4
+                }
+              },
+              "objective_vector": [
+                0.5833333333333334,
+                7.0,
+                0.5833333333333334,
+                13.0,
+                10.0,
+                4720.0,
+                4.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 4720,
+                  "activation_rub": 0,
+                  "variable_rub": 4720,
+                  "sunk_rub": 0,
+                  "budget_rub": 4720,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 7,
+                  "total_shortage_t": 13,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 4,
+                      "delivered_t": 4,
+                      "shortage_t": 7,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 4,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 4720.0,
+              "expected_shortage_t": 13.0,
+              "worst_branch_shortage_t": 13
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 4
+                }
+              },
+              "objective_vector": [
+                0.5833333333333334,
+                7.0,
+                0.5833333333333334,
+                13.0,
+                10.0,
+                4720.0,
+                4.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 4720,
+                  "activation_rub": 0,
+                  "variable_rub": 4720,
+                  "sunk_rub": 0,
+                  "budget_rub": 4720,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 7,
+                  "total_shortage_t": 13,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 4,
+                      "delivered_t": 4,
+                      "shortage_t": 7,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 4,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 4720.0,
+              "expected_shortage_t": 13.0,
+              "worst_branch_shortage_t": 13
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 4
+                }
+              },
+              "objective_vector": [
+                0.5833333333333334,
+                7.0,
+                0.5833333333333334,
+                13.0,
+                10.0,
+                4720.0,
+                4.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 4720,
+                  "activation_rub": 0,
+                  "variable_rub": 4720,
+                  "sunk_rub": 0,
+                  "budget_rub": 4720,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 7,
+                  "total_shortage_t": 13,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 4,
+                      "delivered_t": 4,
+                      "shortage_t": 7,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 4,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 4720.0,
+              "expected_shortage_t": 13.0,
+              "worst_branch_shortage_t": 13
+            }
+          }
+        },
+        {
+          "budget_rub": 7080,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.00022779199935030192,
+          "solve_seconds": 0.011461451998911798,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "limited": {}
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                17.0,
+                14.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 0,
+                  "budget_rub": 7080,
+                  "unused_rub": 7080,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 17,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 17.0,
+              "worst_branch_shortage_t": 17
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 6
+                }
+              },
+              "objective_vector": [
+                0.4166666666666667,
+                5.0,
+                0.5,
+                11.0,
+                8.0,
+                7080.0,
+                6.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 7080,
+                  "activation_rub": 0,
+                  "variable_rub": 7080,
+                  "sunk_rub": 0,
+                  "budget_rub": 7080,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 5,
+                  "total_shortage_t": 11,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 6,
+                      "delivered_t": 6,
+                      "shortage_t": 5,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 2,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 7080.0,
+              "expected_shortage_t": 11.0,
+              "worst_branch_shortage_t": 11
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 6
+                }
+              },
+              "objective_vector": [
+                0.4166666666666667,
+                5.0,
+                0.5,
+                11.0,
+                8.0,
+                7080.0,
+                6.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 7080,
+                  "activation_rub": 0,
+                  "variable_rub": 7080,
+                  "sunk_rub": 0,
+                  "budget_rub": 7080,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 5,
+                  "total_shortage_t": 11,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 6,
+                      "delivered_t": 6,
+                      "shortage_t": 5,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 2,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 7080.0,
+              "expected_shortage_t": 11.0,
+              "worst_branch_shortage_t": 11
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 6
+                }
+              },
+              "objective_vector": [
+                0.4166666666666667,
+                5.0,
+                0.5,
+                11.0,
+                8.0,
+                7080.0,
+                6.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 7080,
+                  "activation_rub": 0,
+                  "variable_rub": 7080,
+                  "sunk_rub": 0,
+                  "budget_rub": 7080,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 5,
+                  "total_shortage_t": 11,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 6,
+                      "delivered_t": 6,
+                      "shortage_t": 5,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 2,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 7080.0,
+              "expected_shortage_t": 11.0,
+              "worst_branch_shortage_t": 11
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 6
+                }
+              },
+              "objective_vector": [
+                0.4166666666666667,
+                5.0,
+                0.5,
+                11.0,
+                8.0,
+                7080.0,
+                6.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 7080,
+                  "activation_rub": 0,
+                  "variable_rub": 7080,
+                  "sunk_rub": 0,
+                  "budget_rub": 7080,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 5,
+                  "total_shortage_t": 11,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 6,
+                      "delivered_t": 6,
+                      "shortage_t": 5,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 2,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 7080.0,
+              "expected_shortage_t": 11.0,
+              "worst_branch_shortage_t": 11
+            }
+          }
+        },
+        {
+          "budget_rub": 9440,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.0003057100002479274,
+          "solve_seconds": 0.011442232000263175,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "limited": {}
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                17.0,
+                14.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 0,
+                  "budget_rub": 9440,
+                  "unused_rub": 9440,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 17,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 17.0,
+              "worst_branch_shortage_t": 17
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 8
+                }
+              },
+              "objective_vector": [
+                0.25,
+                3.0,
+                0.5,
+                9.0,
+                6.0,
+                9440.0,
+                8.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 9440,
+                  "activation_rub": 0,
+                  "variable_rub": 9440,
+                  "sunk_rub": 0,
+                  "budget_rub": 9440,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 3,
+                  "total_shortage_t": 9,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 8,
+                      "delivered_t": 8,
+                      "shortage_t": 3,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 0,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9440.0,
+              "expected_shortage_t": 9.0,
+              "worst_branch_shortage_t": 9
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 8
+                }
+              },
+              "objective_vector": [
+                0.25,
+                3.0,
+                0.5,
+                9.0,
+                6.0,
+                9440.0,
+                8.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 9440,
+                  "activation_rub": 0,
+                  "variable_rub": 9440,
+                  "sunk_rub": 0,
+                  "budget_rub": 9440,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 3,
+                  "total_shortage_t": 9,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 8,
+                      "delivered_t": 8,
+                      "shortage_t": 3,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 0,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9440.0,
+              "expected_shortage_t": 9.0,
+              "worst_branch_shortage_t": 9
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 8
+                }
+              },
+              "objective_vector": [
+                0.25,
+                3.0,
+                0.5,
+                9.0,
+                6.0,
+                9440.0,
+                8.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 9440,
+                  "activation_rub": 0,
+                  "variable_rub": 9440,
+                  "sunk_rub": 0,
+                  "budget_rub": 9440,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 3,
+                  "total_shortage_t": 9,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 8,
+                      "delivered_t": 8,
+                      "shortage_t": 3,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 0,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9440.0,
+              "expected_shortage_t": 9.0,
+              "worst_branch_shortage_t": 9
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 8
+                }
+              },
+              "objective_vector": [
+                0.25,
+                3.0,
+                0.5,
+                9.0,
+                6.0,
+                9440.0,
+                8.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 9440,
+                  "activation_rub": 0,
+                  "variable_rub": 9440,
+                  "sunk_rub": 0,
+                  "budget_rub": 9440,
+                  "unused_rub": 0,
+                  "critical_shortage_t": 3,
+                  "total_shortage_t": 9,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 8,
+                      "delivered_t": 8,
+                      "shortage_t": 3,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 0,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9440.0,
+              "expected_shortage_t": 9.0,
+              "worst_branch_shortage_t": 9
+            }
+          }
+        },
+        {
+          "budget_rub": 11800,
+          "solver_status": "optimal",
+          "gap": 0.0,
+          "build_seconds": 0.00022376600099960342,
+          "solve_seconds": 0.010799056999530876,
+          "completed_levels": [
+            "critical_worst",
+            "critical_shortage",
+            "worst",
+            "shortage",
+            "targets",
+            "cost",
+            "changes"
+          ],
+          "alternatives": {
+            "fixed": {
+              "status": "verified",
+              "plan": {
+                "limited": {}
+              },
+              "objective_vector": [
+                0.9166666666666666,
+                11.0,
+                0.9166666666666666,
+                17.0,
+                14.0,
+                0.0,
+                0.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 0,
+                  "activation_rub": 0,
+                  "variable_rub": 0,
+                  "sunk_rub": 0,
+                  "budget_rub": 11800,
+                  "unused_rub": 11800,
+                  "critical_shortage_t": 11,
+                  "total_shortage_t": 17,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 11,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 8,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 0.0,
+              "expected_shortage_t": 17.0,
+              "worst_branch_shortage_t": 17
+            },
+            "reactive": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 8
+                }
+              },
+              "objective_vector": [
+                0.25,
+                3.0,
+                0.5,
+                9.0,
+                6.0,
+                9440.0,
+                8.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 9440,
+                  "activation_rub": 0,
+                  "variable_rub": 9440,
+                  "sunk_rub": 0,
+                  "budget_rub": 11800,
+                  "unused_rub": 2360,
+                  "critical_shortage_t": 3,
+                  "total_shortage_t": 9,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 8,
+                      "delivered_t": 8,
+                      "shortage_t": 3,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 0,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9440.0,
+              "expected_shortage_t": 9.0,
+              "worst_branch_shortage_t": 9
+            },
+            "stock": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 8
+                }
+              },
+              "objective_vector": [
+                0.25,
+                3.0,
+                0.5,
+                9.0,
+                6.0,
+                9440.0,
+                8.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 9440,
+                  "activation_rub": 0,
+                  "variable_rub": 9440,
+                  "sunk_rub": 0,
+                  "budget_rub": 11800,
+                  "unused_rub": 2360,
+                  "critical_shortage_t": 3,
+                  "total_shortage_t": 9,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 8,
+                      "delivered_t": 8,
+                      "shortage_t": 3,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 0,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9440.0,
+              "expected_shortage_t": 9.0,
+              "worst_branch_shortage_t": 9
+            },
+            "strong": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 8
+                }
+              },
+              "objective_vector": [
+                0.25,
+                3.0,
+                0.5,
+                9.0,
+                6.0,
+                9440.0,
+                8.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 9440,
+                  "activation_rub": 0,
+                  "variable_rub": 9440,
+                  "sunk_rub": 0,
+                  "budget_rub": 11800,
+                  "unused_rub": 2360,
+                  "critical_shortage_t": 3,
+                  "total_shortage_t": 9,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 8,
+                      "delivered_t": 8,
+                      "shortage_t": 3,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 0,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9440.0,
+              "expected_shortage_t": 9.0,
+              "worst_branch_shortage_t": 9
+            },
+            "milp": {
+              "status": "verified",
+              "plan": {
+                "limited": {
+                  "demo-diesel:b-relief": 8
+                }
+              },
+              "objective_vector": [
+                0.25,
+                3.0,
+                0.5,
+                9.0,
+                6.0,
+                9440.0,
+                8.0
+              ],
+              "branches": {
+                "limited": {
+                  "weight": 1.0,
+                  "controllable_rub": 9440,
+                  "activation_rub": 0,
+                  "variable_rub": 9440,
+                  "sunk_rub": 0,
+                  "budget_rub": 11800,
+                  "unused_rub": 2360,
+                  "critical_shortage_t": 3,
+                  "total_shortage_t": 9,
+                  "receivers": {
+                    "b1": {
+                      "on_time_t": 8,
+                      "delivered_t": 8,
+                      "shortage_t": 3,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 0,
+                      "minimum_stock_t": 0
+                    },
+                    "b2": {
+                      "on_time_t": 0,
+                      "delivered_t": 0,
+                      "shortage_t": 6,
+                      "reserve_gap_t_days": 0,
+                      "contract_gap_t": 6,
+                      "minimum_stock_t": 0
+                    }
+                  }
+                }
+              },
+              "expected_cost_rub": 9440.0,
+              "expected_shortage_t": 9.0,
+              "worst_branch_shortage_t": 9
+            }
+          }
+        }
+      ],
+      "mandatory_at_zero_budget": "infeasible",
+      "demo_budget_rub": 4720
+    }
+  },
+  "scope": "same immutable data per budget and its comparators"
+}

@@ -1,0 +1,1005 @@
+{
+  "schema": "zavoz.yana-retro2026.v1",
+  "hydro_archive_sha256": "2ca2594ece5fb8dbf134583aed5921ae2ed3d3b11fa3dd6d4f0b5e83d57a1070",
+  "public_facts": {
+    "restriction_effective": "2026-09-25",
+    "navigation_marks_removed": "2026-09-30",
+    "authority_report_published": "2026-10-19",
+    "source": "https://www.albvvp.ru/press-center/news/novosti-organizatsii/itogi-arkticheskoy-navigatsii-2026-goda-zakrytie-sudokhodnoy-obstanovki-na-rekakh-yana-i-indigirka/",
+    "threshold_reference_cm": 450,
+    "public_hydrological_forecast": {
+      "published_date": "2026-09-21",
+      "time_as_listed": "12:14:56",
+      "timezone_recorded": false,
+      "window": "2026-09-21/2026-09-30",
+      "minimum_gauge_ust_kuiga_cm": 430,
+      "minimum_depth_ust_kuiga_severny_cm": 130,
+      "calendar_days_before_restriction": 4,
+      "source": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?code=rech-22-sever-21-09-2026&section=north-bulletin"
+    },
+    "same_day_restriction_notice": {
+      "published_date": "2026-09-25",
+      "time_as_listed": "12:54:24",
+      "source": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2001&file_id=1745"
+    },
+    "earliest_observed_below_threshold": {
+      "published_date": "2026-09-23",
+      "value_cm": 446.0,
+      "source": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?code=rech-22-sever-23-09-2026&section=north-bulletin",
+      "calendar_days_before_restriction": 2
+    },
+    "prior_ice_warning": {
+      "issued": "2026-09-22",
+      "period": "2026-10-01/2026-10-04",
+      "event": "drifting ice forecast, Saydy–Ust-Kuyga",
+      "source": "https://14.mchs.gov.ru/deyatelnost/press-centr/operativnaya-informaciya/5830294"
+    },
+    "voyage_dispatch_stock_tariff_log_available": false
+  },
+  "official_forecast_window_check": {
+    "Усть-Куйга": {
+      "published_daily_n": 10,
+      "forecast_minimum_cm": 430,
+      "observed_daily_minimum_cm": 412.0,
+      "forecast_minus_daily_minimum_cm": 18.0
+    },
+    "Нижнеянск": {
+      "published_daily_n": 10,
+      "forecast_minimum_cm": 75,
+      "observed_daily_minimum_cm": 53.0,
+      "forecast_minus_daily_minimum_cm": 22.0
+    }
+  },
+  "chronological_quality": {
+    "Нижнеянск": {
+      "1": {
+        "n": 8,
+        "metrics": {
+          "persistence": {
+            "n": 8,
+            "mae": 32.375,
+            "rmse": 40.288025516274686
+          },
+          "local_drift": {
+            "n": 8,
+            "mae": 49.0,
+            "rmse": 56.81439078261774
+          },
+          "ridge_ar": {
+            "n": 8,
+            "mae": 36.07316996604641,
+            "rmse": 41.13532775217778
+          }
+        },
+        "predictions": [
+          {
+            "status": "forecast",
+            "as_of": "2026-09-22",
+            "last_observed": "2026-09-22",
+            "target": "2026-09-23",
+            "training_pairs": 5,
+            "forecasts": {
+              "persistence": 113.0,
+              "local_drift": 114.5,
+              "ridge_ar": 116.00930882770608
+            },
+            "observed_target": 93.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-23",
+            "last_observed": "2026-09-23",
+            "target": "2026-09-24",
+            "training_pairs": 6,
+            "forecasts": {
+              "persistence": 93.0,
+              "local_drift": 81.5,
+              "ridge_ar": 89.10675896937637
+            },
+            "observed_target": 53.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-24",
+            "last_observed": "2026-09-24",
+            "target": "2026-09-25",
+            "training_pairs": 7,
+            "forecasts": {
+              "persistence": 53.0,
+              "local_drift": 23.0,
+              "ridge_ar": 26.60276334958258
+            },
+            "observed_target": 53.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-25",
+            "last_observed": "2026-09-25",
+            "target": "2026-09-26",
+            "training_pairs": 8,
+            "forecasts": {
+              "persistence": 53.0,
+              "local_drift": 33.0,
+              "ridge_ar": 56.20993795232445
+            },
+            "observed_target": 129.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-26",
+            "last_observed": "2026-09-26",
+            "target": "2026-09-27",
+            "training_pairs": 9,
+            "forecasts": {
+              "persistence": 129.0,
+              "local_drift": 167.0,
+              "ridge_ar": 154.58236492834567
+            },
+            "observed_target": 127.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-27",
+            "last_observed": "2026-09-27",
+            "target": "2026-09-28",
+            "training_pairs": 10,
+            "forecasts": {
+              "persistence": 127.0,
+              "local_drift": 164.0,
+              "ridge_ar": 66.99929936992015
+            },
+            "observed_target": 72.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-28",
+            "last_observed": "2026-09-28",
+            "target": "2026-09-29",
+            "training_pairs": 11,
+            "forecasts": {
+              "persistence": 72.0,
+              "local_drift": 43.5,
+              "ridge_ar": 65.81811501476822
+            },
+            "observed_target": 106.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-29",
+            "last_observed": "2026-09-29",
+            "target": "2026-09-30",
+            "training_pairs": 12,
+            "forecasts": {
+              "persistence": 106.0,
+              "local_drift": 95.5,
+              "ridge_ar": 131.51704268953853
+            },
+            "observed_target": 74.0
+          }
+        ],
+        "persistence_all_dates": {
+          "n": 15,
+          "mae": 20.533333333333335,
+          "rmse": 30.115333857245105
+        },
+        "unit": "cm"
+      },
+      "2": {
+        "n": 6,
+        "metrics": {
+          "persistence": {
+            "n": 6,
+            "mae": 45.0,
+            "rmse": 52.51349033026339
+          },
+          "local_drift": {
+            "n": 6,
+            "mae": 92.33333333333333,
+            "rmse": 101.63332786706009
+          },
+          "ridge_ar": {
+            "n": 6,
+            "mae": 49.89008846835995,
+            "rmse": 58.372189451617615
+          }
+        },
+        "predictions": [
+          {
+            "status": "forecast",
+            "as_of": "2026-09-23",
+            "last_observed": "2026-09-23",
+            "target": "2026-09-25",
+            "training_pairs": 5,
+            "forecasts": {
+              "persistence": 93.0,
+              "local_drift": 70.0,
+              "ridge_ar": 101.8140214047255
+            },
+            "observed_target": 53.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-24",
+            "last_observed": "2026-09-24",
+            "target": "2026-09-26",
+            "training_pairs": 6,
+            "forecasts": {
+              "persistence": 53.0,
+              "local_drift": -7.0,
+              "ridge_ar": 33.21584222079543
+            },
+            "observed_target": 129.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-25",
+            "last_observed": "2026-09-25",
+            "target": "2026-09-27",
+            "training_pairs": 7,
+            "forecasts": {
+              "persistence": 53.0,
+              "local_drift": 13.0,
+              "ridge_ar": 57.354673673947275
+            },
+            "observed_target": 127.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-26",
+            "last_observed": "2026-09-26",
+            "target": "2026-09-28",
+            "training_pairs": 8,
+            "forecasts": {
+              "persistence": 129.0,
+              "local_drift": 205.0,
+              "ridge_ar": 85.62497254149358
+            },
+            "observed_target": 72.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-27",
+            "last_observed": "2026-09-27",
+            "target": "2026-09-29",
+            "training_pairs": 9,
+            "forecasts": {
+              "persistence": 127.0,
+              "local_drift": 201.0,
+              "ridge_ar": 44.80594028644492
+            },
+            "observed_target": 106.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-28",
+            "last_observed": "2026-09-28",
+            "target": "2026-09-30",
+            "training_pairs": 10,
+            "forecasts": {
+              "persistence": 72.0,
+              "local_drift": 15.0,
+              "ridge_ar": 84.27799304512826
+            },
+            "observed_target": 74.0
+          }
+        ],
+        "persistence_all_dates": {
+          "n": 14,
+          "mae": 28.714285714285715,
+          "rmse": 39.242833740697165
+        },
+        "unit": "cm"
+      },
+      "3": {
+        "n": 4,
+        "metrics": {
+          "persistence": {
+            "n": 4,
+            "mae": 42.25,
+            "rmse": 47.893110151670044
+          },
+          "local_drift": {
+            "n": 4,
+            "mae": 136.0,
+            "rmse": 140.35846964112997
+          },
+          "ridge_ar": {
+            "n": 4,
+            "mae": 33.77434261140393,
+            "rmse": 37.5080019889129
+          }
+        },
+        "predictions": [
+          {
+            "status": "forecast",
+            "as_of": "2026-09-24",
+            "last_observed": "2026-09-24",
+            "target": "2026-09-27",
+            "training_pairs": 5,
+            "forecasts": {
+              "persistence": 53.0,
+              "local_drift": -37.0,
+              "ridge_ar": 90.01942139554185
+            },
+            "observed_target": 127.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-25",
+            "last_observed": "2026-09-25",
+            "target": "2026-09-28",
+            "training_pairs": 6,
+            "forecasts": {
+              "persistence": 53.0,
+              "local_drift": -7.0,
+              "ridge_ar": 59.61172633624437
+            },
+            "observed_target": 72.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-26",
+            "last_observed": "2026-09-26",
+            "target": "2026-09-29",
+            "training_pairs": 7,
+            "forecasts": {
+              "persistence": 129.0,
+              "local_drift": 243.0,
+              "ridge_ar": 48.444265150402856
+            },
+            "observed_target": 106.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-27",
+            "last_observed": "2026-09-27",
+            "target": "2026-09-30",
+            "training_pairs": 8,
+            "forecasts": {
+              "persistence": 127.0,
+              "local_drift": 238.0,
+              "ridge_ar": 45.827216672195206
+            },
+            "observed_target": 74.0
+          }
+        ],
+        "persistence_all_dates": {
+          "n": 13,
+          "mae": 30.23076923076923,
+          "rmse": 38.22705445502822
+        },
+        "unit": "cm"
+      }
+    },
+    "Усть-Куйга": {
+      "1": {
+        "n": 8,
+        "metrics": {
+          "persistence": {
+            "n": 8,
+            "mae": 5.125,
+            "rmse": 5.5565276927232174
+          },
+          "local_drift": {
+            "n": 8,
+            "mae": 1.75,
+            "rmse": 2.207940216581962
+          },
+          "ridge_ar": {
+            "n": 8,
+            "mae": 2.680354525742679,
+            "rmse": 3.1862611696662744
+          }
+        },
+        "predictions": [
+          {
+            "status": "forecast",
+            "as_of": "2026-09-22",
+            "last_observed": "2026-09-22",
+            "target": "2026-09-23",
+            "training_pairs": 5,
+            "forecasts": {
+              "persistence": 453.0,
+              "local_drift": 443.5,
+              "ridge_ar": 442.29152971914806
+            },
+            "observed_target": 446.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-23",
+            "last_observed": "2026-09-23",
+            "target": "2026-09-24",
+            "training_pairs": 6,
+            "forecasts": {
+              "persistence": 446.0,
+              "local_drift": 437.5,
+              "ridge_ar": 435.8112892695369
+            },
+            "observed_target": 437.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-24",
+            "last_observed": "2026-09-24",
+            "target": "2026-09-25",
+            "training_pairs": 7,
+            "forecasts": {
+              "persistence": 437.0,
+              "local_drift": 429.0,
+              "ridge_ar": 427.5525412529777
+            },
+            "observed_target": 430.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-25",
+            "last_observed": "2026-09-25",
+            "target": "2026-09-26",
+            "training_pairs": 8,
+            "forecasts": {
+              "persistence": 430.0,
+              "local_drift": 422.0,
+              "ridge_ar": 420.71434596083435
+            },
+            "observed_target": 427.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-26",
+            "last_observed": "2026-09-26",
+            "target": "2026-09-27",
+            "training_pairs": 9,
+            "forecasts": {
+              "persistence": 427.0,
+              "local_drift": 422.0,
+              "ridge_ar": 420.1660354630815
+            },
+            "observed_target": 423.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-27",
+            "last_observed": "2026-09-27",
+            "target": "2026-09-28",
+            "training_pairs": 10,
+            "forecasts": {
+              "persistence": 423.0,
+              "local_drift": 419.5,
+              "ridge_ar": 418.0250974377735
+            },
+            "observed_target": 418.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-28",
+            "last_observed": "2026-09-28",
+            "target": "2026-09-29",
+            "training_pairs": 11,
+            "forecasts": {
+              "persistence": 418.0,
+              "local_drift": 413.5,
+              "ridge_ar": 412.1680649029551
+            },
+            "observed_target": 415.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-29",
+            "last_observed": "2026-09-29",
+            "target": "2026-09-30",
+            "training_pairs": 12,
+            "forecasts": {
+              "persistence": 415.0,
+              "local_drift": 411.0,
+              "ridge_ar": 409.87845466329844
+            },
+            "observed_target": 412.0
+          }
+        ],
+        "persistence_all_dates": {
+          "n": 15,
+          "mae": 7.8,
+          "rmse": 8.621678104251709
+        },
+        "unit": "cm"
+      },
+      "2": {
+        "n": 6,
+        "metrics": {
+          "persistence": {
+            "n": 6,
+            "mae": 9.333333333333334,
+            "rmse": 9.882644720249063
+          },
+          "local_drift": {
+            "n": 6,
+            "mae": 3.5,
+            "rmse": 4.636809247747852
+          },
+          "ridge_ar": {
+            "n": 6,
+            "mae": 6.170787391704995,
+            "rmse": 6.8633193029999155
+          }
+        },
+        "predictions": [
+          {
+            "status": "forecast",
+            "as_of": "2026-09-23",
+            "last_observed": "2026-09-23",
+            "target": "2026-09-25",
+            "training_pairs": 5,
+            "forecasts": {
+              "persistence": 446.0,
+              "local_drift": 429.0,
+              "ridge_ar": 425.89609380823293
+            },
+            "observed_target": 430.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-24",
+            "last_observed": "2026-09-24",
+            "target": "2026-09-26",
+            "training_pairs": 6,
+            "forecasts": {
+              "persistence": 437.0,
+              "local_drift": 421.0,
+              "ridge_ar": 418.39884102401896
+            },
+            "observed_target": 427.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-25",
+            "last_observed": "2026-09-25",
+            "target": "2026-09-27",
+            "training_pairs": 7,
+            "forecasts": {
+              "persistence": 430.0,
+              "local_drift": 414.0,
+              "ridge_ar": 411.7474816494733
+            },
+            "observed_target": 423.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-26",
+            "last_observed": "2026-09-26",
+            "target": "2026-09-28",
+            "training_pairs": 8,
+            "forecasts": {
+              "persistence": 427.0,
+              "local_drift": 417.0,
+              "ridge_ar": 411.65497613865557
+            },
+            "observed_target": 418.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-27",
+            "last_observed": "2026-09-27",
+            "target": "2026-09-29",
+            "training_pairs": 9,
+            "forecasts": {
+              "persistence": 423.0,
+              "local_drift": 416.0,
+              "ridge_ar": 412.7199142376177
+            },
+            "observed_target": 415.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-28",
+            "last_observed": "2026-09-28",
+            "target": "2026-09-30",
+            "training_pairs": 10,
+            "forecasts": {
+              "persistence": 418.0,
+              "local_drift": 409.0,
+              "ridge_ar": 407.5579687917716
+            },
+            "observed_target": 412.0
+          }
+        ],
+        "persistence_all_dates": {
+          "n": 14,
+          "mae": 15.5,
+          "rmse": 16.70115479326419
+        },
+        "unit": "cm"
+      },
+      "3": {
+        "n": 4,
+        "metrics": {
+          "persistence": {
+            "n": 4,
+            "mae": 12.25,
+            "rmse": 12.298373876248844
+          },
+          "local_drift": {
+            "n": 4,
+            "mae": 6.375,
+            "rmse": 7.956915231419774
+          },
+          "ridge_ar": {
+            "n": 4,
+            "mae": 11.830825123731032,
+            "rmse": 12.278650237013979
+          }
+        },
+        "predictions": [
+          {
+            "status": "forecast",
+            "as_of": "2026-09-24",
+            "last_observed": "2026-09-24",
+            "target": "2026-09-27",
+            "training_pairs": 5,
+            "forecasts": {
+              "persistence": 437.0,
+              "local_drift": 413.0,
+              "ridge_ar": 408.92211468676317
+            },
+            "observed_target": 423.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-25",
+            "last_observed": "2026-09-25",
+            "target": "2026-09-28",
+            "training_pairs": 6,
+            "forecasts": {
+              "persistence": 430.0,
+              "local_drift": 406.0,
+              "ridge_ar": 402.72127195383564
+            },
+            "observed_target": 418.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-26",
+            "last_observed": "2026-09-26",
+            "target": "2026-09-29",
+            "training_pairs": 7,
+            "forecasts": {
+              "persistence": 427.0,
+              "local_drift": 412.0,
+              "ridge_ar": 403.77682411066706
+            },
+            "observed_target": 415.0
+          },
+          {
+            "status": "forecast",
+            "as_of": "2026-09-27",
+            "last_observed": "2026-09-27",
+            "target": "2026-09-30",
+            "training_pairs": 8,
+            "forecasts": {
+              "persistence": 423.0,
+              "local_drift": 412.5,
+              "ridge_ar": 405.25648875381
+            },
+            "observed_target": 412.0
+          }
+        ],
+        "persistence_all_dates": {
+          "n": 13,
+          "mae": 23.53846153846154,
+          "rmse": 25.148788011781768
+        },
+        "unit": "cm"
+      }
+    }
+  },
+  "first_gauge_threshold_forecast_before_restriction": {
+    "persistence": {
+      "available_eod": "2026-09-23",
+      "valid_for": "2026-09-24",
+      "value_cm": 446.0,
+      "calendar_days_before_restriction": 2
+    },
+    "local_drift": {
+      "available_eod": "2026-09-19",
+      "valid_for": "2026-09-22",
+      "value_cm": 442.0,
+      "calendar_days_before_restriction": 6
+    },
+    "ridge_ar": {
+      "available_eod": "2026-09-22",
+      "valid_for": "2026-09-23",
+      "value_cm": 442.29152971914806,
+      "calendar_days_before_restriction": 3
+    }
+  },
+  "ice_climatology": {
+    "freeze_up": {
+      "status": "insufficient_comparable_seasons",
+      "n": 0
+    },
+    "breakup": {
+      "status": "insufficient_comparable_seasons",
+      "n": 0
+    }
+  },
+  "forecast_risk_calibration": {
+    "status": "insufficient_labels",
+    "n": 0,
+    "brier": null
+  },
+  "modelled_replay": {
+    "after_public_forecast": {
+      "as_of": "2026-09-22T00:00:00+10:00",
+      "status": "optimal",
+      "window": {
+        "status": "verified",
+        "latest": 6,
+        "remaining": 3,
+        "service_limit": [
+          0.0,
+          0.0
+        ]
+      },
+      "range_proof": "conditional on synthetic transport and demand assumptions",
+      "knowledge_source": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?code=rech-22-sever-21-09-2026&section=north-bulletin",
+      "knowledge_type": "dated public forecast used for a stress branch",
+      "modelled_plan": {
+        "assumed_constraint": {
+          "demo-diesel:regular-lower": 18,
+          "demo-diesel:regular-lower/regular-upper": 22
+        }
+      },
+      "changes": [
+        {
+          "scenario": "assumed_constraint",
+          "route": "demo-diesel:early-lower/early-upper",
+          "before_t": 0,
+          "after_t": 14,
+          "future_legs": [
+            "early-lower",
+            "early-upper"
+          ],
+          "approval": "requires_consent",
+          "book_tick": 6,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 18,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-reserve",
+            "demo-reserve"
+          ],
+          "scenario_arrival_tick": 18,
+          "explanation": {
+            "type": "isolated_reversal_holding_other_orders_fixed",
+            "expected_shortage_without_change_t": 6.0,
+            "expected_shortage_with_change_t": 0.0,
+            "target_penalty_without_change": 14.0,
+            "target_penalty_with_change": 0.0,
+            "expected_cost_without_change_rub": 148000.0,
+            "expected_cost_with_change_rub": 316000.0
+          }
+        },
+        {
+          "scenario": "assumed_constraint",
+          "route": "demo-diesel:regular-lower/late-upper",
+          "before_t": 0,
+          "after_t": 8,
+          "future_legs": [
+            "regular-lower",
+            "late-upper"
+          ],
+          "approval": "requires_consent",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 24,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-late"
+          ],
+          "scenario_arrival_tick": 24,
+          "explanation": {
+            "type": "isolated_reversal_holding_other_orders_fixed",
+            "expected_shortage_without_change_t": 0.0,
+            "expected_shortage_with_change_t": 0.0,
+            "target_penalty_without_change": 8.0,
+            "target_penalty_with_change": 0.0,
+            "expected_cost_without_change_rub": 240000.0,
+            "expected_cost_with_change_rub": 316000.0
+          }
+        },
+        {
+          "scenario": "assumed_constraint",
+          "route": "demo-diesel:regular-lower/regular-upper",
+          "before_t": 22,
+          "after_t": 0,
+          "future_legs": [
+            "regular-lower",
+            "regular-upper"
+          ],
+          "approval": "internal",
+          "book_tick": 12,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 21,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-main",
+            "demo-main"
+          ],
+          "explanation": {
+            "type": "scenario_route_unavailable"
+          }
+        }
+      ],
+      "modelled_fixed": {
+        "shortage": 14.0,
+        "cost": 72000.0,
+        "probability": 1.0
+      },
+      "counterfactual": {
+        "shortage": 0.0,
+        "cost": 316000.0,
+        "probability": 0.0
+      },
+      "project_risk_by_recipient": {
+        "severny": {
+          "probability_deficit": 0,
+          "expected_shortage_t": 0,
+          "expected_duration_days": 0,
+          "expected_start_day_given_deficit": null,
+          "first_zero_stock_day": {
+            "assumed_constraint": null
+          },
+          "expected_tonnes_on_time": 18,
+          "on_time_share_of_commitment": 1.0,
+          "minimum_stock": 1,
+          "expected_terminal_stock_t": 3,
+          "expected_contract_gap_t": 0,
+          "expected_reserve_gap_tonne_days": 0,
+          "expected_terminal_gap_t": 0
+        },
+        "ust-kuiga": {
+          "probability_deficit": 0,
+          "expected_shortage_t": 0,
+          "expected_duration_days": 0,
+          "expected_start_day_given_deficit": null,
+          "first_zero_stock_day": {
+            "assumed_constraint": null
+          },
+          "expected_tonnes_on_time": 22,
+          "on_time_share_of_commitment": 1.0,
+          "minimum_stock": 6,
+          "expected_terminal_stock_t": 8,
+          "expected_contract_gap_t": 0,
+          "expected_reserve_gap_tonne_days": 0,
+          "expected_terminal_gap_t": 0
+        }
+      },
+      "gate_is_official_permission": false
+    },
+    "after_published_restriction": {
+      "as_of": "2026-09-26T00:00:00+10:00",
+      "status": "optimal",
+      "window": {
+        "status": "no_zero_shortage_plan",
+        "latest": null,
+        "remaining": null
+      },
+      "range_proof": "conditional on synthetic transport and demand assumptions",
+      "knowledge_source": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2001&file_id=1745",
+      "knowledge_type": "dated published restriction, simulated vessel selection",
+      "modelled_plan": {
+        "assumed_constraint": {
+          "demo-diesel:regular-lower": 18
+        }
+      },
+      "changes": [
+        {
+          "scenario": "assumed_constraint",
+          "route": "demo-diesel:late-lower/late-upper",
+          "before_t": 0,
+          "after_t": 8,
+          "future_legs": [
+            "late-lower",
+            "late-upper"
+          ],
+          "approval": "requires_consent",
+          "book_tick": 15,
+          "site": "ust-kuiga",
+          "handles_same_cargo_at": [
+            "severny"
+          ],
+          "nominal_arrival_tick": 24,
+          "modes": [
+            "river",
+            "river"
+          ],
+          "vehicle_ids": [
+            "demo-late",
+            "demo-late"
+          ],
+          "scenario_arrival_tick": 24,
+          "explanation": {
+            "type": "isolated_reversal_holding_other_orders_fixed",
+            "expected_shortage_without_change_t": 14.0,
+            "expected_shortage_with_change_t": 6.0,
+            "target_penalty_without_change": 22.0,
+            "target_penalty_with_change": 14.0,
+            "expected_cost_without_change_rub": 72000.0,
+            "expected_cost_with_change_rub": 192000.0
+          }
+        }
+      ],
+      "modelled_fixed": {
+        "shortage": 14.0,
+        "cost": 72000.0,
+        "probability": 1.0
+      },
+      "counterfactual": {
+        "shortage": 6.0,
+        "cost": 192000.0,
+        "probability": 1.0
+      },
+      "project_risk_by_recipient": {
+        "severny": {
+          "probability_deficit": 0,
+          "expected_shortage_t": 0,
+          "expected_duration_days": 0,
+          "expected_start_day_given_deficit": null,
+          "first_zero_stock_day": {
+            "assumed_constraint": null
+          },
+          "expected_tonnes_on_time": 18,
+          "on_time_share_of_commitment": 1.0,
+          "minimum_stock": 1,
+          "expected_terminal_stock_t": 3,
+          "expected_contract_gap_t": 0,
+          "expected_reserve_gap_tonne_days": 0,
+          "expected_terminal_gap_t": 0
+        },
+        "ust-kuiga": {
+          "probability_deficit": 1,
+          "expected_shortage_t": 6,
+          "expected_duration_days": 2,
+          "expected_start_day_given_deficit": 7.0,
+          "first_zero_stock_day": {
+            "assumed_constraint": 7
+          },
+          "expected_tonnes_on_time": 8,
+          "on_time_share_of_commitment": 0.36363636363636365,
+          "minimum_stock": 0,
+          "expected_terminal_stock_t": 0,
+          "expected_contract_gap_t": 14,
+          "expected_reserve_gap_tonne_days": 0,
+          "expected_terminal_gap_t": 0
+        }
+      },
+      "gate_is_official_permission": false
+    }
+  },
+  "limits": [
+    "gauge trigger estimates a gauge threshold, not navigable depth or clearance",
+    "October source is retrospective truth only, not a September forecast input",
+    "replay prices, stocks, reserves and draft compatibility are synthetic and conditional",
+    "reported delivery totals cannot substitute for a completed voyage ledger"
+  ],
+  "seconds": 0.029112250020261854
+}

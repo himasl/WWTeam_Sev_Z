@@ -1,0 +1,293 @@
+{
+  "schema": "zavoz.scenarios.v1",
+  "cases": [
+    {
+      "id": "normal",
+      "as_of": "2027-07-13T00:00:00+10:00",
+      "reveal": "2027-07-13T00:00:00+10:00",
+      "branches": [
+        {
+          "id": "open",
+          "probability": 1,
+          "signal": "open",
+          "conditions": {},
+          "ust_kuiga_cold_extra_t_per_day": 0,
+          "probability_provenance": {
+            "source": "fixture-v1",
+            "status": "SYNTHETIC",
+            "observed": "2026-12-04"
+          },
+          "version": "yana-scenario-1"
+        }
+      ],
+      "assumptions": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "locks": {}
+    },
+    {
+      "id": "early",
+      "as_of": "2027-07-13T00:00:00+10:00",
+      "reveal": "2027-07-13T00:00:00+10:00",
+      "branches": [
+        {
+          "id": "closed",
+          "probability": 1,
+          "signal": "closed",
+          "conditions": {
+            "regular-upper": {
+              "status": "closed"
+            }
+          },
+          "ust_kuiga_cold_extra_t_per_day": 0,
+          "probability_provenance": {
+            "source": "fixture-v1",
+            "status": "SYNTHETIC",
+            "observed": "2026-12-04"
+          },
+          "version": "yana-scenario-1"
+        }
+      ],
+      "assumptions": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "locks": {}
+    },
+    {
+      "id": "late",
+      "as_of": "2027-07-16T00:00:00+10:00",
+      "reveal": "2027-07-16T00:00:00+10:00",
+      "branches": [
+        {
+          "id": "closed",
+          "probability": 1,
+          "signal": "closed",
+          "conditions": {
+            "regular-upper": {
+              "status": "closed"
+            }
+          },
+          "ust_kuiga_cold_extra_t_per_day": 0,
+          "probability_provenance": {
+            "source": "fixture-v1",
+            "status": "SYNTHETIC",
+            "observed": "2026-12-04"
+          },
+          "version": "yana-scenario-1"
+        }
+      ],
+      "assumptions": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "locks": {}
+    },
+    {
+      "id": "limited_reserve",
+      "as_of": "2027-07-13T00:00:00+10:00",
+      "reveal": "2027-07-13T00:00:00+10:00",
+      "branches": [
+        {
+          "id": "closed",
+          "probability": 1,
+          "signal": "closed",
+          "conditions": {
+            "regular-upper": {
+              "status": "closed"
+            },
+            "early-upper": {
+              "capacity": 6
+            },
+            "late-upper": {
+              "capacity": 4
+            }
+          },
+          "ust_kuiga_cold_extra_t_per_day": 0,
+          "probability_provenance": {
+            "source": "fixture-v1",
+            "status": "SYNTHETIC",
+            "observed": "2026-12-04"
+          },
+          "version": "yana-scenario-1"
+        }
+      ],
+      "assumptions": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "locks": {}
+    },
+    {
+      "id": "no_reserve",
+      "as_of": "2027-07-13T00:00:00+10:00",
+      "reveal": "2027-07-13T00:00:00+10:00",
+      "branches": [
+        {
+          "id": "closed",
+          "probability": 1,
+          "signal": "closed",
+          "conditions": {
+            "regular-upper": {
+              "status": "closed"
+            },
+            "early-upper": {
+              "status": "closed"
+            },
+            "late-upper": {
+              "status": "closed"
+            }
+          },
+          "ust_kuiga_cold_extra_t_per_day": 0,
+          "probability_provenance": {
+            "source": "fixture-v1",
+            "status": "SYNTHETIC",
+            "observed": "2026-12-04"
+          },
+          "version": "yana-scenario-1"
+        }
+      ],
+      "assumptions": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "locks": {}
+    },
+    {
+      "id": "forecast_error",
+      "as_of": "2027-07-13T00:00:00+10:00",
+      "reveal": "2027-07-13T00:00:00+10:00",
+      "branches": [
+        {
+          "id": "cold_closed",
+          "probability": 1,
+          "signal": "cold_closed",
+          "conditions": {
+            "regular-upper": {
+              "status": "closed"
+            },
+            "early-upper": {
+              "capacity": 6
+            }
+          },
+          "ust_kuiga_cold_extra_t_per_day": 2,
+          "probability_provenance": {
+            "source": "fixture-v1",
+            "status": "SYNTHETIC",
+            "observed": "2026-12-04"
+          },
+          "version": "yana-scenario-1"
+        }
+      ],
+      "assumptions": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "locks": {}
+    },
+    {
+      "id": "probabilistic",
+      "as_of": "2027-07-13T00:00:00+10:00",
+      "reveal": "2027-07-16T00:00:00+10:00",
+      "branches": [
+        {
+          "id": "open",
+          "probability": 0.7,
+          "signal": "open",
+          "conditions": {},
+          "ust_kuiga_cold_extra_t_per_day": 0,
+          "probability_provenance": {
+            "source": "fixture-v1",
+            "status": "SYNTHETIC",
+            "observed": "2026-12-04"
+          },
+          "version": "yana-scenario-1"
+        },
+        {
+          "id": "low_water",
+          "probability": 0.2,
+          "signal": "low_water",
+          "conditions": {
+            "regular-upper": {
+              "capacity": 9,
+              "delay": 3
+            }
+          },
+          "ust_kuiga_cold_extra_t_per_day": 0,
+          "probability_provenance": {
+            "source": "fixture-v1",
+            "status": "SYNTHETIC",
+            "observed": "2026-12-04"
+          },
+          "version": "yana-scenario-1"
+        },
+        {
+          "id": "joint_stress",
+          "probability": 0.1,
+          "signal": "joint_stress",
+          "conditions": {
+            "regular-upper": {
+              "status": "closed"
+            },
+            "early-upper": {
+              "status": "closed"
+            },
+            "late-upper": {
+              "status": "closed"
+            }
+          },
+          "ust_kuiga_cold_extra_t_per_day": 2,
+          "probability_provenance": {
+            "source": "fixture-v1",
+            "status": "SYNTHETIC",
+            "observed": "2026-12-04"
+          },
+          "version": "yana-scenario-1"
+        }
+      ],
+      "assumptions": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "locks": {}
+    },
+    {
+      "id": "stale",
+      "as_of": "2027-07-16T00:00:00+10:00",
+      "reveal": "2027-07-16T00:00:00+10:00",
+      "branches": [
+        {
+          "id": "closed",
+          "probability": 1,
+          "signal": "closed",
+          "conditions": {
+            "regular-upper": {
+              "status": "closed"
+            }
+          },
+          "ust_kuiga_cold_extra_t_per_day": 0,
+          "probability_provenance": {
+            "source": "fixture-v1",
+            "status": "SYNTHETIC",
+            "observed": "2026-12-04"
+          },
+          "version": "yana-scenario-1"
+        }
+      ],
+      "assumptions": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "locks": {}
+    }
+  ]
+}

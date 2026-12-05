@@ -1,0 +1,3082 @@
+{
+  "schema": "zavoz.stage51-fleet.v1",
+  "provenance": "SYNTHETIC",
+  "scope": "calendar verification and KPI over fixed core plans; no fleet-wide optimization or real authority",
+  "model_hour_basis": "explicit synthetic event calendar; stage 4 core ticks are not vessel-hours",
+  "load_factor_denominator": "sum of permitted payload on activated laden legs",
+  "with_reserve": {
+    "input": {
+      "problem": {
+        "version": "fleet-stage51-r1-tariff100",
+        "days": 3,
+        "sites": [
+          {
+            "id": "transfer",
+            "stock": 0,
+            "demand": [
+              2,
+              0,
+              0
+            ],
+            "capacity": 2,
+            "observed_at": 0,
+            "priority": 1,
+            "reserve": 0,
+            "terminal": 0,
+            "commitment": 2,
+            "mandatory": 2,
+            "due_day": 1
+          },
+          {
+            "id": "inland",
+            "stock": 0,
+            "demand": [
+              0,
+              12,
+              0
+            ],
+            "capacity": 12,
+            "observed_at": 0,
+            "priority": 1,
+            "reserve": 0,
+            "terminal": 0,
+            "commitment": 12,
+            "mandatory": 12,
+            "due_day": 2
+          }
+        ],
+        "lots": [
+          {
+            "id": "locked-hub",
+            "node": "origin",
+            "quantity": 2,
+            "release": 0,
+            "destination": "transfer",
+            "performed": [],
+            "sunk": 0
+          },
+          {
+            "id": "lot-a",
+            "node": "origin",
+            "quantity": 6,
+            "release": 0,
+            "destination": "inland",
+            "performed": [],
+            "sunk": 0
+          },
+          {
+            "id": "lot-b",
+            "node": "origin",
+            "quantity": 6,
+            "release": 0,
+            "destination": "inland",
+            "performed": [],
+            "sunk": 0
+          }
+        ],
+        "legs": [
+          {
+            "id": "feeder",
+            "origin": "origin",
+            "target": "transfer",
+            "depart": 2,
+            "arrive": 3,
+            "capacity": 14,
+            "cost": 350,
+            "resource": null,
+            "vehicle": "feeder",
+            "mode": "river",
+            "status": "confirmed",
+            "draft_cm": 158,
+            "allowed_cm": 158,
+            "compatible": true,
+            "fixed_cost": 7000
+          },
+          {
+            "id": "regular-a",
+            "origin": "transfer",
+            "target": "inland",
+            "depart": 5,
+            "arrive": 6,
+            "capacity": 9,
+            "cost": 800,
+            "resource": null,
+            "vehicle": "regular-a",
+            "mode": "river",
+            "status": "confirmed",
+            "draft_cm": 138,
+            "allowed_cm": 140,
+            "compatible": true,
+            "fixed_cost": 5000
+          },
+          {
+            "id": "regular-b",
+            "origin": "transfer",
+            "target": "inland",
+            "depart": 5,
+            "arrive": 6,
+            "capacity": 9,
+            "cost": 800,
+            "resource": null,
+            "vehicle": "regular-b",
+            "mode": "river",
+            "status": "confirmed",
+            "draft_cm": 133,
+            "allowed_cm": 135,
+            "compatible": true,
+            "fixed_cost": 5000
+          },
+          {
+            "id": "reserve",
+            "origin": "transfer",
+            "target": "inland",
+            "depart": 5,
+            "arrive": 6,
+            "capacity": 12,
+            "cost": 800,
+            "resource": null,
+            "vehicle": "reserve",
+            "mode": "river",
+            "status": "confirmed",
+            "draft_cm": 127,
+            "allowed_cm": 130,
+            "compatible": true,
+            "fixed_cost": 7000
+          }
+        ],
+        "routes": [
+          {
+            "id": "confirmed-hub",
+            "lot": "locked-hub",
+            "legs": [
+              "feeder"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 0
+          },
+          {
+            "id": "lot-a-regular-a",
+            "lot": "lot-a",
+            "legs": [
+              "feeder",
+              "regular-a"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 2
+          },
+          {
+            "id": "lot-a-regular-b",
+            "lot": "lot-a",
+            "legs": [
+              "feeder",
+              "regular-b"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 2
+          },
+          {
+            "id": "lot-a-reserve",
+            "lot": "lot-a",
+            "legs": [
+              "feeder",
+              "reserve"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 2
+          },
+          {
+            "id": "lot-b-regular-a",
+            "lot": "lot-b",
+            "legs": [
+              "feeder",
+              "regular-a"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 2
+          },
+          {
+            "id": "lot-b-regular-b",
+            "lot": "lot-b",
+            "legs": [
+              "feeder",
+              "regular-b"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 2
+          },
+          {
+            "id": "lot-b-reserve",
+            "lot": "lot-b",
+            "legs": [
+              "feeder",
+              "reserve"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 2
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "fleet-demo",
+            "probability": 1,
+            "signal": "fleet-demo",
+            "conditions": {},
+            "demand": {}
+          }
+        ],
+        "reveal": 0,
+        "as_of": 0,
+        "budget": null,
+        "resources": {},
+        "storage": {},
+        "reference": {
+          "fleet-demo": {
+            "confirmed-hub": 2,
+            "lot-a-regular-a": 6,
+            "lot-b-regular-b": 6
+          }
+        },
+        "locks": {
+          "confirmed-hub": 2
+        },
+        "max_age": 9,
+        "units": "t,RUB,event_tick",
+        "provenance": "SYNTHETIC",
+        "guard_reference": true,
+        "previous_version": null,
+        "reconciled": []
+      },
+      "vessels": [
+        {
+          "id": "feeder",
+          "home": "origin",
+          "available_from_h": 0,
+          "available_until_h": 60,
+          "rated_cargo_t": 16,
+          "empty_draft_cm": 70,
+          "rated_draft_cm": 170
+        },
+        {
+          "id": "regular-a",
+          "home": "transfer",
+          "available_from_h": 0,
+          "available_until_h": 60,
+          "rated_cargo_t": 12,
+          "empty_draft_cm": 70,
+          "rated_draft_cm": 160
+        },
+        {
+          "id": "regular-b",
+          "home": "transfer",
+          "available_from_h": 0,
+          "available_until_h": 60,
+          "rated_cargo_t": 12,
+          "empty_draft_cm": 80,
+          "rated_draft_cm": 150
+        },
+        {
+          "id": "reserve",
+          "home": "transfer",
+          "available_from_h": 0,
+          "available_until_h": 60,
+          "rated_cargo_t": 15,
+          "empty_draft_cm": 55,
+          "rated_draft_cm": 145
+        }
+      ],
+      "cycle_slots": [
+        {
+          "id": "feeder",
+          "load_start_h": 4,
+          "depart_h": 8,
+          "arrive_h": 14,
+          "unload_end_h": 16,
+          "empty_return": {
+            "origin": "transfer",
+            "target": "origin",
+            "depart_h": 18,
+            "arrive_h": 24,
+            "allowed_draft_cm": 120,
+            "status": "confirmed"
+          },
+          "laden_fixed_rub": 3000,
+          "handling_rub": 1500,
+          "return_rub": 2000,
+          "waiting_rub": 500
+        },
+        {
+          "id": "regular-a",
+          "load_start_h": 19,
+          "depart_h": 21,
+          "arrive_h": 33,
+          "unload_end_h": 35,
+          "empty_return": {
+            "origin": "inland",
+            "target": "transfer",
+            "depart_h": 37,
+            "arrive_h": 49,
+            "allowed_draft_cm": 100,
+            "status": "confirmed"
+          },
+          "laden_fixed_rub": 2000,
+          "handling_rub": 1000,
+          "return_rub": 1500,
+          "waiting_rub": 500
+        },
+        {
+          "id": "regular-b",
+          "load_start_h": 19,
+          "depart_h": 21,
+          "arrive_h": 33,
+          "unload_end_h": 35,
+          "empty_return": {
+            "origin": "inland",
+            "target": "transfer",
+            "depart_h": 38,
+            "arrive_h": 50,
+            "allowed_draft_cm": 105,
+            "status": "confirmed"
+          },
+          "laden_fixed_rub": 2000,
+          "handling_rub": 1000,
+          "return_rub": 1500,
+          "waiting_rub": 500
+        },
+        {
+          "id": "reserve",
+          "load_start_h": 19,
+          "depart_h": 21,
+          "arrive_h": 33,
+          "unload_end_h": 35,
+          "empty_return": {
+            "origin": "inland",
+            "target": "transfer",
+            "depart_h": 38,
+            "arrive_h": 52,
+            "allowed_draft_cm": 110,
+            "status": "confirmed"
+          },
+          "laden_fixed_rub": 3000,
+          "handling_rub": 1500,
+          "return_rub": 2000,
+          "waiting_rub": 500
+        }
+      ],
+      "hour_at_event_tick": {
+        "0": 0,
+        "2": 8,
+        "3": 14,
+        "4": 18,
+        "5": 21,
+        "6": 33,
+        "7": 42,
+        "8": 44,
+        "10": 66
+      },
+      "minimum_transfer_h": 2,
+      "handling_positions": {
+        "origin": 1,
+        "transfer": 2,
+        "inland": 2
+      }
+    },
+    "initial_plan": {
+      "fleet-demo": {
+        "confirmed-hub": 2,
+        "lot-a-regular-a": 6,
+        "lot-b-regular-b": 6
+      }
+    },
+    "reserve_available": true,
+    "milp_status": "optimal",
+    "milp_objectives_completed": [
+      "worst",
+      "shortage",
+      "targets",
+      "cost",
+      "changes"
+    ],
+    "checked_strategies": {
+      "strong": {
+        "service": {
+          "transfer": {
+            "delivered_t": 2,
+            "on_time_t": 2,
+            "arrivals_by_day_t": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "stock_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "shortage_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reserve_gap": 0,
+            "terminal_gap": 0,
+            "contract_gap": 0
+          },
+          "inland": {
+            "delivered_t": 12,
+            "on_time_t": 12,
+            "arrivals_by_day_t": [
+              0,
+              0,
+              12,
+              0
+            ],
+            "stock_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "shortage_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reserve_gap": 0,
+            "terminal_gap": 0,
+            "contract_gap": 0
+          }
+        },
+        "receipts": {
+          "transfer": [
+            {
+              "hour": 16,
+              "tonnes": 2
+            }
+          ],
+          "inland": [
+            {
+              "hour": 35,
+              "tonnes": 12
+            }
+          ]
+        },
+        "delivered_t": 14,
+        "on_time_t": 14,
+        "unmet_demand_t": 0,
+        "cycles": [
+          {
+            "leg": "feeder",
+            "vessel": "feeder",
+            "origin": "origin",
+            "end_node": "origin",
+            "start_h": 4,
+            "end_h": 24,
+            "load_t": 14,
+            "permitted_cargo_t": 14,
+            "loaded_draft_cm": 158,
+            "loaded_limit_cm": 158,
+            "empty_draft_cm": 70,
+            "empty_limit_cm": 120,
+            "phases": [
+              {
+                "kind": "load",
+                "start_h": 4,
+                "end_h": 8,
+                "origin": "origin",
+                "target": "origin"
+              },
+              {
+                "kind": "laden_movement",
+                "start_h": 8,
+                "end_h": 14,
+                "origin": "origin",
+                "target": "transfer"
+              },
+              {
+                "kind": "unload",
+                "start_h": 14,
+                "end_h": 16,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "wait_for_return",
+                "start_h": 16,
+                "end_h": 18,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "empty_return",
+                "start_h": 18,
+                "end_h": 24,
+                "origin": "transfer",
+                "target": "origin"
+              }
+            ],
+            "expenses_rub": {
+              "laden_variable": 4900,
+              "laden_fixed": 3000,
+              "handling": 1500,
+              "empty_return": 2000,
+              "waiting": 500
+            }
+          },
+          {
+            "leg": "regular-a",
+            "vessel": "regular-a",
+            "origin": "transfer",
+            "end_node": "transfer",
+            "start_h": 19,
+            "end_h": 49,
+            "load_t": 6,
+            "permitted_cargo_t": 9,
+            "loaded_draft_cm": 115,
+            "loaded_limit_cm": 140,
+            "empty_draft_cm": 70,
+            "empty_limit_cm": 100,
+            "phases": [
+              {
+                "kind": "load",
+                "start_h": 19,
+                "end_h": 21,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "laden_movement",
+                "start_h": 21,
+                "end_h": 33,
+                "origin": "transfer",
+                "target": "inland"
+              },
+              {
+                "kind": "unload",
+                "start_h": 33,
+                "end_h": 35,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "wait_for_return",
+                "start_h": 35,
+                "end_h": 37,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "empty_return",
+                "start_h": 37,
+                "end_h": 49,
+                "origin": "inland",
+                "target": "transfer"
+              }
+            ],
+            "expenses_rub": {
+              "laden_variable": 4800,
+              "laden_fixed": 2000,
+              "handling": 1000,
+              "empty_return": 1500,
+              "waiting": 500
+            }
+          },
+          {
+            "leg": "regular-b",
+            "vessel": "regular-b",
+            "origin": "transfer",
+            "end_node": "transfer",
+            "start_h": 19,
+            "end_h": 50,
+            "load_t": 6,
+            "permitted_cargo_t": 9,
+            "loaded_draft_cm": 115,
+            "loaded_limit_cm": 135,
+            "empty_draft_cm": 80,
+            "empty_limit_cm": 105,
+            "phases": [
+              {
+                "kind": "load",
+                "start_h": 19,
+                "end_h": 21,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "laden_movement",
+                "start_h": 21,
+                "end_h": 33,
+                "origin": "transfer",
+                "target": "inland"
+              },
+              {
+                "kind": "unload",
+                "start_h": 33,
+                "end_h": 35,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "wait_for_return",
+                "start_h": 35,
+                "end_h": 38,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "empty_return",
+                "start_h": 38,
+                "end_h": 50,
+                "origin": "inland",
+                "target": "transfer"
+              }
+            ],
+            "expenses_rub": {
+              "laden_variable": 4800,
+              "laden_fixed": 2000,
+              "handling": 1000,
+              "empty_return": 1500,
+              "waiting": 500
+            }
+          }
+        ],
+        "vessels": {
+          "feeder": {
+            "available_hours": 60,
+            "occupied_hours": 20,
+            "available_again_at_h": 24,
+            "node": "origin",
+            "cycles": [
+              "feeder"
+            ]
+          },
+          "regular-a": {
+            "available_hours": 60,
+            "occupied_hours": 30,
+            "available_again_at_h": 49,
+            "node": "transfer",
+            "cycles": [
+              "regular-a"
+            ]
+          },
+          "regular-b": {
+            "available_hours": 60,
+            "occupied_hours": 31,
+            "available_again_at_h": 50,
+            "node": "transfer",
+            "cycles": [
+              "regular-b"
+            ]
+          },
+          "reserve": {
+            "available_hours": 60,
+            "occupied_hours": 0,
+            "available_again_at_h": 0,
+            "node": "transfer",
+            "cycles": []
+          }
+        },
+        "transfers": [
+          {
+            "route": "lot-a-regular-a",
+            "node": "transfer",
+            "cargo_t": 6,
+            "unloaded_at_h": 16,
+            "next_loading_at_h": 19,
+            "hours_available_for_transfer": 3,
+            "minimum_transfer_h": 2
+          },
+          {
+            "route": "lot-b-regular-b",
+            "node": "transfer",
+            "cargo_t": 6,
+            "unloaded_at_h": 16,
+            "next_loading_at_h": 19,
+            "hours_available_for_transfer": 3,
+            "minimum_transfer_h": 2
+          }
+        ],
+        "cargo_leg_t": 26,
+        "permitted_laden_leg_capacity_t": 32,
+        "laden_leg_load_factor": 0.8125,
+        "completed_voyage_cycles": 3,
+        "laden_movements": 3,
+        "empty_movements": 3,
+        "hours_by_phase": {
+          "load": 8,
+          "laden_movement": 30,
+          "unload": 6,
+          "wait_for_return": 7,
+          "empty_return": 30
+        },
+        "total_turnaround_vessel_hours": 81,
+        "modeled_waiting_vessel_hours": 7,
+        "controlled_carrier_cost_rub": 31500,
+        "expenses_rub": {
+          "laden_variable": 14500,
+          "laden_fixed": 7000,
+          "handling": 3500,
+          "empty_return": 5000,
+          "waiting": 1500
+        },
+        "earned_revenue_rub": null,
+        "independently_checked": true,
+        "operationally_authorized": false,
+        "plan": {
+          "fleet-demo": {
+            "confirmed-hub": 2,
+            "lot-a-regular-a": 6,
+            "lot-b-regular-b": 6
+          }
+        }
+      },
+      "milp": {
+        "service": {
+          "transfer": {
+            "delivered_t": 2,
+            "on_time_t": 2,
+            "arrivals_by_day_t": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "stock_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "shortage_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reserve_gap": 0,
+            "terminal_gap": 0,
+            "contract_gap": 0
+          },
+          "inland": {
+            "delivered_t": 12,
+            "on_time_t": 12,
+            "arrivals_by_day_t": [
+              0,
+              0,
+              12,
+              0
+            ],
+            "stock_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "shortage_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reserve_gap": 0,
+            "terminal_gap": 0,
+            "contract_gap": 0
+          }
+        },
+        "receipts": {
+          "transfer": [
+            {
+              "hour": 16,
+              "tonnes": 2
+            }
+          ],
+          "inland": [
+            {
+              "hour": 35,
+              "tonnes": 12
+            }
+          ]
+        },
+        "delivered_t": 14,
+        "on_time_t": 14,
+        "unmet_demand_t": 0,
+        "cycles": [
+          {
+            "leg": "feeder",
+            "vessel": "feeder",
+            "origin": "origin",
+            "end_node": "origin",
+            "start_h": 4,
+            "end_h": 24,
+            "load_t": 14,
+            "permitted_cargo_t": 14,
+            "loaded_draft_cm": 158,
+            "loaded_limit_cm": 158,
+            "empty_draft_cm": 70,
+            "empty_limit_cm": 120,
+            "phases": [
+              {
+                "kind": "load",
+                "start_h": 4,
+                "end_h": 8,
+                "origin": "origin",
+                "target": "origin"
+              },
+              {
+                "kind": "laden_movement",
+                "start_h": 8,
+                "end_h": 14,
+                "origin": "origin",
+                "target": "transfer"
+              },
+              {
+                "kind": "unload",
+                "start_h": 14,
+                "end_h": 16,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "wait_for_return",
+                "start_h": 16,
+                "end_h": 18,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "empty_return",
+                "start_h": 18,
+                "end_h": 24,
+                "origin": "transfer",
+                "target": "origin"
+              }
+            ],
+            "expenses_rub": {
+              "laden_variable": 4900,
+              "laden_fixed": 3000,
+              "handling": 1500,
+              "empty_return": 2000,
+              "waiting": 500
+            }
+          },
+          {
+            "leg": "reserve",
+            "vessel": "reserve",
+            "origin": "transfer",
+            "end_node": "transfer",
+            "start_h": 19,
+            "end_h": 52,
+            "load_t": 12,
+            "permitted_cargo_t": 12,
+            "loaded_draft_cm": 127,
+            "loaded_limit_cm": 130,
+            "empty_draft_cm": 55,
+            "empty_limit_cm": 110,
+            "phases": [
+              {
+                "kind": "load",
+                "start_h": 19,
+                "end_h": 21,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "laden_movement",
+                "start_h": 21,
+                "end_h": 33,
+                "origin": "transfer",
+                "target": "inland"
+              },
+              {
+                "kind": "unload",
+                "start_h": 33,
+                "end_h": 35,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "wait_for_return",
+                "start_h": 35,
+                "end_h": 38,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "empty_return",
+                "start_h": 38,
+                "end_h": 52,
+                "origin": "inland",
+                "target": "transfer"
+              }
+            ],
+            "expenses_rub": {
+              "laden_variable": 9600,
+              "laden_fixed": 3000,
+              "handling": 1500,
+              "empty_return": 2000,
+              "waiting": 500
+            }
+          }
+        ],
+        "vessels": {
+          "feeder": {
+            "available_hours": 60,
+            "occupied_hours": 20,
+            "available_again_at_h": 24,
+            "node": "origin",
+            "cycles": [
+              "feeder"
+            ]
+          },
+          "regular-a": {
+            "available_hours": 60,
+            "occupied_hours": 0,
+            "available_again_at_h": 0,
+            "node": "transfer",
+            "cycles": []
+          },
+          "regular-b": {
+            "available_hours": 60,
+            "occupied_hours": 0,
+            "available_again_at_h": 0,
+            "node": "transfer",
+            "cycles": []
+          },
+          "reserve": {
+            "available_hours": 60,
+            "occupied_hours": 33,
+            "available_again_at_h": 52,
+            "node": "transfer",
+            "cycles": [
+              "reserve"
+            ]
+          }
+        },
+        "transfers": [
+          {
+            "route": "lot-a-reserve",
+            "node": "transfer",
+            "cargo_t": 6,
+            "unloaded_at_h": 16,
+            "next_loading_at_h": 19,
+            "hours_available_for_transfer": 3,
+            "minimum_transfer_h": 2
+          },
+          {
+            "route": "lot-b-reserve",
+            "node": "transfer",
+            "cargo_t": 6,
+            "unloaded_at_h": 16,
+            "next_loading_at_h": 19,
+            "hours_available_for_transfer": 3,
+            "minimum_transfer_h": 2
+          }
+        ],
+        "cargo_leg_t": 26,
+        "permitted_laden_leg_capacity_t": 26,
+        "laden_leg_load_factor": 1.0,
+        "completed_voyage_cycles": 2,
+        "laden_movements": 2,
+        "empty_movements": 2,
+        "hours_by_phase": {
+          "load": 6,
+          "laden_movement": 18,
+          "unload": 4,
+          "wait_for_return": 5,
+          "empty_return": 20
+        },
+        "total_turnaround_vessel_hours": 53,
+        "modeled_waiting_vessel_hours": 5,
+        "controlled_carrier_cost_rub": 28500,
+        "expenses_rub": {
+          "laden_variable": 14500,
+          "laden_fixed": 6000,
+          "handling": 3000,
+          "empty_return": 4000,
+          "waiting": 1000
+        },
+        "earned_revenue_rub": null,
+        "independently_checked": true,
+        "operationally_authorized": false,
+        "plan": {
+          "fleet-demo": {
+            "confirmed-hub": 2,
+            "lot-a-reserve": 6,
+            "lot-b-reserve": 6
+          }
+        }
+      }
+    },
+    "matched_service": true,
+    "controlled_carrier_cost_difference_rub": 3000,
+    "modeled_avoidable_carrier_expense_rub": 3000,
+    "regional_and_utility_expenses_rub": null,
+    "receivables_effect_rub": null
+  },
+  "without_reserve": {
+    "input": {
+      "problem": {
+        "version": "fleet-stage51-r0-tariff100",
+        "days": 3,
+        "sites": [
+          {
+            "id": "transfer",
+            "stock": 0,
+            "demand": [
+              2,
+              0,
+              0
+            ],
+            "capacity": 2,
+            "observed_at": 0,
+            "priority": 1,
+            "reserve": 0,
+            "terminal": 0,
+            "commitment": 2,
+            "mandatory": 2,
+            "due_day": 1
+          },
+          {
+            "id": "inland",
+            "stock": 0,
+            "demand": [
+              0,
+              12,
+              0
+            ],
+            "capacity": 12,
+            "observed_at": 0,
+            "priority": 1,
+            "reserve": 0,
+            "terminal": 0,
+            "commitment": 12,
+            "mandatory": 12,
+            "due_day": 2
+          }
+        ],
+        "lots": [
+          {
+            "id": "locked-hub",
+            "node": "origin",
+            "quantity": 2,
+            "release": 0,
+            "destination": "transfer",
+            "performed": [],
+            "sunk": 0
+          },
+          {
+            "id": "lot-a",
+            "node": "origin",
+            "quantity": 6,
+            "release": 0,
+            "destination": "inland",
+            "performed": [],
+            "sunk": 0
+          },
+          {
+            "id": "lot-b",
+            "node": "origin",
+            "quantity": 6,
+            "release": 0,
+            "destination": "inland",
+            "performed": [],
+            "sunk": 0
+          }
+        ],
+        "legs": [
+          {
+            "id": "feeder",
+            "origin": "origin",
+            "target": "transfer",
+            "depart": 2,
+            "arrive": 3,
+            "capacity": 14,
+            "cost": 350,
+            "resource": null,
+            "vehicle": "feeder",
+            "mode": "river",
+            "status": "confirmed",
+            "draft_cm": 158,
+            "allowed_cm": 158,
+            "compatible": true,
+            "fixed_cost": 7000
+          },
+          {
+            "id": "regular-a",
+            "origin": "transfer",
+            "target": "inland",
+            "depart": 5,
+            "arrive": 6,
+            "capacity": 9,
+            "cost": 800,
+            "resource": null,
+            "vehicle": "regular-a",
+            "mode": "river",
+            "status": "confirmed",
+            "draft_cm": 138,
+            "allowed_cm": 140,
+            "compatible": true,
+            "fixed_cost": 5000
+          },
+          {
+            "id": "regular-b",
+            "origin": "transfer",
+            "target": "inland",
+            "depart": 5,
+            "arrive": 6,
+            "capacity": 9,
+            "cost": 800,
+            "resource": null,
+            "vehicle": "regular-b",
+            "mode": "river",
+            "status": "confirmed",
+            "draft_cm": 133,
+            "allowed_cm": 135,
+            "compatible": true,
+            "fixed_cost": 5000
+          },
+          {
+            "id": "reserve",
+            "origin": "transfer",
+            "target": "inland",
+            "depart": 5,
+            "arrive": 6,
+            "capacity": 12,
+            "cost": 800,
+            "resource": null,
+            "vehicle": "reserve",
+            "mode": "river",
+            "status": "confirmed",
+            "draft_cm": 127,
+            "allowed_cm": 130,
+            "compatible": true,
+            "fixed_cost": 7000
+          }
+        ],
+        "routes": [
+          {
+            "id": "confirmed-hub",
+            "lot": "locked-hub",
+            "legs": [
+              "feeder"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 0
+          },
+          {
+            "id": "lot-a-regular-a",
+            "lot": "lot-a",
+            "legs": [
+              "feeder",
+              "regular-a"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 2
+          },
+          {
+            "id": "lot-a-regular-b",
+            "lot": "lot-a",
+            "legs": [
+              "feeder",
+              "regular-b"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 2
+          },
+          {
+            "id": "lot-a-reserve",
+            "lot": "lot-a",
+            "legs": [
+              "feeder",
+              "reserve"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 2
+          },
+          {
+            "id": "lot-b-regular-a",
+            "lot": "lot-b",
+            "legs": [
+              "feeder",
+              "regular-a"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 2
+          },
+          {
+            "id": "lot-b-regular-b",
+            "lot": "lot-b",
+            "legs": [
+              "feeder",
+              "regular-b"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 2
+          },
+          {
+            "id": "lot-b-reserve",
+            "lot": "lot-b",
+            "legs": [
+              "feeder",
+              "reserve"
+            ],
+            "book": 0,
+            "approval": "internal",
+            "transfer": 2
+          }
+        ],
+        "scenarios": [
+          {
+            "id": "fleet-demo",
+            "probability": 1,
+            "signal": "fleet-demo",
+            "conditions": {
+              "reserve": {
+                "status": "unknown",
+                "delay": 0,
+                "capacity": 0
+              }
+            },
+            "demand": {}
+          }
+        ],
+        "reveal": 0,
+        "as_of": 0,
+        "budget": null,
+        "resources": {},
+        "storage": {},
+        "reference": {
+          "fleet-demo": {
+            "confirmed-hub": 2,
+            "lot-a-regular-a": 6,
+            "lot-b-regular-b": 6
+          }
+        },
+        "locks": {
+          "confirmed-hub": 2
+        },
+        "max_age": 9,
+        "units": "t,RUB,event_tick",
+        "provenance": "SYNTHETIC",
+        "guard_reference": true,
+        "previous_version": null,
+        "reconciled": []
+      },
+      "vessels": [
+        {
+          "id": "feeder",
+          "home": "origin",
+          "available_from_h": 0,
+          "available_until_h": 60,
+          "rated_cargo_t": 16,
+          "empty_draft_cm": 70,
+          "rated_draft_cm": 170
+        },
+        {
+          "id": "regular-a",
+          "home": "transfer",
+          "available_from_h": 0,
+          "available_until_h": 60,
+          "rated_cargo_t": 12,
+          "empty_draft_cm": 70,
+          "rated_draft_cm": 160
+        },
+        {
+          "id": "regular-b",
+          "home": "transfer",
+          "available_from_h": 0,
+          "available_until_h": 60,
+          "rated_cargo_t": 12,
+          "empty_draft_cm": 80,
+          "rated_draft_cm": 150
+        },
+        {
+          "id": "reserve",
+          "home": "transfer",
+          "available_from_h": 0,
+          "available_until_h": 60,
+          "rated_cargo_t": 15,
+          "empty_draft_cm": 55,
+          "rated_draft_cm": 145
+        }
+      ],
+      "cycle_slots": [
+        {
+          "id": "feeder",
+          "load_start_h": 4,
+          "depart_h": 8,
+          "arrive_h": 14,
+          "unload_end_h": 16,
+          "empty_return": {
+            "origin": "transfer",
+            "target": "origin",
+            "depart_h": 18,
+            "arrive_h": 24,
+            "allowed_draft_cm": 120,
+            "status": "confirmed"
+          },
+          "laden_fixed_rub": 3000,
+          "handling_rub": 1500,
+          "return_rub": 2000,
+          "waiting_rub": 500
+        },
+        {
+          "id": "regular-a",
+          "load_start_h": 19,
+          "depart_h": 21,
+          "arrive_h": 33,
+          "unload_end_h": 35,
+          "empty_return": {
+            "origin": "inland",
+            "target": "transfer",
+            "depart_h": 37,
+            "arrive_h": 49,
+            "allowed_draft_cm": 100,
+            "status": "confirmed"
+          },
+          "laden_fixed_rub": 2000,
+          "handling_rub": 1000,
+          "return_rub": 1500,
+          "waiting_rub": 500
+        },
+        {
+          "id": "regular-b",
+          "load_start_h": 19,
+          "depart_h": 21,
+          "arrive_h": 33,
+          "unload_end_h": 35,
+          "empty_return": {
+            "origin": "inland",
+            "target": "transfer",
+            "depart_h": 38,
+            "arrive_h": 50,
+            "allowed_draft_cm": 105,
+            "status": "confirmed"
+          },
+          "laden_fixed_rub": 2000,
+          "handling_rub": 1000,
+          "return_rub": 1500,
+          "waiting_rub": 500
+        },
+        {
+          "id": "reserve",
+          "load_start_h": 19,
+          "depart_h": 21,
+          "arrive_h": 33,
+          "unload_end_h": 35,
+          "empty_return": {
+            "origin": "inland",
+            "target": "transfer",
+            "depart_h": 38,
+            "arrive_h": 52,
+            "allowed_draft_cm": 110,
+            "status": "confirmed"
+          },
+          "laden_fixed_rub": 3000,
+          "handling_rub": 1500,
+          "return_rub": 2000,
+          "waiting_rub": 500
+        }
+      ],
+      "hour_at_event_tick": {
+        "0": 0,
+        "2": 8,
+        "3": 14,
+        "4": 18,
+        "5": 21,
+        "6": 33,
+        "7": 42,
+        "8": 44,
+        "10": 66
+      },
+      "minimum_transfer_h": 2,
+      "handling_positions": {
+        "origin": 1,
+        "transfer": 2,
+        "inland": 2
+      }
+    },
+    "initial_plan": {
+      "fleet-demo": {
+        "confirmed-hub": 2,
+        "lot-a-regular-a": 6,
+        "lot-b-regular-b": 6
+      }
+    },
+    "reserve_available": false,
+    "milp_status": "optimal",
+    "milp_objectives_completed": [
+      "worst",
+      "shortage",
+      "targets",
+      "cost",
+      "changes"
+    ],
+    "checked_strategies": {
+      "strong": {
+        "service": {
+          "transfer": {
+            "delivered_t": 2,
+            "on_time_t": 2,
+            "arrivals_by_day_t": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "stock_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "shortage_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reserve_gap": 0,
+            "terminal_gap": 0,
+            "contract_gap": 0
+          },
+          "inland": {
+            "delivered_t": 12,
+            "on_time_t": 12,
+            "arrivals_by_day_t": [
+              0,
+              0,
+              12,
+              0
+            ],
+            "stock_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "shortage_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reserve_gap": 0,
+            "terminal_gap": 0,
+            "contract_gap": 0
+          }
+        },
+        "receipts": {
+          "transfer": [
+            {
+              "hour": 16,
+              "tonnes": 2
+            }
+          ],
+          "inland": [
+            {
+              "hour": 35,
+              "tonnes": 12
+            }
+          ]
+        },
+        "delivered_t": 14,
+        "on_time_t": 14,
+        "unmet_demand_t": 0,
+        "cycles": [
+          {
+            "leg": "feeder",
+            "vessel": "feeder",
+            "origin": "origin",
+            "end_node": "origin",
+            "start_h": 4,
+            "end_h": 24,
+            "load_t": 14,
+            "permitted_cargo_t": 14,
+            "loaded_draft_cm": 158,
+            "loaded_limit_cm": 158,
+            "empty_draft_cm": 70,
+            "empty_limit_cm": 120,
+            "phases": [
+              {
+                "kind": "load",
+                "start_h": 4,
+                "end_h": 8,
+                "origin": "origin",
+                "target": "origin"
+              },
+              {
+                "kind": "laden_movement",
+                "start_h": 8,
+                "end_h": 14,
+                "origin": "origin",
+                "target": "transfer"
+              },
+              {
+                "kind": "unload",
+                "start_h": 14,
+                "end_h": 16,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "wait_for_return",
+                "start_h": 16,
+                "end_h": 18,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "empty_return",
+                "start_h": 18,
+                "end_h": 24,
+                "origin": "transfer",
+                "target": "origin"
+              }
+            ],
+            "expenses_rub": {
+              "laden_variable": 4900,
+              "laden_fixed": 3000,
+              "handling": 1500,
+              "empty_return": 2000,
+              "waiting": 500
+            }
+          },
+          {
+            "leg": "regular-a",
+            "vessel": "regular-a",
+            "origin": "transfer",
+            "end_node": "transfer",
+            "start_h": 19,
+            "end_h": 49,
+            "load_t": 6,
+            "permitted_cargo_t": 9,
+            "loaded_draft_cm": 115,
+            "loaded_limit_cm": 140,
+            "empty_draft_cm": 70,
+            "empty_limit_cm": 100,
+            "phases": [
+              {
+                "kind": "load",
+                "start_h": 19,
+                "end_h": 21,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "laden_movement",
+                "start_h": 21,
+                "end_h": 33,
+                "origin": "transfer",
+                "target": "inland"
+              },
+              {
+                "kind": "unload",
+                "start_h": 33,
+                "end_h": 35,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "wait_for_return",
+                "start_h": 35,
+                "end_h": 37,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "empty_return",
+                "start_h": 37,
+                "end_h": 49,
+                "origin": "inland",
+                "target": "transfer"
+              }
+            ],
+            "expenses_rub": {
+              "laden_variable": 4800,
+              "laden_fixed": 2000,
+              "handling": 1000,
+              "empty_return": 1500,
+              "waiting": 500
+            }
+          },
+          {
+            "leg": "regular-b",
+            "vessel": "regular-b",
+            "origin": "transfer",
+            "end_node": "transfer",
+            "start_h": 19,
+            "end_h": 50,
+            "load_t": 6,
+            "permitted_cargo_t": 9,
+            "loaded_draft_cm": 115,
+            "loaded_limit_cm": 135,
+            "empty_draft_cm": 80,
+            "empty_limit_cm": 105,
+            "phases": [
+              {
+                "kind": "load",
+                "start_h": 19,
+                "end_h": 21,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "laden_movement",
+                "start_h": 21,
+                "end_h": 33,
+                "origin": "transfer",
+                "target": "inland"
+              },
+              {
+                "kind": "unload",
+                "start_h": 33,
+                "end_h": 35,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "wait_for_return",
+                "start_h": 35,
+                "end_h": 38,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "empty_return",
+                "start_h": 38,
+                "end_h": 50,
+                "origin": "inland",
+                "target": "transfer"
+              }
+            ],
+            "expenses_rub": {
+              "laden_variable": 4800,
+              "laden_fixed": 2000,
+              "handling": 1000,
+              "empty_return": 1500,
+              "waiting": 500
+            }
+          }
+        ],
+        "vessels": {
+          "feeder": {
+            "available_hours": 60,
+            "occupied_hours": 20,
+            "available_again_at_h": 24,
+            "node": "origin",
+            "cycles": [
+              "feeder"
+            ]
+          },
+          "regular-a": {
+            "available_hours": 60,
+            "occupied_hours": 30,
+            "available_again_at_h": 49,
+            "node": "transfer",
+            "cycles": [
+              "regular-a"
+            ]
+          },
+          "regular-b": {
+            "available_hours": 60,
+            "occupied_hours": 31,
+            "available_again_at_h": 50,
+            "node": "transfer",
+            "cycles": [
+              "regular-b"
+            ]
+          },
+          "reserve": {
+            "available_hours": 60,
+            "occupied_hours": 0,
+            "available_again_at_h": 0,
+            "node": "transfer",
+            "cycles": []
+          }
+        },
+        "transfers": [
+          {
+            "route": "lot-a-regular-a",
+            "node": "transfer",
+            "cargo_t": 6,
+            "unloaded_at_h": 16,
+            "next_loading_at_h": 19,
+            "hours_available_for_transfer": 3,
+            "minimum_transfer_h": 2
+          },
+          {
+            "route": "lot-b-regular-b",
+            "node": "transfer",
+            "cargo_t": 6,
+            "unloaded_at_h": 16,
+            "next_loading_at_h": 19,
+            "hours_available_for_transfer": 3,
+            "minimum_transfer_h": 2
+          }
+        ],
+        "cargo_leg_t": 26,
+        "permitted_laden_leg_capacity_t": 32,
+        "laden_leg_load_factor": 0.8125,
+        "completed_voyage_cycles": 3,
+        "laden_movements": 3,
+        "empty_movements": 3,
+        "hours_by_phase": {
+          "load": 8,
+          "laden_movement": 30,
+          "unload": 6,
+          "wait_for_return": 7,
+          "empty_return": 30
+        },
+        "total_turnaround_vessel_hours": 81,
+        "modeled_waiting_vessel_hours": 7,
+        "controlled_carrier_cost_rub": 31500,
+        "expenses_rub": {
+          "laden_variable": 14500,
+          "laden_fixed": 7000,
+          "handling": 3500,
+          "empty_return": 5000,
+          "waiting": 1500
+        },
+        "earned_revenue_rub": null,
+        "independently_checked": true,
+        "operationally_authorized": false,
+        "plan": {
+          "fleet-demo": {
+            "confirmed-hub": 2,
+            "lot-a-regular-a": 6,
+            "lot-b-regular-b": 6
+          }
+        }
+      },
+      "milp": {
+        "service": {
+          "transfer": {
+            "delivered_t": 2,
+            "on_time_t": 2,
+            "arrivals_by_day_t": [
+              0,
+              2,
+              0,
+              0
+            ],
+            "stock_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "shortage_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reserve_gap": 0,
+            "terminal_gap": 0,
+            "contract_gap": 0
+          },
+          "inland": {
+            "delivered_t": 12,
+            "on_time_t": 12,
+            "arrivals_by_day_t": [
+              0,
+              0,
+              12,
+              0
+            ],
+            "stock_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "shortage_by_day_t": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "reserve_gap": 0,
+            "terminal_gap": 0,
+            "contract_gap": 0
+          }
+        },
+        "receipts": {
+          "transfer": [
+            {
+              "hour": 16,
+              "tonnes": 2
+            }
+          ],
+          "inland": [
+            {
+              "hour": 35,
+              "tonnes": 12
+            }
+          ]
+        },
+        "delivered_t": 14,
+        "on_time_t": 14,
+        "unmet_demand_t": 0,
+        "cycles": [
+          {
+            "leg": "feeder",
+            "vessel": "feeder",
+            "origin": "origin",
+            "end_node": "origin",
+            "start_h": 4,
+            "end_h": 24,
+            "load_t": 14,
+            "permitted_cargo_t": 14,
+            "loaded_draft_cm": 158,
+            "loaded_limit_cm": 158,
+            "empty_draft_cm": 70,
+            "empty_limit_cm": 120,
+            "phases": [
+              {
+                "kind": "load",
+                "start_h": 4,
+                "end_h": 8,
+                "origin": "origin",
+                "target": "origin"
+              },
+              {
+                "kind": "laden_movement",
+                "start_h": 8,
+                "end_h": 14,
+                "origin": "origin",
+                "target": "transfer"
+              },
+              {
+                "kind": "unload",
+                "start_h": 14,
+                "end_h": 16,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "wait_for_return",
+                "start_h": 16,
+                "end_h": 18,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "empty_return",
+                "start_h": 18,
+                "end_h": 24,
+                "origin": "transfer",
+                "target": "origin"
+              }
+            ],
+            "expenses_rub": {
+              "laden_variable": 4900,
+              "laden_fixed": 3000,
+              "handling": 1500,
+              "empty_return": 2000,
+              "waiting": 500
+            }
+          },
+          {
+            "leg": "regular-a",
+            "vessel": "regular-a",
+            "origin": "transfer",
+            "end_node": "transfer",
+            "start_h": 19,
+            "end_h": 49,
+            "load_t": 6,
+            "permitted_cargo_t": 9,
+            "loaded_draft_cm": 115,
+            "loaded_limit_cm": 140,
+            "empty_draft_cm": 70,
+            "empty_limit_cm": 100,
+            "phases": [
+              {
+                "kind": "load",
+                "start_h": 19,
+                "end_h": 21,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "laden_movement",
+                "start_h": 21,
+                "end_h": 33,
+                "origin": "transfer",
+                "target": "inland"
+              },
+              {
+                "kind": "unload",
+                "start_h": 33,
+                "end_h": 35,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "wait_for_return",
+                "start_h": 35,
+                "end_h": 37,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "empty_return",
+                "start_h": 37,
+                "end_h": 49,
+                "origin": "inland",
+                "target": "transfer"
+              }
+            ],
+            "expenses_rub": {
+              "laden_variable": 4800,
+              "laden_fixed": 2000,
+              "handling": 1000,
+              "empty_return": 1500,
+              "waiting": 500
+            }
+          },
+          {
+            "leg": "regular-b",
+            "vessel": "regular-b",
+            "origin": "transfer",
+            "end_node": "transfer",
+            "start_h": 19,
+            "end_h": 50,
+            "load_t": 6,
+            "permitted_cargo_t": 9,
+            "loaded_draft_cm": 115,
+            "loaded_limit_cm": 135,
+            "empty_draft_cm": 80,
+            "empty_limit_cm": 105,
+            "phases": [
+              {
+                "kind": "load",
+                "start_h": 19,
+                "end_h": 21,
+                "origin": "transfer",
+                "target": "transfer"
+              },
+              {
+                "kind": "laden_movement",
+                "start_h": 21,
+                "end_h": 33,
+                "origin": "transfer",
+                "target": "inland"
+              },
+              {
+                "kind": "unload",
+                "start_h": 33,
+                "end_h": 35,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "wait_for_return",
+                "start_h": 35,
+                "end_h": 38,
+                "origin": "inland",
+                "target": "inland"
+              },
+              {
+                "kind": "empty_return",
+                "start_h": 38,
+                "end_h": 50,
+                "origin": "inland",
+                "target": "transfer"
+              }
+            ],
+            "expenses_rub": {
+              "laden_variable": 4800,
+              "laden_fixed": 2000,
+              "handling": 1000,
+              "empty_return": 1500,
+              "waiting": 500
+            }
+          }
+        ],
+        "vessels": {
+          "feeder": {
+            "available_hours": 60,
+            "occupied_hours": 20,
+            "available_again_at_h": 24,
+            "node": "origin",
+            "cycles": [
+              "feeder"
+            ]
+          },
+          "regular-a": {
+            "available_hours": 60,
+            "occupied_hours": 30,
+            "available_again_at_h": 49,
+            "node": "transfer",
+            "cycles": [
+              "regular-a"
+            ]
+          },
+          "regular-b": {
+            "available_hours": 60,
+            "occupied_hours": 31,
+            "available_again_at_h": 50,
+            "node": "transfer",
+            "cycles": [
+              "regular-b"
+            ]
+          },
+          "reserve": {
+            "available_hours": 60,
+            "occupied_hours": 0,
+            "available_again_at_h": 0,
+            "node": "transfer",
+            "cycles": []
+          }
+        },
+        "transfers": [
+          {
+            "route": "lot-a-regular-a",
+            "node": "transfer",
+            "cargo_t": 6,
+            "unloaded_at_h": 16,
+            "next_loading_at_h": 19,
+            "hours_available_for_transfer": 3,
+            "minimum_transfer_h": 2
+          },
+          {
+            "route": "lot-b-regular-b",
+            "node": "transfer",
+            "cargo_t": 6,
+            "unloaded_at_h": 16,
+            "next_loading_at_h": 19,
+            "hours_available_for_transfer": 3,
+            "minimum_transfer_h": 2
+          }
+        ],
+        "cargo_leg_t": 26,
+        "permitted_laden_leg_capacity_t": 32,
+        "laden_leg_load_factor": 0.8125,
+        "completed_voyage_cycles": 3,
+        "laden_movements": 3,
+        "empty_movements": 3,
+        "hours_by_phase": {
+          "load": 8,
+          "laden_movement": 30,
+          "unload": 6,
+          "wait_for_return": 7,
+          "empty_return": 30
+        },
+        "total_turnaround_vessel_hours": 81,
+        "modeled_waiting_vessel_hours": 7,
+        "controlled_carrier_cost_rub": 31500,
+        "expenses_rub": {
+          "laden_variable": 14500,
+          "laden_fixed": 7000,
+          "handling": 3500,
+          "empty_return": 5000,
+          "waiting": 1500
+        },
+        "earned_revenue_rub": null,
+        "independently_checked": true,
+        "operationally_authorized": false,
+        "plan": {
+          "fleet-demo": {
+            "confirmed-hub": 2,
+            "lot-a-regular-a": 6,
+            "lot-b-regular-b": 6
+          }
+        }
+      }
+    },
+    "matched_service": true,
+    "controlled_carrier_cost_difference_rub": 0,
+    "modeled_avoidable_carrier_expense_rub": 0,
+    "regional_and_utility_expenses_rub": null,
+    "receivables_effect_rub": null
+  },
+  "economics": {
+    "status": "sensitivity_synthetic_only",
+    "unit": "RUB per 365-day scenario",
+    "historical_case_assumptions": {
+      "schema": "zavoz.economics.v1",
+      "currency": "RUB",
+      "perspective": "carrier",
+      "status": "assumption_based",
+      "scenarios": {
+        "cautious": {
+          "before": {
+            "inputs": {
+              "period_days": 365,
+              "avoidable_expense_pool_rub": 0,
+              "avoided_fraction": 0,
+              "available_extra_capacity_t": 0,
+              "paying_demand_t": 0,
+              "margin_per_t_rub": 0,
+              "additional_opex_rub": 0,
+              "implementation_rub": 0,
+              "recurring_cost_rub": 0
+            },
+            "avoided_expenses_rub": 0,
+            "additional_paid_volume_t": 0,
+            "additional_contribution_margin_rub": 0,
+            "incremental_expenses_rub": 0,
+            "net_effect_rub": 0,
+            "break_even_avoided_expenses_rub": 0,
+            "break_even_avoided_fraction": null,
+            "break_even_feasible_from_expense_pool": true,
+            "net_effect_at_avoided_fraction_plus_5pp_rub": 0.0,
+            "sensitivity_avoided_fraction_plus_one_pp_rub": 0.0,
+            "sensitivity_additional_opex_plus_one_rub": -1,
+            "sensitivity_margin_per_t_plus_one_rub": 0,
+            "net_effect_delta_from_before_rub": 0
+          },
+          "pilot": {
+            "inputs": {
+              "period_days": 365,
+              "avoidable_expense_pool_rub": 12000000,
+              "avoided_fraction": 0.1,
+              "available_extra_capacity_t": 0,
+              "paying_demand_t": 0,
+              "margin_per_t_rub": 0,
+              "additional_opex_rub": 700000,
+              "implementation_rub": 3600000,
+              "recurring_cost_rub": 1000000
+            },
+            "avoided_expenses_rub": 1200000.0,
+            "additional_paid_volume_t": 0,
+            "additional_contribution_margin_rub": 0,
+            "incremental_expenses_rub": 5300000,
+            "net_effect_rub": -4100000.0,
+            "break_even_avoided_expenses_rub": 5300000,
+            "break_even_avoided_fraction": 0.44166666666666665,
+            "break_even_feasible_from_expense_pool": true,
+            "net_effect_at_avoided_fraction_plus_5pp_rub": -3500000.0,
+            "sensitivity_avoided_fraction_plus_one_pp_rub": 120000.0,
+            "sensitivity_additional_opex_plus_one_rub": -1,
+            "sensitivity_margin_per_t_plus_one_rub": 0,
+            "net_effect_delta_from_before_rub": -4100000.0
+          },
+          "scale": {
+            "inputs": {
+              "period_days": 365,
+              "avoidable_expense_pool_rub": 60000000,
+              "avoided_fraction": 0.1,
+              "available_extra_capacity_t": 0,
+              "paying_demand_t": 0,
+              "margin_per_t_rub": 0,
+              "additional_opex_rub": 4000000,
+              "implementation_rub": 14000000,
+              "recurring_cost_rub": 4000000
+            },
+            "avoided_expenses_rub": 6000000.0,
+            "additional_paid_volume_t": 0,
+            "additional_contribution_margin_rub": 0,
+            "incremental_expenses_rub": 22000000,
+            "net_effect_rub": -16000000.0,
+            "break_even_avoided_expenses_rub": 22000000,
+            "break_even_avoided_fraction": 0.36666666666666664,
+            "break_even_feasible_from_expense_pool": true,
+            "net_effect_at_avoided_fraction_plus_5pp_rub": -13000000.0,
+            "sensitivity_avoided_fraction_plus_one_pp_rub": 600000.0,
+            "sensitivity_additional_opex_plus_one_rub": -1,
+            "sensitivity_margin_per_t_plus_one_rub": 0,
+            "net_effect_delta_from_before_rub": -16000000.0
+          }
+        },
+        "base": {
+          "before": {
+            "inputs": {
+              "period_days": 365,
+              "avoidable_expense_pool_rub": 0,
+              "avoided_fraction": 0,
+              "available_extra_capacity_t": 0,
+              "paying_demand_t": 0,
+              "margin_per_t_rub": 0,
+              "additional_opex_rub": 0,
+              "implementation_rub": 0,
+              "recurring_cost_rub": 0
+            },
+            "avoided_expenses_rub": 0,
+            "additional_paid_volume_t": 0,
+            "additional_contribution_margin_rub": 0,
+            "incremental_expenses_rub": 0,
+            "net_effect_rub": 0,
+            "break_even_avoided_expenses_rub": 0,
+            "break_even_avoided_fraction": null,
+            "break_even_feasible_from_expense_pool": true,
+            "net_effect_at_avoided_fraction_plus_5pp_rub": 0.0,
+            "sensitivity_avoided_fraction_plus_one_pp_rub": 0.0,
+            "sensitivity_additional_opex_plus_one_rub": -1,
+            "sensitivity_margin_per_t_plus_one_rub": 0,
+            "net_effect_delta_from_before_rub": 0
+          },
+          "pilot": {
+            "inputs": {
+              "period_days": 365,
+              "avoidable_expense_pool_rub": 20000000,
+              "avoided_fraction": 0.25,
+              "available_extra_capacity_t": 0,
+              "paying_demand_t": 0,
+              "margin_per_t_rub": 0,
+              "additional_opex_rub": 1000000,
+              "implementation_rub": 3600000,
+              "recurring_cost_rub": 1000000
+            },
+            "avoided_expenses_rub": 5000000.0,
+            "additional_paid_volume_t": 0,
+            "additional_contribution_margin_rub": 0,
+            "incremental_expenses_rub": 5600000,
+            "net_effect_rub": -600000.0,
+            "break_even_avoided_expenses_rub": 5600000,
+            "break_even_avoided_fraction": 0.28,
+            "break_even_feasible_from_expense_pool": true,
+            "net_effect_at_avoided_fraction_plus_5pp_rub": 400000.0,
+            "sensitivity_avoided_fraction_plus_one_pp_rub": 200000.0,
+            "sensitivity_additional_opex_plus_one_rub": -1,
+            "sensitivity_margin_per_t_plus_one_rub": 0,
+            "net_effect_delta_from_before_rub": -600000.0
+          },
+          "scale": {
+            "inputs": {
+              "period_days": 365,
+              "avoidable_expense_pool_rub": 120000000,
+              "avoided_fraction": 0.25,
+              "available_extra_capacity_t": 0,
+              "paying_demand_t": 0,
+              "margin_per_t_rub": 0,
+              "additional_opex_rub": 7000000,
+              "implementation_rub": 14000000,
+              "recurring_cost_rub": 4000000
+            },
+            "avoided_expenses_rub": 30000000.0,
+            "additional_paid_volume_t": 0,
+            "additional_contribution_margin_rub": 0,
+            "incremental_expenses_rub": 25000000,
+            "net_effect_rub": 5000000.0,
+            "break_even_avoided_expenses_rub": 25000000,
+            "break_even_avoided_fraction": 0.20833333333333334,
+            "break_even_feasible_from_expense_pool": true,
+            "net_effect_at_avoided_fraction_plus_5pp_rub": 11000000.0,
+            "sensitivity_avoided_fraction_plus_one_pp_rub": 1200000.0,
+            "sensitivity_additional_opex_plus_one_rub": -1,
+            "sensitivity_margin_per_t_plus_one_rub": 0,
+            "net_effect_delta_from_before_rub": 5000000.0
+          }
+        }
+      },
+      "scope": "Carrier expenses and contribution margin only. Regional budget and social effects are excluded.",
+      "input_rule": "Use distinct avoidable expenses and extra operating costs. Paid-cargo unit margin must already deduct its variable cost; do not enter that cost twice."
+    },
+    "matched_service_demo_calculator": {
+      "schema": "zavoz.economics.v1",
+      "currency": "RUB",
+      "perspective": "carrier",
+      "status": "assumption_based",
+      "scenarios": {
+        "cautious": {
+          "before": {
+            "inputs": {
+              "period_days": 365,
+              "avoidable_expense_pool_rub": 0,
+              "avoided_fraction": 0,
+              "available_extra_capacity_t": 0,
+              "paying_demand_t": 0,
+              "margin_per_t_rub": 0,
+              "additional_opex_rub": 0,
+              "implementation_rub": 0,
+              "recurring_cost_rub": 0
+            },
+            "avoided_expenses_rub": 0,
+            "additional_paid_volume_t": 0,
+            "additional_contribution_margin_rub": 0,
+            "incremental_expenses_rub": 0,
+            "net_effect_rub": 0,
+            "break_even_avoided_expenses_rub": 0,
+            "break_even_avoided_fraction": null,
+            "break_even_feasible_from_expense_pool": true,
+            "net_effect_at_avoided_fraction_plus_5pp_rub": 0.0,
+            "sensitivity_avoided_fraction_plus_one_pp_rub": 0.0,
+            "sensitivity_additional_opex_plus_one_rub": -1,
+            "sensitivity_margin_per_t_plus_one_rub": 0,
+            "net_effect_delta_from_before_rub": 0
+          },
+          "pilot": {
+            "inputs": {
+              "period_days": 365,
+              "avoidable_expense_pool_rub": 30000,
+              "avoided_fraction": 0.5,
+              "available_extra_capacity_t": 0,
+              "paying_demand_t": 0,
+              "margin_per_t_rub": 0,
+              "additional_opex_rub": 0,
+              "implementation_rub": 75000,
+              "recurring_cost_rub": 25000
+            },
+            "avoided_expenses_rub": 15000.0,
+            "additional_paid_volume_t": 0,
+            "additional_contribution_margin_rub": 0,
+            "incremental_expenses_rub": 100000,
+            "net_effect_rub": -85000.0,
+            "break_even_avoided_expenses_rub": 100000,
+            "break_even_avoided_fraction": 3.3333333333333335,
+            "break_even_feasible_from_expense_pool": false,
+            "net_effect_at_avoided_fraction_plus_5pp_rub": -83500.0,
+            "sensitivity_avoided_fraction_plus_one_pp_rub": 300.0,
+            "sensitivity_additional_opex_plus_one_rub": -1,
+            "sensitivity_margin_per_t_plus_one_rub": 0,
+            "net_effect_delta_from_before_rub": -85000.0
+          },
+          "scale": {
+            "inputs": {
+              "period_days": 365,
+              "avoidable_expense_pool_rub": 90000,
+              "avoided_fraction": 0.5,
+              "available_extra_capacity_t": 0,
+              "paying_demand_t": 0,
+              "margin_per_t_rub": 0,
+              "additional_opex_rub": 0,
+              "implementation_rub": 110000,
+              "recurring_cost_rub": 70000
+            },
+            "avoided_expenses_rub": 45000.0,
+            "additional_paid_volume_t": 0,
+            "additional_contribution_margin_rub": 0,
+            "incremental_expenses_rub": 180000,
+            "net_effect_rub": -135000.0,
+            "break_even_avoided_expenses_rub": 180000,
+            "break_even_avoided_fraction": 2.0,
+            "break_even_feasible_from_expense_pool": false,
+            "net_effect_at_avoided_fraction_plus_5pp_rub": -130500.0,
+            "sensitivity_avoided_fraction_plus_one_pp_rub": 900.0,
+            "sensitivity_additional_opex_plus_one_rub": -1,
+            "sensitivity_margin_per_t_plus_one_rub": 0,
+            "net_effect_delta_from_before_rub": -135000.0
+          }
+        },
+        "base": {
+          "before": {
+            "inputs": {
+              "period_days": 365,
+              "avoidable_expense_pool_rub": 0,
+              "avoided_fraction": 0,
+              "available_extra_capacity_t": 0,
+              "paying_demand_t": 0,
+              "margin_per_t_rub": 0,
+              "additional_opex_rub": 0,
+              "implementation_rub": 0,
+              "recurring_cost_rub": 0
+            },
+            "avoided_expenses_rub": 0,
+            "additional_paid_volume_t": 0,
+            "additional_contribution_margin_rub": 0,
+            "incremental_expenses_rub": 0,
+            "net_effect_rub": 0,
+            "break_even_avoided_expenses_rub": 0,
+            "break_even_avoided_fraction": null,
+            "break_even_feasible_from_expense_pool": true,
+            "net_effect_at_avoided_fraction_plus_5pp_rub": 0.0,
+            "sensitivity_avoided_fraction_plus_one_pp_rub": 0.0,
+            "sensitivity_additional_opex_plus_one_rub": -1,
+            "sensitivity_margin_per_t_plus_one_rub": 0,
+            "net_effect_delta_from_before_rub": 0
+          },
+          "pilot": {
+            "inputs": {
+              "period_days": 365,
+              "avoidable_expense_pool_rub": 60000,
+              "avoided_fraction": 0.75,
+              "available_extra_capacity_t": 0,
+              "paying_demand_t": 0,
+              "margin_per_t_rub": 0,
+              "additional_opex_rub": 0,
+              "implementation_rub": 75000,
+              "recurring_cost_rub": 25000
+            },
+            "avoided_expenses_rub": 45000.0,
+            "additional_paid_volume_t": 0,
+            "additional_contribution_margin_rub": 0,
+            "incremental_expenses_rub": 100000,
+            "net_effect_rub": -55000.0,
+            "break_even_avoided_expenses_rub": 100000,
+            "break_even_avoided_fraction": 1.6666666666666667,
+            "break_even_feasible_from_expense_pool": false,
+            "net_effect_at_avoided_fraction_plus_5pp_rub": -52000.0,
+            "sensitivity_avoided_fraction_plus_one_pp_rub": 600.0,
+            "sensitivity_additional_opex_plus_one_rub": -1,
+            "sensitivity_margin_per_t_plus_one_rub": 0,
+            "net_effect_delta_from_before_rub": -55000.0
+          },
+          "scale": {
+            "inputs": {
+              "period_days": 365,
+              "avoidable_expense_pool_rub": 180000,
+              "avoided_fraction": 0.75,
+              "available_extra_capacity_t": 0,
+              "paying_demand_t": 0,
+              "margin_per_t_rub": 0,
+              "additional_opex_rub": 0,
+              "implementation_rub": 110000,
+              "recurring_cost_rub": 70000
+            },
+            "avoided_expenses_rub": 135000.0,
+            "additional_paid_volume_t": 0,
+            "additional_contribution_margin_rub": 0,
+            "incremental_expenses_rub": 180000,
+            "net_effect_rub": -45000.0,
+            "break_even_avoided_expenses_rub": 180000,
+            "break_even_avoided_fraction": 1.0,
+            "break_even_feasible_from_expense_pool": true,
+            "net_effect_at_avoided_fraction_plus_5pp_rub": -36000.0,
+            "sensitivity_avoided_fraction_plus_one_pp_rub": 1800.0,
+            "sensitivity_additional_opex_plus_one_rub": -1,
+            "sensitivity_margin_per_t_plus_one_rub": 0,
+            "net_effect_delta_from_before_rub": -45000.0
+          }
+        }
+      },
+      "scope": "Carrier expenses and contribution margin only. Regional budget and social effects are excluded.",
+      "input_rule": "Use distinct avoidable expenses and extra operating costs. Paid-cargo unit margin must already deduct its variable cost; do not enter that cost twice."
+    },
+    "reserve_tariff_replay_avoidable_expense_rub": {
+      "100": 3000,
+      "80": 4920,
+      "130": 120,
+      "160": 0
+    },
+    "event_availability_tariff_system_cost_sensitivity": [
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0.0,
+        "net_before_unproven_margin_rub": -25000.0
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0.0,
+        "net_before_unproven_margin_rub": -100000.0
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0.0,
+        "net_before_unproven_margin_rub": -25000.0
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0.0,
+        "net_before_unproven_margin_rub": -100000.0
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0.0,
+        "net_before_unproven_margin_rub": -25000.0
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0.0,
+        "net_before_unproven_margin_rub": -100000.0
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0.0,
+        "net_before_unproven_margin_rub": -25000.0
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0.0,
+        "net_before_unproven_margin_rub": -100000.0
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 0,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 24600.0,
+        "net_before_unproven_margin_rub": -400.0
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 24600.0,
+        "net_before_unproven_margin_rub": -75400.0
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 15000.0,
+        "net_before_unproven_margin_rub": -10000.0
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 15000.0,
+        "net_before_unproven_margin_rub": -85000.0
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 600.0,
+        "net_before_unproven_margin_rub": -24400.0
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 600.0,
+        "net_before_unproven_margin_rub": -99400.0
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0.0,
+        "net_before_unproven_margin_rub": -25000.0
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0.0,
+        "net_before_unproven_margin_rub": -100000.0
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 49200,
+        "net_before_unproven_margin_rub": 24200
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 49200,
+        "net_before_unproven_margin_rub": -50800
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 30000,
+        "net_before_unproven_margin_rub": 5000
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 30000,
+        "net_before_unproven_margin_rub": -70000
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 1200,
+        "net_before_unproven_margin_rub": -23800
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 1200,
+        "net_before_unproven_margin_rub": -98800
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 10,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 73800.0,
+        "net_before_unproven_margin_rub": 48800.0
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 73800.0,
+        "net_before_unproven_margin_rub": -26200.0
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 45000.0,
+        "net_before_unproven_margin_rub": 20000.0
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 45000.0,
+        "net_before_unproven_margin_rub": -55000.0
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 1800.0,
+        "net_before_unproven_margin_rub": -23200.0
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 1800.0,
+        "net_before_unproven_margin_rub": -98200.0
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0.0,
+        "net_before_unproven_margin_rub": -25000.0
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 0.5,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0.0,
+        "net_before_unproven_margin_rub": -100000.0
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 147600,
+        "net_before_unproven_margin_rub": 122600
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 80,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 147600,
+        "net_before_unproven_margin_rub": 47600
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 90000,
+        "net_before_unproven_margin_rub": 65000
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 100,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 90000,
+        "net_before_unproven_margin_rub": -10000
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 3600,
+        "net_before_unproven_margin_rub": -21400
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 130,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 3600,
+        "net_before_unproven_margin_rub": -96400
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 25000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -25000
+      },
+      {
+        "matched_events": 30,
+        "reserve_available_fraction": 1,
+        "reserve_tariff_percent": 160,
+        "system_cost_rub": 100000,
+        "modeled_avoidable_carrier_expense_rub": 0,
+        "net_before_unproven_margin_rub": -100000
+      }
+    ],
+    "hypothetical_margin_sensitivity": [
+      {
+        "paying_demand_t": 0,
+        "independently_assumed_feasible_by_deadline_t": 8,
+        "additional_paid_t": 0,
+        "unit_contribution_margin_rub": 600,
+        "incremental_contribution_margin_rub": 0,
+        "illustrative_base_pilot_net_with_margin_rub": -55000.0
+      },
+      {
+        "paying_demand_t": 6,
+        "independently_assumed_feasible_by_deadline_t": 0,
+        "additional_paid_t": 0,
+        "unit_contribution_margin_rub": 600,
+        "incremental_contribution_margin_rub": 0,
+        "illustrative_base_pilot_net_with_margin_rub": -55000.0
+      },
+      {
+        "paying_demand_t": 6,
+        "independently_assumed_feasible_by_deadline_t": 8,
+        "additional_paid_t": 6,
+        "unit_contribution_margin_rub": 600,
+        "incremental_contribution_margin_rub": 3600,
+        "illustrative_base_pilot_net_with_margin_rub": -51400.0
+      },
+      {
+        "paying_demand_t": 6,
+        "independently_assumed_feasible_by_deadline_t": 8,
+        "additional_paid_t": 6,
+        "unit_contribution_margin_rub": -200,
+        "incremental_contribution_margin_rub": -1200,
+        "illustrative_base_pilot_net_with_margin_rub": -56200.0
+      }
+    ],
+    "volume_rule": "min(paying demand, independently feasible capacity deliverable by the deadline)",
+    "margin_basis": "paid volume × unit contribution after variable cost",
+    "payment_events_needed": [
+      "acceptance",
+      "invoice",
+      "contractual due date",
+      "payment"
+    ]
+  },
+  "operationally_authorized": false
+}

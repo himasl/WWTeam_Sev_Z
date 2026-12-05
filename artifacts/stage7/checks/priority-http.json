@@ -1,0 +1,327 @@
+{
+  "schema": "zavoz.stage7-verification.v1",
+  "profiles": {
+    "lorp": {
+      "run_id": "7dba7b5f32b74b7585bd628e7514114e",
+      "snapshot_id": "666a3bd73afd935cc1a7cfa8929d8350f0687952c5f834cd033b4da146d303f0",
+      "draft_id": "54b53f23220547149046ec6c74840014",
+      "priority": {
+        "schema": "zavoz.criticality.v1",
+        "policy": "criticality_v1",
+        "status": "ASSUMPTION",
+        "source": "published-in-snapshot stock, base demand and confirmed candidate schedule",
+        "as_of_tick": 3,
+        "budget_rub": 72000,
+        "sunk_rub": 180000,
+        "guard_reference": true,
+        "legal_cargo_category": null,
+        "cargo_category_status": "unconfirmed",
+        "operationally_authorized": false,
+        "sites": {
+          "severny": {
+            "class": "standard",
+            "reasons": [],
+            "stock_t": 21,
+            "demand_t_by_day": [
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "days_of_cover": 5,
+            "cover_reaches_horizon": false,
+            "first_deficit_day": 6,
+            "candidate_arrival_tick": 15,
+            "deficit_before_candidate_t": 0,
+            "capacity_t": 70,
+            "reserve_t": 0,
+            "mandatory_t": 0,
+            "commitment_t": 18,
+            "due_day": 9,
+            "alternatives": [
+              {
+                "route_id": "demo-diesel:early-lower",
+                "arrival_tick_latest": 15,
+                "variable_rub_per_t": 7300,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              },
+              {
+                "route_id": "demo-diesel:late-lower",
+                "arrival_tick_latest": 21,
+                "variable_rub_per_t": 9500,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              },
+              {
+                "route_id": "demo-diesel:regular-lower",
+                "arrival_tick_latest": 18,
+                "variable_rub_per_t": 4000,
+                "activation_rub": 0,
+                "approval": "internal"
+              }
+            ],
+            "first_deficit_date": "2027-07-18"
+          },
+          "ust-kuiga": {
+            "class": "critical",
+            "reasons": [
+              "shortage_before_candidate"
+            ],
+            "stock_t": 20,
+            "demand_t_by_day": [
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5,
+              5
+            ],
+            "days_of_cover": 4,
+            "cover_reaches_horizon": false,
+            "first_deficit_day": 5,
+            "candidate_arrival_tick": 18,
+            "deficit_before_candidate_t": 5,
+            "capacity_t": 70,
+            "reserve_t": 0,
+            "mandatory_t": 0,
+            "commitment_t": 22,
+            "due_day": 9,
+            "alternatives": [
+              {
+                "route_id": "demo-diesel:early-lower/early-upper",
+                "arrival_tick_latest": 18,
+                "variable_rub_per_t": 12000,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              },
+              {
+                "route_id": "demo-diesel:early-lower/late-upper",
+                "arrival_tick_latest": 24,
+                "variable_rub_per_t": 12800,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              },
+              {
+                "route_id": "demo-diesel:late-lower/late-upper",
+                "arrival_tick_latest": 24,
+                "variable_rub_per_t": 15000,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              },
+              {
+                "route_id": "demo-diesel:regular-lower/late-upper",
+                "arrival_tick_latest": 24,
+                "variable_rub_per_t": 9500,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              }
+            ],
+            "first_deficit_date": "2027-07-17"
+          }
+        },
+        "as_of": "2027-07-13T00:00:00+10:00"
+      },
+      "case": "stage7-criticality-v1-72000",
+      "branch": {
+        "weight": 1,
+        "controllable_rub": 70500,
+        "activation_rub": 0,
+        "variable_rub": 70500,
+        "sunk_rub": 180000,
+        "budget_rub": 72000,
+        "unused_rub": 1500,
+        "critical_shortage_t": 18,
+        "total_shortage_t": 32,
+        "receivers": {
+          "severny": {
+            "on_time_t": 1,
+            "delivered_t": 1,
+            "shortage_t": 14,
+            "reserve_gap_t_days": 0,
+            "contract_gap_t": 17,
+            "minimum_stock_t": 0
+          },
+          "ust-kuiga": {
+            "on_time_t": 7,
+            "delivered_t": 7,
+            "shortage_t": 18,
+            "reserve_gap_t_days": 0,
+            "contract_gap_t": 15,
+            "minimum_stock_t": 0
+          }
+        }
+      },
+      "solver": {
+        "status": "optimal",
+        "solver_status": "optimal",
+        "gap": 0.0,
+        "completed_levels": [
+          "critical_worst",
+          "critical_shortage",
+          "worst",
+          "shortage",
+          "targets",
+          "cost",
+          "changes"
+        ],
+        "build_seconds": 0.0006326389993773773,
+        "solve_seconds": 0.03119658499781508
+      },
+      "financial_base_pilot_rub": -166000,
+      "economic_comparison": "planned_reliability_tradeoff",
+      "elapsed_verify_and_approve_s": 1.2217
+    },
+    "demo_river_b": {
+      "run_id": "1a7cef6abc8442498357785b8a9eac67",
+      "snapshot_id": "03f1a7eca5e70bf3817fd96732721b4e5171c1cfdbf02dde764320a0cb6dff02",
+      "draft_id": "babe0d833e8549ca82d9a7b3cc8e77be",
+      "priority": {
+        "schema": "zavoz.criticality.v1",
+        "policy": "criticality_v1",
+        "status": "ASSUMPTION",
+        "source": "published-in-snapshot stock, base demand and confirmed candidate schedule",
+        "as_of_tick": 3,
+        "budget_rub": 4720,
+        "sunk_rub": 0,
+        "guard_reference": true,
+        "legal_cargo_category": null,
+        "cargo_category_status": "unconfirmed",
+        "operationally_authorized": false,
+        "sites": {
+          "b1": {
+            "class": "critical",
+            "reasons": [
+              "first_day_shortage",
+              "shortage_before_candidate"
+            ],
+            "stock_t": 1,
+            "demand_t_by_day": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "days_of_cover": 0,
+            "cover_reaches_horizon": false,
+            "first_deficit_day": 1,
+            "candidate_arrival_tick": 6,
+            "deficit_before_candidate_t": 1,
+            "capacity_t": 18,
+            "reserve_t": 0,
+            "mandatory_t": 0,
+            "commitment_t": 8,
+            "due_day": 6,
+            "alternatives": [
+              {
+                "route_id": "demo-diesel:b-relief",
+                "arrival_tick_latest": 6,
+                "variable_rub_per_t": 1180,
+                "activation_rub": 0,
+                "approval": "requires_consent"
+              }
+            ],
+            "first_deficit_date": "2027-07-03"
+          },
+          "b2": {
+            "class": "standard",
+            "reasons": [],
+            "stock_t": 6,
+            "demand_t_by_day": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "days_of_cover": 3,
+            "cover_reaches_horizon": false,
+            "first_deficit_day": 4,
+            "candidate_arrival_tick": 6,
+            "deficit_before_candidate_t": 0,
+            "capacity_t": 18,
+            "reserve_t": 0,
+            "mandatory_t": 0,
+            "commitment_t": 6,
+            "due_day": 6,
+            "alternatives": [
+              {
+                "route_id": "demo-diesel:b-feeder",
+                "arrival_tick_latest": 6,
+                "variable_rub_per_t": 630,
+                "activation_rub": 0,
+                "approval": "internal"
+              }
+            ],
+            "first_deficit_date": "2027-07-06"
+          }
+        },
+        "as_of": "2027-07-03T00:00:00+08:00"
+      },
+      "case": "stage7-criticality-v1-4720",
+      "branch": {
+        "weight": 1.0,
+        "controllable_rub": 4720,
+        "activation_rub": 0,
+        "variable_rub": 4720,
+        "sunk_rub": 0,
+        "budget_rub": 4720,
+        "unused_rub": 0,
+        "critical_shortage_t": 7,
+        "total_shortage_t": 13,
+        "receivers": {
+          "b1": {
+            "on_time_t": 4,
+            "delivered_t": 4,
+            "shortage_t": 7,
+            "reserve_gap_t_days": 0,
+            "contract_gap_t": 4,
+            "minimum_stock_t": 0
+          },
+          "b2": {
+            "on_time_t": 0,
+            "delivered_t": 0,
+            "shortage_t": 6,
+            "reserve_gap_t_days": 0,
+            "contract_gap_t": 6,
+            "minimum_stock_t": 0
+          }
+        }
+      },
+      "solver": {
+        "status": "optimal",
+        "solver_status": "optimal",
+        "gap": 0.0,
+        "completed_levels": [
+          "critical_worst",
+          "critical_shortage",
+          "worst",
+          "shortage",
+          "targets",
+          "cost",
+          "changes"
+        ],
+        "build_seconds": 0.00043335100053809583,
+        "solve_seconds": 0.015171710998401977
+      },
+      "financial_base_pilot_rub": -1500,
+      "economic_comparison": "planned_reliability_tradeoff",
+      "elapsed_verify_and_approve_s": 1.2349
+    }
+  },
+  "isolation": "passed",
+  "legacy_openapi_unchanged": true,
+  "operations": 48,
+  "sqlite_integrity": "ok"
+}

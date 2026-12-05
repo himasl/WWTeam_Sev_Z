@@ -1,0 +1,23 @@
+{
+  "schema": "zavoz.priority-fixtures.v1",
+  "provenance": "SYNTHETIC",
+  "rationale": "One residual diesel lot. Scenario inflows and tariffs are inherited from each carrier's early demonstration. Opening stock and residual lot quantity create competing needs. Legal cargo category is not confirmed.",
+  "profiles": {
+    "lorp": {
+      "corridor_id": "yana",
+      "critical_receiver": "ust-kuiga",
+      "critical_stock_t": 20,
+      "lot_t": 12,
+      "budget_rub": [0,4000,9499,9500,11999,12000,36000,72000,108000,144000,180000],
+      "recommended_demo_budget_rub": 72000
+    },
+    "demo_river_b": {
+      "corridor_id": "fictional-river-b",
+      "critical_receiver": "b1",
+      "critical_stock_t": 1,
+      "lot_t": 8,
+      "budget_rub": [0,630,1179,1180,2360,4720,7080,9440,11800],
+      "recommended_demo_budget_rub": 4720
+    }
+  }
+}

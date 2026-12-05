@@ -1,0 +1,10 @@
+{
+  "browser": "Chromium",
+  "viewport": [
+    1440,
+    900
+  ],
+  "loginThroughMapMs": 1723,
+  "enqueueThroughVerifiedKpisMs": 2028,
+  "browserPageErrors": 0
+}

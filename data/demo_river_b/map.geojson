@@ -1,0 +1,144 @@
+{
+  "type": "FeatureCollection",
+  "provenance": "SYNTHETIC",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "b-hub",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0,
+          0
+        ]
+      },
+      "properties": {
+        "kind": "node",
+        "label": "Макет · Узел Б",
+        "transfer_ticks": null,
+        "storage_t": 24,
+        "provenance": {
+          "node": {
+            "source": "synthetic-b",
+            "status": "SYNTHETIC",
+            "observed": "2027-07-02"
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "b1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.2,
+          0.08
+        ]
+      },
+      "properties": {
+        "kind": "node",
+        "label": "Макет · Пункт Б1",
+        "transfer_ticks": null,
+        "storage_t": 18,
+        "provenance": {
+          "node": {
+            "source": "synthetic-b",
+            "status": "SYNTHETIC",
+            "observed": "2027-07-02"
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "b2",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.15,
+          0.12
+        ]
+      },
+      "properties": {
+        "kind": "node",
+        "label": "Макет · Пункт Б2",
+        "transfer_ticks": null,
+        "storage_t": 18,
+        "provenance": {
+          "node": {
+            "source": "synthetic-b",
+            "status": "SYNTHETIC",
+            "observed": "2027-07-02"
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "reach-b1",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            0,
+            0
+          ],
+          [
+            0.2,
+            0.08
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "edge",
+        "from": "b-hub",
+        "to": "b1",
+        "geometry_kind": "schematic",
+        "physical": "synthetic",
+        "mode": "river",
+        "length_km": 21,
+        "provenance": {
+          "edge": {
+            "source": "synthetic-b",
+            "status": "SYNTHETIC",
+            "observed": "2027-07-02"
+          }
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "reach-b2",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            0,
+            0
+          ],
+          [
+            -0.15,
+            0.12
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "edge",
+        "from": "b-hub",
+        "to": "b2",
+        "geometry_kind": "schematic",
+        "physical": "synthetic",
+        "mode": "river",
+        "length_km": 28,
+        "provenance": {
+          "edge": {
+            "source": "synthetic-b",
+            "status": "SYNTHETIC",
+            "observed": "2027-07-02"
+          }
+        }
+      }
+    }
+  ]
+}

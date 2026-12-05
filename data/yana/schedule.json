@@ -1,0 +1,227 @@
+{
+  "schema": "zavoz.corridor.v1",
+  "version": "yana-demo-1",
+  "anchor": "2027-07-12T00:00:00+10:00",
+  "days": 9,
+  "units": "t,RUB,cm,km,event_tick",
+  "cargo": "diesel",
+  "priority_category": 1,
+  "priority_provenance": {"source":"fixture-v1","status":"ASSUMPTION","observed":"2026-12-04"},
+  "resources_t": {
+    "advance-tonnes": 18
+  },
+  "horizon_budget_rub": 600000,
+  "lot": {
+    "id": "demo-diesel",
+    "node": "nizhneyansk",
+    "ready": "2027-07-15T00:00:00+10:00",
+    "tonnes": 40,
+    "sunk_rub": 180000,
+    "completed": [
+      "demo-upstream-executed"
+    ],
+    "provenance": {
+      "source": "fixture-v1",
+      "status": "SYNTHETIC",
+      "observed": "2026-12-04"
+    },
+    "published_at": "2026-12-04T00:00:00+10:00"
+  },
+  "slots": [
+    {
+      "id": "regular-lower",
+      "edge": "lower-yana",
+      "book_by": "2027-07-16T00:00:00+10:00",
+      "depart": "2027-07-16T12:00:00+10:00",
+      "arrive": "2027-07-18T00:00:00+10:00",
+      "capacity_t": 40,
+      "tariff_rub_per_t": 4000,
+      "vehicle": "demo-main",
+      "cargo": [
+        "diesel"
+      ],
+      "draft_cm": 160,
+      "limit_cm": 170,
+      "primary": true,
+      "status": "confirmed",
+      "approval": "internal",
+      "season_start": "2027-07-01",
+      "season_end": "2027-08-31",
+      "provenance": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "resource": null,
+      "published_at": "2026-12-04T00:00:00+10:00"
+    },
+    {
+      "id": "regular-upper",
+      "edge": "upper-yana",
+      "book_by": "2027-07-16T00:00:00+10:00",
+      "depart": "2027-07-18T12:00:00+10:00",
+      "arrive": "2027-07-19T00:00:00+10:00",
+      "capacity_t": 22,
+      "tariff_rub_per_t": 2000,
+      "vehicle": "demo-main",
+      "cargo": [
+        "diesel"
+      ],
+      "draft_cm": 160,
+      "limit_cm": 170,
+      "primary": true,
+      "status": "confirmed",
+      "approval": "internal",
+      "season_start": "2027-07-01",
+      "season_end": "2027-08-31",
+      "provenance": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "resource": null,
+      "published_at": "2026-12-04T00:00:00+10:00"
+    },
+    {
+      "id": "early-lower",
+      "edge": "lower-yana",
+      "book_by": "2027-07-14T00:00:00+10:00",
+      "depart": "2027-07-15T23:59:00+10:00",
+      "arrive": "2027-07-17T00:00:00+10:00",
+      "capacity_t": 18,
+      "tariff_rub_per_t": 7300,
+      "vehicle": "demo-reserve",
+      "cargo": [
+        "diesel"
+      ],
+      "draft_cm": 100,
+      "limit_cm": 170,
+      "primary": false,
+      "status": "confirmed",
+      "approval": "requires_consent",
+      "season_start": "2027-07-01",
+      "season_end": "2027-08-31",
+      "provenance": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "resource": "advance-tonnes",
+      "published_at": "2026-12-04T00:00:00+10:00"
+    },
+    {
+      "id": "early-upper",
+      "edge": "upper-yana",
+      "book_by": "2027-07-14T00:00:00+10:00",
+      "depart": "2027-07-17T12:00:00+10:00",
+      "arrive": "2027-07-18T00:00:00+10:00",
+      "capacity_t": 18,
+      "tariff_rub_per_t": 4700,
+      "vehicle": "demo-reserve",
+      "cargo": [
+        "diesel"
+      ],
+      "draft_cm": 100,
+      "limit_cm": 170,
+      "primary": false,
+      "status": "confirmed",
+      "approval": "requires_consent",
+      "season_start": "2027-07-01",
+      "season_end": "2027-08-31",
+      "provenance": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "resource": "advance-tonnes",
+      "published_at": "2026-12-04T00:00:00+10:00"
+    },
+    {
+      "id": "late-lower",
+      "edge": "lower-yana",
+      "book_by": "2027-07-16T00:00:00+10:00",
+      "depart": "2027-07-18T00:00:00+10:00",
+      "arrive": "2027-07-19T00:00:00+10:00",
+      "capacity_t": 8,
+      "tariff_rub_per_t": 9500,
+      "vehicle": "demo-late",
+      "cargo": [
+        "diesel"
+      ],
+      "draft_cm": 100,
+      "limit_cm": 170,
+      "primary": false,
+      "status": "confirmed",
+      "approval": "requires_consent",
+      "season_start": "2027-07-01",
+      "season_end": "2027-08-31",
+      "provenance": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "resource": null,
+      "published_at": "2026-12-04T00:00:00+10:00"
+    },
+    {
+      "id": "late-upper",
+      "edge": "upper-yana",
+      "book_by": "2027-07-16T00:00:00+10:00",
+      "depart": "2027-07-19T12:00:00+10:00",
+      "arrive": "2027-07-20T00:00:00+10:00",
+      "capacity_t": 8,
+      "tariff_rub_per_t": 5500,
+      "vehicle": "demo-late",
+      "cargo": [
+        "diesel"
+      ],
+      "draft_cm": 100,
+      "limit_cm": 170,
+      "primary": false,
+      "status": "confirmed",
+      "approval": "requires_consent",
+      "season_start": "2027-07-01",
+      "season_end": "2027-08-31",
+      "provenance": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "resource": null,
+      "published_at": "2026-12-04T00:00:00+10:00"
+    },
+    {
+      "id": "unconfirmed-upper",
+      "edge": "upper-yana",
+      "book_by": "2027-07-15T00:00:00+10:00",
+      "depart": "2027-07-18T12:00:00+10:00",
+      "arrive": "2027-07-19T00:00:00+10:00",
+      "capacity_t": 50,
+      "tariff_rub_per_t": 1,
+      "vehicle": "demo-unknown",
+      "cargo": [
+        "diesel"
+      ],
+      "draft_cm": 100,
+      "limit_cm": 170,
+      "primary": false,
+      "status": "unknown",
+      "approval": "requires_consent",
+      "season_start": "2027-07-01",
+      "season_end": "2027-08-31",
+      "provenance": {
+        "source": "fixture-v1",
+        "status": "SYNTHETIC",
+        "observed": "2026-12-04"
+      },
+      "resource": null,
+      "published_at": "2026-12-04T00:00:00+10:00"
+    }
+  ],
+  "assumed_speed_ceiling_kmh": 18,
+  "speed_ceiling_provenance": {
+    "source": "fixture-v1",
+    "status": "ASSUMPTION",
+    "observed": "2026-12-04"
+  }
+}

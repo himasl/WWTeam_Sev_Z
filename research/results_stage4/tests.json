@@ -1,0 +1,29 @@
+{
+  "command": "python -m pytest -q -ra --junitxml=<path>",
+  "baseline": {
+    "tests": 83,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": 83,
+    "elapsed_seconds": 7.055,
+    "hypothesis_cases": [
+      "test_no_path_can_skip_transfer_dwell",
+      "test_milp_agrees_with_exhaustive_simulation_and_capacity_expansion"
+    ]
+  },
+  "final": {
+    "tests": 91,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": 91,
+    "elapsed_seconds": 8.006,
+    "hypothesis_cases": [
+      "test_no_path_can_skip_transfer_dwell",
+      "test_milp_agrees_with_exhaustive_simulation_and_capacity_expansion"
+    ]
+  },
+  "pip_check": "No broken requirements found.",
+  "warning": "Starlette TestClient uses a deprecated AnyIO BlockingPortal alias."
+}
