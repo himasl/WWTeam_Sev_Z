@@ -144,12 +144,13 @@ def water_backtest(gauge, *, depth=False, weather=None):
     return result
 
 
-def water_trajectory(gauge, issue, horizon, *, depth=False, weather=None):
+def water_trajectory(gauge, issue, horizon, *, depth=False, weather=None, train_before=VALIDATION):
     if type(horizon) is not int or horizon not in HORIZONS or not START <= issue <= END:
         raise InvalidInput("stage 9 requires a cut in 2024–2026 and horizon 1–3")
     points = []
     for h in range(1, horizon + 1):
-        models = _water_models(gauge, h, weather) if gauge is not None and issue >= VALIDATION else (None, None)
+        models = (_water_models(gauge, h, weather, train_before=train_before)
+                  if gauge is not None and issue >= train_before else (None, None))
         found = _water_predictions(gauge, issue, h, models, depth=depth, weather=weather) if gauge is not None else {}
         points.append({"horizon_days": h, "target_date": (issue + h * DAY).isoformat(),
                        "models": {model: {"status": "available", "point_cm": found[model]}

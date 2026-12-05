@@ -85,3 +85,26 @@ def gauge_series(dataset, station):
     return GaugeSeries([Level(station, date.fromisoformat(row["observation_date"]),
                               date.fromisoformat(row["published_date"]), row["value"], "cm", row["source_url"])
                         for row in rows])
+
+
+def depth_observations(path, spot_depths):
+    """Published exact depth values for each reach, separate from gauge levels."""
+    observations = {(row["reach"], row["observed_date"], row["published_date"]): row
+                    for row in spot_depths}
+    if path.is_file():
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if row["depth_relation"] != "=":
+                    continue
+                source = row["source_pdf_url"]
+                observed, published = _source_date(row["bulletin_date"], row["published_date"], source)
+                depth = int(row["depth_cm"])
+                if START <= observed <= published <= END and depth >= 0:
+                    key = row["reach"], str(observed), str(published)
+                    previous = observations.get(key)
+                    if previous is None or depth <= previous["depth_cm"]:
+                        observations[key] = {"reach": row["reach"], "observed_date": str(observed),
+                                             "published_date": str(published), "depth_cm": depth,
+                                             "crossing": row["sounding_location"], "source_pdf_url": source,
+                                             "provenance": "OBSERVED_PUBLIC"}
+    return sorted(observations.values(), key=lambda row: (row["observed_date"], row["published_date"]))

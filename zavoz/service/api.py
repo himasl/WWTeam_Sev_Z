@@ -401,7 +401,7 @@ def create_app(*, db_path=None, data_dir=None, tokens=None, workers=1, queue_cap
             source_id: Annotated[str, Query(pattern=LOCAL_ID)],
             target: Annotated[str, Query(pattern=LOCAL_ID)],
             vertical_datum: Annotated[str, Query(pattern=LOCAL_ID)],
-            horizon_days: Annotated[int, Query(ge=1, le=7)],
+            horizon_days: Annotated[int, Query(ge=1, le=3)] = 3,
             unit: Annotated[str, Query(pattern=LOCAL_ID)] = "cm",
             as_of: date | None = None,
             model_id: Annotated[str | None, Query(pattern=LOCAL_ID)] = None,

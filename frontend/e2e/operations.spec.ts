@@ -153,15 +153,36 @@ test('этап 9: прогноз Яны, модельный план и экон
   await page.setViewportSize({width:390,height:844});
   await page.getByRole('button',{name:'Меню разделов'}).click();
   await nav(page,'Прогнозы').click();
+  const forecastHorizon=page.getByLabel('Горизонт',{exact:true});
+  await expect(forecastHorizon).toHaveValue('3');
+  expect(await forecastHorizon.locator('option').evaluateAll(options=>options.map(option=>(option as HTMLOptionElement).value))).toEqual(['1','2','3']);
+  const forecastSelection=page.waitForResponse(response=>
+    new URL(response.url()).pathname.endsWith('/forecast-selection')
+      && new URL(response.url()).searchParams.get('horizon_days')==='2');
+  await forecastHorizon.selectOption('2');
+  expect((await forecastSelection).status()).toBe(200);
   const archive=page.getByRole('region',{name:'Публичный архив Яны'});
-  await archive.getByLabel('Горизонт архива').selectOption('2');
+  const archiveHorizon=archive.getByLabel('Горизонт архива');
+  await expect(archiveHorizon).toHaveValue('3');
+  expect(await archiveHorizon.locator('option').evaluateAll(options=>options.map(option=>(option as HTMLOptionElement).value))).toEqual(['1','2','3']);
+  await archiveHorizon.selectOption('2');
   await archive.getByLabel('Модель архива').selectOption('local_drift');
   const trajectory=archive.getByRole('table',{name:'Прогноз по суткам'});
   await expect(trajectory.getByRole('row')).toHaveCount(3);
   await expect(trajectory).toContainText('434');
+  for(const model of ['ridge_ar','hist_gradient_boosting']){
+    await archive.getByLabel('Модель архива').selectOption(model);
+    await expect(trajectory.getByText('Архивный расчёт')).toHaveCount(2);
+  }
   await archive.getByLabel('Показатель архива').selectOption('depth');
-  await expect(archive.getByText('К этой дате нет опубликованных промеров в архиве.')).toHaveCount(0);
+  await expect(archive.getByLabel('Модель архива')).toHaveValue('persistence');
+  await expect(archive.getByRole('table',{name:'Прогноз глубины по суткам'})).toContainText('160');
   await expect(archive.getByRole('table',{name:'Промеры глубины'})).toContainText('160');
+  await archive.getByLabel('Дата архива').fill('2026-09-25');
+  await archive.getByLabel('Модель архива').selectOption('ridge_ar');
+  await expect(archive.getByRole('table',{name:'Прогноз глубины по суткам'}).getByText('Архивный расчёт')).toHaveCount(2);
+  await archive.getByLabel('Модель архива').selectOption('hist_gradient_boosting');
+  await expect(archive.getByText(/на этот срез не хватает промеров/)).toBeVisible();
   await archive.getByLabel('Показатель архива').selectOption('ice');
   await expect(archive.getByText(/Прогноз льда недоступен/)).toBeVisible();
   expect(await page.locator('body').evaluate(body=>body.scrollWidth)).toBe(390);

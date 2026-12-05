@@ -7,7 +7,7 @@ name = "zavoz-kernel"
 version = "0.2.0"
 description = "Offline scenario supply planning and independent execution simulator"
 requires-python = ">=3.11,<3.14"
-dependencies = ["numpy==2.2.6", "scipy==1.15.3"]
+dependencies = ["numpy==2.2.6", "scipy==1.15.3", "scikit-learn==1.9.1"]
 
 [project.optional-dependencies]
 validation = ["pytest==8.4.2", "hypothesis==6.140.2", "matplotlib==3.10.6"]

@@ -14,6 +14,7 @@ from zavoz.forecast_stage9 import (
     DailyIce, DailyWeather, ICE_MODELS, WeatherHistory, ice_backtest, ice_trajectory, water_backtest, water_trajectory,
 )
 from zavoz.stage9_data import catalogue
+from zavoz.stage9_products import archived_trajectory
 from zavoz.stage9_transport import ForecastPoint, RoadEnvelope, RoadWindow, tighten
 
 YANA = Path("data/yana")
@@ -51,6 +52,38 @@ def test_late_revision_and_future_outcome_are_invisible_to_trajectory():
                                   Level(STATION, CUT + DAY, CUT + DAY, 1400, "cm", "future")])
     assert water_trajectory(changed, CUT, 3) == original
     assert [row["models"]["local_drift"]["point_cm"] for row in original] == [443.5, 434, 424.5]
+
+
+@pytest.mark.parametrize("station", ["yana-ust-kuyga", "yana-nizhneyansk"])
+def test_archive_water_learned_models_use_past_season_data(station):
+    pytest.importorskip("sklearn", exc_type=ImportError)
+    for cut, status in ((date(2026, 7, 31), "unavailable"), (CUT, "available")):
+        report = archived_trajectory(YANA, station, cut, 3)
+        for model in ("ridge_ar", "hist_gradient_boosting"):
+            points = [row for row in report["points"] if row["model_version"].startswith(model + ".")]
+            assert [row["horizon_days"] for row in points] == [1, 2, 3]
+            assert all(row["status"] == status for row in points)
+            assert all((row["water_level_cm"] is not None) == (status == "available") for row in points)
+
+
+def test_archive_depth_forecasts_use_only_published_soundings():
+    cut = date(2026, 9, 25)
+    report = archived_trajectory(YANA, "yana-ust-kuyga", cut, 3)
+    assert len(report["spot_depths"]) == 11
+    assert max(row["published_date"] for row in report["spot_depths"]) == str(cut)
+    values = {}
+    for row in report["depth_points"]:
+        model = row["model_version"].split(".")[0]
+        values.setdefault(model, []).append(row["fairway_depth_cm"])
+        assert row["water_level_cm"] is None
+    assert values["persistence"] == [105, 105, 105]
+    assert values["local_drift"] == [80, 55, 30]
+    assert all(depth is not None for depth in values["ridge_ar"])
+    assert values["hist_gradient_boosting"] == [None, None, None]
+    assert report["operationally_authorized"] is False
+    before = archived_trajectory(YANA, "yana-ust-kuyga", date(2026, 9, 14), 3)
+    assert before["depth_status"] == "unavailable"
+    assert all(row["fairway_depth_cm"] is None for row in before["depth_points"])
 
 
 @pytest.mark.parametrize("changes", [

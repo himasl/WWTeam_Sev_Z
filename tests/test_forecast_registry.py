@@ -51,9 +51,12 @@ def test_exact_scope_required_and_unavailable_does_not_inherit_other_forecasts(t
     assert valid["provenance"] == "SYNTHETIC"
     assert valid["valid_time"] == day(11).isoformat()
     assert registry.forecast(KEY, day(10), "local_drift")["point"] != valid["point"]
+    two_day = registry.forecast(replace(KEY, horizon_days=2), day(10))
+    assert two_day["status"] == "available"
+    assert two_day["valid_time"] == day(12).isoformat()
     for change in (
         {"source_id": "unregistered-source"}, {"station_id": "another-river"},
-        {"target": "channel_depth"}, {"unit": "m"}, {"vertical_datum": "other-zero"}, {"horizon_days": 2},
+        {"target": "channel_depth"}, {"unit": "m"}, {"vertical_datum": "other-zero"}, {"horizon_days": 4},
     ):
         query = registry.forecast(replace(KEY, **change), day(10), "ridge_ar")
         assert query["status"] == "unavailable"

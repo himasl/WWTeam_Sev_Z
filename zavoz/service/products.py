@@ -6,12 +6,11 @@ from ..corridor import timestamp
 from ..domain import InvalidInput
 from ..forecast_registry import ForecastKey, ForecastRegistry
 from ..forecast_stage5 import level_products
-from ..navigation_forecast import HORIZONS as LEGACY_HORIZONS
 from ..stage7_cases import PREFIX as PRIORITY_PREFIX
 from .profiles import contained
 from .store import Missing
 
-HORIZONS = (1, 3, 5, 7)
+HORIZONS = (1, 2, 3)
 
 
 class ProfileProducts:
@@ -58,7 +57,7 @@ class ProfileProducts:
         output = ForecastRegistry().forecast(key, cut)
         series = self.legacy.series.get(station.label)
         if (series is None or key.target != "water_level" or key.unit != station.unit
-                or key.vertical_datum != station.vertical_datum or key.horizon_days not in LEGACY_HORIZONS):
+                or key.vertical_datum != station.vertical_datum or key.horizon_days not in HORIZONS):
             return output
         candidates = level_products(series, self.legacy.models.get(station.label, {}), cut, key.horizon_days)
         baseline = next(row for row in candidates if row["model_id"] == "persistence")

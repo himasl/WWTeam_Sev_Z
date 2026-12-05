@@ -409,6 +409,9 @@ def test_stage91_prepares_immutable_forecast_driven_snapshot_and_runs_pipeline(c
     preview = client.post(route, headers=auth("dispatcher"), json=body)
     assert preview.status_code == 201, preview.text
     preview = preview.json()
+    forecast = client.get("/api/v1/forecasts/" + preview["forecast_id"], headers=auth("analyst"))
+    assert forecast.status_code == 200, forecast.text
+    assert forecast.json()["forecast"]["schema"] == "zavoz.stage91.depth-stress.v1"
     assert preview["original_plan"]["delivered_t"] == 10
     assert preview["snapshot_id"] != key
     assert preview["constraint_mode"] == "dated_slots"

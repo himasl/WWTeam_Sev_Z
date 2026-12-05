@@ -22,7 +22,7 @@ type ChartPoint = {
   spread: [number, number] | null
 }
 
-const HORIZONS = [1, 3, 5, 7] as const
+const HORIZONS = [1, 2, 3] as const
 const STAGE9_HORIZONS = [1, 2, 3] as const
 const MODELS: Record<string, string> = {
   persistence: 'Сохранение уровня',
@@ -605,24 +605,32 @@ function Stage9Archive() {
   const [station, setStation] = useState('yana-ust-kuyga')
   const [cut, setCut] = useState('2026-09-22')
   const [horizon, setHorizon] = useState(3)
-  const [model, setModel] = useState('persistence')
+  const [waterModel, setWaterModel] = useState('persistence')
+  const [depthModel, setDepthModel] = useState('persistence')
   const [metric, setMetric] = useState('water')
+  const model = metric === 'depth' ? depthModel : waterModel
+  const setModel = metric === 'depth' ? setDepthModel : setWaterModel
   const params = new URLSearchParams({station_id: station, horizon_days: String(horizon)})
   if (cut) params.set('as_of', cut)
   const query = useApiQuery<Data>('/stage9/trajectory?' + params)
   const data = object(query.data)
   const points = entries(data.points).filter(row => text(row.model_version).startsWith(model + '.'))
   const cutDate = text(data.as_of)
+  const learnedFrom = text(data.learned_models_from)
+  const learned = model === 'ridge_ar' || model === 'hist_gradient_boosting'
   const observed = new Map(entries(data.observations).map(row => [row.day, numeric(row.level_cm)]))
   const predicted = new Map(points.map(row => [row.target_date, numeric(row.water_level_cm)]))
   const depthRows = entries(data.spot_depths)
   const depths = new Map(depthRows.map(row => [text(row.observed_date), numeric(row.depth_cm)]))
-  const depthChart = [...depths].sort(([left], [right]) => left.localeCompare(right))
-    .map(([day, measured]) => ({day, measured, forecast: null, spread: null}))
+  const depthPoints = entries(data.depth_points).filter(row => text(row.model_version).startsWith(model + '.'))
+  const depthForecast = new Map(depthPoints.map(row => [row.target_date, numeric(row.fairway_depth_cm)]))
   const iceRows = entries(data.ice_events)
   const rows = cutDate ? daysBetween(priorDate(cutDate, 13), priorDate(cutDate, -horizon)).map(day => ({
     day, measured: observed.get(day) ?? null, forecast: predicted.get(day) ?? null, spread: null,
   })) : []
+  const depthChart = rows.map(({day}) => ({
+    day, measured: depths.get(day) ?? null, forecast: depthForecast.get(day) ?? null, spread: null,
+  }))
 
   return <section className="panel" aria-label="Публичный архив Яны">
     <div className="geo-panel-heading"><div>
@@ -643,7 +651,7 @@ function Stage9Archive() {
         <option value="water">Уровень воды</option><option value="depth">Глубина судового хода</option>
         <option value="ice">Ледовая обстановка</option>
       </select></label>
-      {metric === 'water' && <label className="field">Модель архива<select value={model} onChange={e => setModel(e.target.value)}>
+      {metric !== 'ice' && <label className="field">Модель архива<select value={model} onChange={e => setModel(e.target.value)}>
         {['persistence','local_drift','ridge_ar','hist_gradient_boosting'].map(id =>
           <option key={id} value={id}>{modelName(id)}</option>)}
       </select></label>}
@@ -661,20 +669,32 @@ function Stage9Archive() {
               </tr>)}</tbody>
             </table>
           </div>
-          <p className="hydro-note">Оценка по архиву 2026 года. Независимая точность не подтверждена.</p>
+          <p className="hydro-note">{learned && learnedFrom && <>
+            Обучение по выпускам РЕЧ‑22 до {formatDate(learnedFrom)}. Доступно для срезов с этой даты при наличии наблюдений.{' '}
+          </>}Оценка по архиву 2026 года. Независимая точность не подтверждена.</p>
         </>}
         {metric === 'depth' && <>
-          <p className="hydro-note">Прогноз глубины недоступен. Ниже промеры отдельных перекатов.</p>
-          {depthChart.length > 0 && <ForecastChart rows={depthChart}
-            caption="Промеры одного переката, см" observationsAsPoints />}
-          <div className="hydro-table"><table aria-label="Промеры глубины">
+          <p className="hydro-note">Участок {text(data.depth_reach)}. Источник глубины — промеры РЕЧ‑22.</p>
+          {depthChart.some(row => row.measured !== null || row.forecast !== null) &&
+            <ForecastChart rows={depthChart} cut={cutDate} caption="Глубина судового хода, см" />}
+          {depthPoints.some(point => point.status === 'available')
+            ? <div className="hydro-table"><table aria-label="Прогноз глубины по суткам">
+              <thead><tr><th>Дата</th><th>Глубина</th><th>Статус</th></tr></thead>
+              <tbody>{depthPoints.map(point => <tr key={text(point.target_date)}>
+                <td>{formatDate(point.target_date)}</td><td>{formatNumber(point.fairway_depth_cm, 'см')}</td>
+                <td>{point.status === 'available' ? 'Архивный расчёт' : 'Недостаточно данных'}</td>
+              </tr>)}</tbody>
+            </table></div>
+            : <p className="hydro-note">{data.depth_status === 'unavailable'
+              ? 'Выберите дату с промером для прогноза глубины.'
+              : `Для модели «${modelName(model)}» на этот срез не хватает промеров.`}</p>}
+          {depthRows.length > 0 ? <div className="hydro-table"><table aria-label="Промеры глубины">
             <thead><tr><th>Дата</th><th>Перекат</th><th>Глубина</th></tr></thead>
-            <tbody>{depthRows.map(row => <tr key={text(row.observed_date) + text(row.crossing)}>
+            <tbody>{depthRows.map(row => <tr key={text(row.observed_date) + text(row.published_date) + text(row.crossing)}>
               <td><Source link={row.source_pdf_url}>{formatDate(row.observed_date)}</Source></td>
               <td>{text(row.crossing)}</td><td>{formatNumber(row.depth_cm, 'см')}</td>
             </tr>)}</tbody>
-          </table></div>
-          {!depthRows.length && <p className="hydro-note">К этой дате нет опубликованных промеров в архиве.</p>}
+          </table></div> : <p className="hydro-note">К этой дате нет опубликованных промеров в архиве.</p>}
         </>}
         {metric === 'ice' && <>
           <p className="hydro-note">Прогноз льда недоступен. Доступные события приведены по датам публикации.</p>
@@ -782,7 +802,7 @@ export function Forecasts({ compact = false }: { compact?: boolean }) {
   const [cutInput, setCutInput] = useState('')
   const [stationChoice, setStationChoice] = useState('')
   const [sourceChoice, setSourceChoice] = useState('')
-  const [horizon, setHorizon] = useState<number>(1)
+  const [horizon, setHorizon] = useState<number>(3)
   const [modelChoice, setModelChoice] = useState('persistence')
 
   const stationQuery = useApiQuery<Schema['StationList']>('/stations')

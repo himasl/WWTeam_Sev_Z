@@ -17,6 +17,7 @@ from .forecast_stage5 import (
     comparison, fingerprint, fit_ridge, predict,
 )
 
+SELECTABLE_HORIZONS = (1, 2, 3)
 OBSERVATIONS_SCHEMA = "zavoz.gauge-observations.v1"
 MODEL_SCHEMA = "zavoz.portable-hydro-model.v1"
 FORECAST_SCHEMA = "zavoz.portable-forecast.v1"
@@ -309,11 +310,11 @@ class ForecastRegistry:
     def catalog(self, as_of: date, *, keys=None) -> list[dict]:
         if keys is None:
             keys = (ForecastKey(TARGET, *key, horizon) for key in sorted(self._series)
-                    for horizon in HORIZONS)
+                    for horizon in SELECTABLE_HORIZONS)
         entries = []
         for key in keys:
             series = self._series.get(key.series_key)
-            if series is None or key.target != TARGET or key.horizon_days not in HORIZONS:
+            if series is None or key.target != TARGET or key.horizon_days not in SELECTABLE_HORIZONS:
                 continue
             entries.append(asdict(key) | {
                 "model_id": BASELINE, "model_version": VERSION, "status": "baseline",
@@ -342,7 +343,7 @@ class ForecastRegistry:
             "reason": None, "limitations": list(LIMITATIONS), "authorizes_navigation": False,
         }
         if (key.target != TARGET or key.unit != UNIT or type(key.horizon_days) is not int
-                or key.horizon_days not in HORIZONS):
+                or key.horizon_days not in SELECTABLE_HORIZONS):
             return output | {"reason": "unsupported_target_unit_or_horizon"}
         if date.max - as_of < key.horizon_days * DAY:
             raise InvalidInput("forecast valid date is outside the calendar")
