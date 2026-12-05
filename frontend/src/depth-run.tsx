@@ -15,6 +15,7 @@ type Job = {id:string;status:string;error?:string|null};
 const reasons: Record<string,string> = {
   prior_closure_or_incompatibility:'Исходное закрытие или несовместимость',
   unknown_depth_or_ice_for_transit:'Нет глубины или подтверждённого состояния льда',
+  no_data_beyond_forecast_horizon:'Нет данных за горизонтом прогноза',
   ice_outside_vessel_envelope:'Лёд вне допуска судна',
   prior_draft_gate:'Исходный допуск осадки неизвестен',
   depth_envelope:'Глубина и запас под килем',

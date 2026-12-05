@@ -8,6 +8,7 @@ const text = (value: unknown) => typeof value === 'string' ? value : '';
 const modes: Record<string, string> = { river:'Река', road:'Автомобиль', 'winter-road':'Автозимник', transfer:'Перевалка' };
 const reasons: Record<string, string> = {
   unknown_depth_or_ice_for_transit:'Нет данных о глубине или льде на время рейса',
+  no_data_beyond_forecast_horizon:'Нет данных за горизонтом прогноза',
   prior_closure_or_incompatibility:'Исходное закрытие или ограничение совместимости',
   road_gross_weight:'Учтена полная масса автомобиля',
   road_approval_unconfirmed:'Нет подтверждённого окна проезда',

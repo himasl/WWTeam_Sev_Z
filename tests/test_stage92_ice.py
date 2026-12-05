@@ -75,7 +75,7 @@ def test_pipeline(api):
         kpis=api.get(path+"/kpis",headers=auth()).json()["items"]["milp"]["expected"]
         assert (kpis["delivered_t"]["value"],kpis["transport_cost_rub"]["value"])==(amount,cost)
         assert api.get(path+"/alternatives/milp/verification",headers=auth()).json()["independent"]["physically_feasible"]
-    one=prepare(horizon_days=1)
+    one=prepare(horizon_days=1,static_scenario=True)
     assert gate(one,"river")["capacity_t"]==10
     run(one,10,24000)
     three=prepare()
@@ -96,3 +96,17 @@ def test_pipeline(api):
         {"station":"nizhneyansk","date":str(CUT+DAY),"air_temperature_c":0}]}).status_code==422
     assert api.post(route,headers=auth(),json=body|{"ice_readings":[body["ice_readings"][0]]*2}).status_code==422
     assert api.get("/api/v1/corridor/early",headers=auth()).json()["snapshot_id"]==key
+
+
+def test_calendar_mode_closes_ice_scenario_slot_beyond_forecast_horizon(api):
+    key=api.get("/api/v1/corridor/early",headers=auth()).json()["snapshot_id"]
+    body={"base_snapshot_id":key,"network":"multimodal","cut":str(CUT),"horizon_days":1,
+          "model":"persistence","ice":"temperature_scenario","clearance_cm":10,
+          "readings":[{"station":station,"date":str(CUT-i*DAY),"depth_cm":180}
+                      for station in ("severny","ust-kuiga") for i in range(3)],
+          "ice_readings":[r.model_dump(mode="json") for s in ("severny","ust-kuiga") for r in readings(s)]}
+    response=api.post("/api/v1/stage91/prepare",headers=auth(),json=body)
+    assert response.status_code==201,response.text
+    river=next(row for row in response.json()["restrictions"] if row["leg"]=="river")
+    assert river["capacity_t"]==0
+    assert river["reason"]=="no_data_beyond_forecast_horizon"

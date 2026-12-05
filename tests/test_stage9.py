@@ -107,7 +107,7 @@ def test_unknown_after_delay_makes_all_transit_days_unavailable():
     branch = replace(problem.active[0], conditions={"river": Condition("confirmed", 3)})
     _, gates = tighten(replace(problem, scenarios=(branch,)), anchor=CUT, cut=CUT,
                        points=(point(),), river=river, road=road)
-    assert next(row for row in gates if row["leg"] == "river")["reason"] == "unknown_depth_or_ice_for_transit"
+    assert next(row for row in gates if row["leg"] == "river")["reason"] == "no_data_beyond_forecast_horizon"
 
 
 def test_public_warning_replay_and_synthetic_regression_cases():

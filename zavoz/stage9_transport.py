@@ -144,12 +144,24 @@ def tighten(problem: Problem, *, cut: date, anchor: date, points: tuple[Forecast
             pair = (source.segment_id, source.station_id)
             rows = by_segment.get(pair, []) if static_scenario else [
                 ledger.get((*pair, anchor + day * DAY)) for day in days]
+            forecast_end = max(
+                (point.target_date for point in by_segment.get(pair, [])),
+                default=None,
+            )
+            beyond_horizon = not static_scenario and any(
+                row is None and forecast_end is not None
+                and anchor + day * DAY > forecast_end
+                for day, row in zip(days, rows)
+            )
             if not rows or any(row is None or row.available_on > cut or row.status == "unavailable"
                    or row.fairway_depth_cm is None or row.ice_state is None
                    or (row.hazardous_ice_probability is None and not (
                        allow_uncalibrated_ice_scenario and row.status == "scenario"
                        and row.provenance == "SYNTHETIC_SCENARIO")) for row in rows):
-                reason, cap = "unknown_depth_or_ice_for_transit", 0
+                reason, cap = (
+                    "no_data_beyond_forecast_horizon" if beyond_horizon
+                    else "unknown_depth_or_ice_for_transit"
+                ), 0
             else:
                 evidence.update(ref for row in rows for ref in row.sources)
                 if any(row.ice_state not in source.allowed_ice_states
