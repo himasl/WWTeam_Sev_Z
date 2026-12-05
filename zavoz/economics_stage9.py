@@ -7,7 +7,7 @@ from .domain import InvalidInput
 from .economics_stage7 import calculate_phase, evidence, line_item
 
 VERSION = "zavoz.stage9.economics.v1"
-SOURCE = "STAGE9_ECONOMICS_REPORT.md"
+SOURCE = "PROJECT_REPORT.md#economics"
 SCOPE = "ЛОРП / коридор Яны"
 PILOT_DAYS = 90
 YEAR_DAYS = 365

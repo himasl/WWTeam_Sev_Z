@@ -107,7 +107,7 @@
 ```bash
 python3.12 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements-stage4.txt
+python -m pip install -r requirements.txt
 python -m research.stage51_hydro
 python -m research.stage51_hydro --as-of 2026-09-21
 python -m research.stage51_decisions

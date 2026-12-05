@@ -77,7 +77,7 @@ Coverage относится к совместной подвыборке инт�
 ```bash
 python3.12 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements-stage4.txt
+python -m pip install -r requirements.txt
 python -m research.forecast_stage5
 python -m research.forecast_stage5 --as-of 2026-09-21
 python -m research.stage5_replay

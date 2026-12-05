@@ -1,6 +1,6 @@
 """Separate the value of a model replay from the cash impact on one corridor."""
 
-from .economics_stage9 import pilot_economics
+from .economics_stage9 import SOURCE, pilot_economics
 
 
 def _replay(evidence):
@@ -76,7 +76,7 @@ def corridor_economics(comparison):
         },
         "deployment": {
             "status": "ASSUMPTION",
-            "methodology": "STAGE9_ECONOMICS_REPORT.md",
+            "methodology": SOURCE,
             "basis": "Standalone budgets for the same corridor. The annual case includes year-one setup.",
             "scenarios": model["scenarios"],
             "scenario_labels": model["scenario_labels"],
