@@ -274,10 +274,24 @@ class ProfileForecasts(TypedDict):
     authorizes_navigation: Literal[False]
 
 
+class Stage91DepthStress(TypedDict):
+    schema: Literal["zavoz.stage91.depth-stress.v1"]
+    status: Literal["scenario"]
+    selection: JsonObject
+    observations: list[JsonObject]
+    data_sha256: SnapshotId
+    trajectories: dict[str, JsonObject]
+    ice_observations: list[JsonObject]
+    ice_trajectories: dict[str, JsonObject]
+    points: list[JsonObject]
+    authorizes_navigation: Literal[False]
+
+
 class ForecastResponse(TypedDict):
     forecast_id: SnapshotId | None
     forecast: Annotated[
-        ArchiveForecast | UnavailableForecast | ForecastProducts | ProfileForecasts, Field(discriminator="schema")
+        ArchiveForecast | UnavailableForecast | ForecastProducts | ProfileForecasts | Stage91DepthStress,
+        Field(discriminator="schema")
     ]
 
 

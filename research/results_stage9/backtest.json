@@ -1,0 +1,712 @@
+{
+  "schema": "zavoz.stage9.backtest.v1",
+  "data_fingerprint": "59059a499e326a21decc920a5a482eaf7ea736c7e7ffbdbdca8a4e086778b5db",
+  "protocol": {
+    "training": 2024,
+    "validation": 2025,
+    "archive_replay": 2026,
+    "archive_is_untouched_holdout": false,
+    "reason": "2026 Rech-22 data was inspected by earlier stages",
+    "weather_features_used": false,
+    "cutoff": "2026-12-05"
+  },
+  "level_coverage": {
+    "yana-nizhneyansk": {
+      "2024": 0,
+      "2025": 0,
+      "2026": 138
+    },
+    "yana-severny": {
+      "2024": 0,
+      "2025": 0,
+      "2026": 0
+    },
+    "yana-ust-kuyga": {
+      "2024": 0,
+      "2025": 0,
+      "2026": 136
+    }
+  },
+  "water_level": {
+    "yana-nizhneyansk": {
+      "1": {
+        "training_pairs": 0,
+        "validation_2025": {
+          "individual": {
+            "persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "local_drift": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {}
+        },
+        "archive_2026": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 137,
+              "mae": 17.73722627737226,
+              "rmse": 25.076234132105544,
+              "bias": 0.3357664233576642
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 135,
+              "mae": 22.733333333333334,
+              "rmse": 31.429226784893967,
+              "bias": 0.32592592592592595
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 135,
+              "mae": 17.814814814814813,
+              "rmse": 25.18303367716418,
+              "bias": 0.5259259259259259
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 135,
+              "mae": 22.733333333333334,
+              "rmse": 31.429226784893967,
+              "bias": 0.32592592592592595
+            }
+          }
+        }
+      },
+      "2": {
+        "training_pairs": 0,
+        "validation_2025": {
+          "individual": {
+            "persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "local_drift": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {}
+        },
+        "archive_2026": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 136,
+              "mae": 28.28676470588235,
+              "rmse": 38.25216256862441,
+              "bias": 0.5514705882352942
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 134,
+              "mae": 40.82835820895522,
+              "rmse": 54.26476001148883,
+              "bias": 1.3656716417910448
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 134,
+              "mae": 27.507462686567163,
+              "rmse": 36.6384106414069,
+              "bias": 1.7611940298507462
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 134,
+              "mae": 40.82835820895522,
+              "rmse": 54.26476001148883,
+              "bias": 1.3656716417910448
+            }
+          }
+        }
+      },
+      "3": {
+        "training_pairs": 0,
+        "validation_2025": {
+          "individual": {
+            "persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "local_drift": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {}
+        },
+        "archive_2026": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 135,
+              "mae": 34.25925925925926,
+              "rmse": 46.18617718498645,
+              "bias": 0.9259259259259259
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 133,
+              "mae": 56.785714285714285,
+              "rmse": 72.49839251523603,
+              "bias": 2.8157894736842106
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 133,
+              "mae": 32.390977443609025,
+              "rmse": 42.203588202223486,
+              "bias": 3.3233082706766917
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 133,
+              "mae": 56.785714285714285,
+              "rmse": 72.49839251523603,
+              "bias": 2.8157894736842106
+            }
+          }
+        }
+      }
+    },
+    "yana-severny": {
+      "1": {
+        "training_pairs": 0,
+        "validation_2025": {
+          "individual": {}
+        },
+        "archive_2026": {
+          "individual": {
+            "persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "local_drift": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          }
+        }
+      },
+      "2": {
+        "training_pairs": 0,
+        "validation_2025": {
+          "individual": {}
+        },
+        "archive_2026": {
+          "individual": {
+            "persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "local_drift": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          }
+        }
+      },
+      "3": {
+        "training_pairs": 0,
+        "validation_2025": {
+          "individual": {}
+        },
+        "archive_2026": {
+          "individual": {
+            "persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "local_drift": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          }
+        }
+      }
+    },
+    "yana-ust-kuyga": {
+      "1": {
+        "training_pairs": 0,
+        "validation_2025": {
+          "individual": {
+            "persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "local_drift": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {}
+        },
+        "archive_2026": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 133,
+              "mae": 25.090225563909776,
+              "rmse": 36.40199531835988,
+              "bias": 3.9323308270676693
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 127,
+              "mae": 25.60236220472441,
+              "rmse": 40.453117610506226,
+              "bias": 1.3031496062992125
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 127,
+              "mae": 24.385826771653544,
+              "rmse": 35.535166124503526,
+              "bias": 5.31496062992126
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 127,
+              "mae": 25.60236220472441,
+              "rmse": 40.453117610506226,
+              "bias": 1.3031496062992125
+            }
+          }
+        }
+      },
+      "2": {
+        "training_pairs": 0,
+        "validation_2025": {
+          "individual": {
+            "persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "local_drift": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {}
+        },
+        "archive_2026": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 132,
+              "mae": 45.31060606060606,
+              "rmse": 63.097267385483114,
+              "bias": 8.704545454545455
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 126,
+              "mae": 51.61904761904762,
+              "rmse": 81.45882200559791,
+              "bias": 2.5714285714285716
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 126,
+              "mae": 45.07936507936508,
+              "rmse": 62.614339855623776,
+              "bias": 10.53968253968254
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 126,
+              "mae": 51.61904761904762,
+              "rmse": 81.45882200559791,
+              "bias": 2.5714285714285716
+            }
+          }
+        }
+      },
+      "3": {
+        "training_pairs": 0,
+        "validation_2025": {
+          "individual": {
+            "persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "local_drift": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {}
+        },
+        "archive_2026": {
+          "individual": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 131,
+              "mae": 61.465648854961835,
+              "rmse": 81.21726586637327,
+              "bias": 13.709923664122137
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 125,
+              "mae": 74.544,
+              "rmse": 115.42337718157445,
+              "bias": 2.584
+            },
+            "ridge_ar": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "common": {
+            "persistence": {
+              "status": "evaluated",
+              "n": 125,
+              "mae": 61.976,
+              "rmse": 81.98102219416394,
+              "bias": 14.872
+            },
+            "local_drift": {
+              "status": "evaluated",
+              "n": 125,
+              "mae": 74.544,
+              "rmse": 115.42337718157445,
+              "bias": 2.584
+            }
+          }
+        }
+      }
+    }
+  },
+  "channel_depth": {
+    "status": "unavailable",
+    "spot_observations": 4
+  },
+  "ice": {
+    "status": "unavailable",
+    "events": 11,
+    "reason": "event and reach evidence is not a complete daily labelled state series",
+    "metrics": {
+      "1": {
+        "training_pairs": 0,
+        "validation_2025": {
+          "all": {
+            "ice_persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "logistic_regression": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting_classifier": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "transition": {
+            "ice_persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "logistic_regression": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting_classifier": {
+              "status": "unavailable",
+              "n": 0
+            }
+          }
+        },
+        "archive_2026": {
+          "all": {
+            "ice_persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "logistic_regression": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting_classifier": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "transition": {
+            "ice_persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "logistic_regression": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting_classifier": {
+              "status": "unavailable",
+              "n": 0
+            }
+          }
+        }
+      },
+      "2": {
+        "training_pairs": 0,
+        "validation_2025": {
+          "all": {
+            "ice_persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "logistic_regression": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting_classifier": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "transition": {
+            "ice_persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "logistic_regression": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting_classifier": {
+              "status": "unavailable",
+              "n": 0
+            }
+          }
+        },
+        "archive_2026": {
+          "all": {
+            "ice_persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "logistic_regression": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting_classifier": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "transition": {
+            "ice_persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "logistic_regression": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting_classifier": {
+              "status": "unavailable",
+              "n": 0
+            }
+          }
+        }
+      },
+      "3": {
+        "training_pairs": 0,
+        "validation_2025": {
+          "all": {
+            "ice_persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "logistic_regression": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting_classifier": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "transition": {
+            "ice_persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "logistic_regression": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting_classifier": {
+              "status": "unavailable",
+              "n": 0
+            }
+          }
+        },
+        "archive_2026": {
+          "all": {
+            "ice_persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "logistic_regression": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting_classifier": {
+              "status": "unavailable",
+              "n": 0
+            }
+          },
+          "transition": {
+            "ice_persistence": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "logistic_regression": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "hist_gradient_boosting_classifier": {
+              "status": "unavailable",
+              "n": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

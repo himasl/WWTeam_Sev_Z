@@ -96,7 +96,7 @@ class Store:
             for row in rows:
                 self._finish(conn,row["id"],"failed",None,"prior service process interrupted",())
 
-    def put_snapshot(self, scope, payload, context, facts, *, actor, seed=False, activate=False):
+    def put_snapshot(self, scope, payload, context, facts, *, actor, seed=False, activate=False, history_only=False):
         key = digest([scope,payload,context,facts])
         p = payload["problem"]
         with self.transaction(write=True) as conn:
@@ -108,6 +108,8 @@ class Store:
                 conn.executemany("INSERT INTO facts VALUES (?,?,?,?)", (
                     (key,kind,ref,wire(data)) for kind,ref,data in facts))
                 self._event(conn,actor,"snapshot_created",key,{"scope":scope})
+            if history_only:
+                return key
             prev = conn.execute("SELECT snapshot_id FROM heads WHERE scope=?", (scope,)).fetchone()
             if prev is None:
                 conn.execute("INSERT INTO heads VALUES (?,?)",(scope,key))

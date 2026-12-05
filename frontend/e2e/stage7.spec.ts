@@ -55,10 +55,30 @@ async function preparedRun(page:Page, budget:number) {
   return (await page.getByTestId('run-id').innerText()).trim();
 }
 
-test('ЛОРП: ограниченный бюджет, объяснение, независимая экономика и отдельное согласование',async({page,request})=>{
+async function captureRelease(page:Page,name:string) {
+  if (!screenDir) return;
+  for (const [width,height] of [[1440,900],[390,844]]) {
+    await page.setViewportSize({width,height});
+    await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
+    await capture(page,name+'-'+width);
+  }
+  await page.setViewportSize({width:1440,height:900});
+}
+
+test('ЛОРП: ограниченный бюджет, объяснение, независимая экономика и отдельное согласование',async({page,request,baseURL})=>{
   const dispatcher=await auth(request,'lorp','dispatcher');
   const approver=await auth(request,'lorp','approver');
   const second=await auth(request,'demo_river_b','dispatcher');
+  const origin=new URL(baseURL!).origin;
+  const externalRequests:string[]=[];
+  const consoleErrors:string[]=[];
+  page.on('pageerror',error=>consoleErrors.push(error.message));
+  await page.route('**/*',route=>{
+    const requestUrl=new URL(route.request().url());
+    if (requestUrl.origin===origin) return route.continue();
+    externalRequests.push(requestUrl.hostname);
+    return route.abort();
+  });
   await page.goto('/');
   await login(page,dispatcher);
   const run=await preparedRun(page,72000);
@@ -72,12 +92,18 @@ test('ЛОРП: ограниченный бюджет, объяснение, н�
   const econ=await get(request,dispatcher,'/runs/'+run+'/economics/v2');
   expect(econ.alternative.controllable_transport_cost_rub).toBe(cost);
   await expect(page.getByText('Доплата за модельную надёжность')).toBeVisible();
-  await capture(page,'02-priority-plan-lorp');
+  await expect(page.getByText('Приоритет по запасам · модель')).toBeVisible();
+  await expect(page.getByText('Требует подтверждения',{exact:true})).toBeVisible();
+  await captureRelease(page,'budget');
 
   await nav(page,'Оперативный центр').click();
   await expect(page.getByRole('heading',{name:'Критические поставки'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'Усть-Куйга',exact:true})).toBeVisible();
-  await capture(page,'01-critical-dashboard-lorp');
+  await expect(page.getByRole('region',{name:'Загрузка активной мощности',exact:true})).toBeVisible();
+  await expect(page.getByText('Модельные данные',{exact:true})).toBeVisible();
+  await expect(page.getByRole('region',{name:'Риск поставки'})).toContainText('По сценарным весам');
+  await expect(page.getByTestId('corridor-map')).toBeVisible();
+  await captureRelease(page,'dashboard');
   await nav(page,'Экономика').click();
   const values=await get(request,dispatcher,'/economics/v2');
   expect(values.scenarios.base.pilot.net_effect_rub).toBe(-166000);
@@ -91,7 +117,8 @@ test('ЛОРП: ограниченный бюджет, объяснение, н�
   const table=page.getByRole('table',{name:'Результаты чувствительности'});
   await expect(table.getByRole('row')).toHaveCount(expectedRows.length+1);
   await expect(table).toContainText(money(expectedRows[0].effect_rub));
-  await capture(page,'03-economics-v2');
+  await expect(page.getByText('Сценарные допущения',{exact:true})).toBeVisible();
+  await captureRelease(page,'economics');
 
   await nav(page,'Сценарии').click();
   await page.getByRole('button',{name:'Подготовить проект'}).click();
@@ -104,11 +131,16 @@ test('ЛОРП: ограниченный бюджет, объяснение, н�
   await page.getByLabel('Основание решения').fill('Отдельная демонстрационная проверка');
   await page.getByRole('button',{name:'Подтвердить решение'}).click();
   await expect(page.locator('[data-draft-status=prototype_approved]')).toBeVisible();
+  await expect(page.getByText(/Разрешение на рейс оформляется отдельно/)).toBeVisible();
+  expect((await get(request,approver,'/drafts/'+draft)).operationally_authorized).toBe(false);
   await nav(page,'История').click();
   await page.getByLabel('Список записей').selectOption('drafts');
   await expect(page.getByRole('button',{name:'Открыть запись '+draft})).toBeVisible();
   await get(request,second,'/runs/'+run+'/priority',404);
   await get(request,second,'/drafts/'+draft,404);
+  expect(externalRequests).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+  expect(await page.evaluate(()=>localStorage.length+sessionStorage.length)).toBe(0);
 });
 
 test('переносимость на профиль Б, нулевой бюджет и мобильная геометрия',async({page,request})=>{
@@ -130,4 +162,35 @@ test('переносимость на профиль Б, нулевой бюдж
   await page.getByRole('button',{name:'Запустить расчёт'}).click();
   await expect(page.getByTestId('priority-spent')).toHaveText(money(0));
   await expect(page.getByRole('table',{name:'Обеспечение по точкам'}).getByRole('row',{name:/b1/})).toContainText('11 т');
+});
+
+
+test('неподтверждённые данные и различия сервиса остаются видны',async({page,request})=>{
+  const dispatcher=await auth(request,'lorp','dispatcher');
+  await page.route('**/corridor/early',async route=>{
+    const response=await route.fetch();
+    const payload=await response.json();
+    const reference=Object.fromEntries(Object.entries(payload.preflight.reference_supply).map(([key,entry])=>
+      [key,{...entry as object,probability_deficit:null}]));
+    await route.fulfill({response,json:{...payload,preflight:{...payload.preflight,reference_supply:reference}}});
+  });
+  await page.goto('/');
+  await login(page,dispatcher);
+  await expect(page.getByRole('region',{name:'Риск поставки'})).toContainText('Нет подтверждённых данных');
+  await expect(page.getByRole('region',{name:'Риск поставки'})).not.toContainText('Без дефицита');
+  await nav(page,'Прогнозы').click();
+  await page.getByLabel('Дата среза').fill('2026-09-21');
+  await expect(page.getByText('Ограничение в доступных публикациях не подтверждено.')).toBeVisible();
+  await expect(page.getByText('Валидированный собственный прогноз недоступен.')).toBeVisible();
+  await expect(page.getByText(/действующий допуск/)).toBeVisible();
+  await page.getByLabel('Дата среза').fill('2026-09-25');
+  await expect(page.locator('.hydro-evidence-card').filter({has:page.getByRole('heading',{name:'Опубликованные ограничения'})})).toContainText('25.09.2026');
+  await expect(page.getByText('Ограничение в доступных публикациях не подтверждено.')).toHaveCount(0);
+  await page.route('**/runs/*/economics/v2?*',async route=>{
+    const response=await route.fetch();
+    const payload=await response.json();
+    await route.fulfill({response,json:{...payload,comparison_mode:'service_changed_no_savings_claim'}});
+  });
+  await preparedRun(page,72000);
+  await expect(page.getByText('Уровень доставки изменился · экономия не подтверждена')).toBeVisible();
 });

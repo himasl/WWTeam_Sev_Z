@@ -43,8 +43,9 @@ export function Operations() {
   const forecastSignal=object(corridor.forecast_scenario?.signal);
   const forecastSlot=string(forecastSignal.affected_slot);
   const reference=corridor.preflight.reference_supply;
-  const risk=Object.values(reference).some(row=>Number(row.probability_deficit)>0);
-  const referenceKnown=Object.keys(reference).length>0;
+  const probabilities=Object.values(reference).map(row=>number(row.probability_deficit));
+  const risk=probabilities.some(value=>value!==null&&value>0);
+  const referenceKnown=probabilities.length>0&&probabilities.every(value=>value!==null);
   const onTime=variant?statValue(variant,'on_time_t'):total(reference,'expected_tonnes_on_time');
   const shortage=variant?statValue(variant,'shortage_t'):total(reference,'expected_shortage_t');
   const load=statValue(variant,'fleet_load_factor');
@@ -62,10 +63,10 @@ export function Operations() {
   const current=picked?.snapshot===corridor.snapshot_id ? picked : null;
   const changed=diagnosis.data?.changes?.find(row=>number(row.after_t)!==null&&Number(row.after_t)>Number(row.before_t));
   const kpis=[
-    {label:'Риск поставки',value:referenceKnown?(risk?'Есть риск':'Без дефицита'):'Не оценён',note:'Исходный план',Icon:TriangleAlert,tone:risk?'warn':'good'},
+    {label:'Риск поставки',value:risk?'Есть риск':referenceKnown?'Без дефицита':'Не оценён',note:risk||referenceKnown?'По сценарным весам':'Нет подтверждённых данных',Icon:TriangleAlert,tone:risk?'warn':referenceKnown?'good':'neutral'},
     {label:'В срок',value:onTime===null?'—':formatNumber(onTime,'т'),note:variant?'Проверенный план':'Исходный план',Icon:Truck,tone:'good'},
     {label:'Недоотпуск',value:shortage===null?'—':formatNumber(shortage,'т'),note:variant?'Проверенный план':'Оценка',Icon:Layers3,tone:'info'},
-    {label:'Загрузка флота',value:load===null?'—':formatNumber(load*100,'%'),note:variant?'Активные рейсы':'После расчёта',Icon:Ship,tone:'good'},
+    {label:'Загрузка активной мощности',value:load===null?'—':formatNumber(load*100,'%'),note:load!==null?'Проверенный расчёт':'Нет данных',Icon:Ship,tone:'good'},
   ];
   return <>
     <div className="page-heading ops-heading">
@@ -85,7 +86,7 @@ export function Operations() {
         <Panel title="Критические события" icon={<TriangleAlert size={18}/>}
           actions={<Status tone={dispatchEvents.length?'warn':'good'}>{dispatchEvents.length}</Status>}>
           <div className="event-list">
-            {dispatchEvents.length===0 && <div className="event-row tone-good"><CircleCheck size={18}/><span><b>Критических ограничений нет</b></span></div>}
+            {dispatchEvents.length===0 && <div className="event-row tone-good"><CircleCheck size={18}/><span><b>В выбранном срезе критических ограничений нет</b></span></div>}
             {dispatchEvents.slice(0,3).map((event,index)=><button type="button" key={event.id} className={`event-row tone-${index===0?'bad':'warn'}`}
               aria-pressed={current?.event===event.id} onClick={()=>setPicked({snapshot:corridor.snapshot_id,edge:event.edge,event:event.id})}>
               <TriangleAlert size={18}/><span><b>{event.title}</b><small>{event.body}</small></span><ArrowRight size={15}/>

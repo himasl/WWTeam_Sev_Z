@@ -7,12 +7,14 @@ import { isRecordId, object as record, terminal } from './api';
 import { ErrorState, Load, Panel } from './ui';
 import { formatDate, formatNumber, url, useApi, useApiQuery, useWorkspace } from './workspace';
 import { EconomicsV2 } from './final-validation';
+import { demoSlotDraft } from './depth-scenario';
+import { Stage9Economics } from './stage9';
 import './secondary.css';
 
 type Schema = components['schemas'];
 type Json = Record<string, unknown>;
 type RequestState = { isPending: boolean; isError: boolean; error: unknown; refetch: () => unknown };
-type CheckedMetrics = Schema['RunKPIs'] & { baselineRejected: boolean };
+type CheckedMetrics = Schema['RunKPIs'] & { baselineRejected: boolean; verifiedAlternatives: Schema['Alternative'][] };
 const none = 'Нет данных';
 const labels: Record<string, string> = {
   river: 'Речное судно', road: 'Автотранспорт', rail: 'Железнодорожный транспорт', sea: 'Морское судно',
@@ -110,7 +112,7 @@ function useRunMetrics() {
   const alternatives = useApiQuery<Schema['Alternatives']>(completed ? `${completed}/alternatives` : null);
   return { run, kpis, alternatives, matched, runId };
 }
-function BranchPicker({ kpis, children }: {kpis: Schema['RunKPIs']; children: (branch: Json, branchId: string) => ReactNode}) {
+function BranchPicker({ kpis, children }: {kpis: Schema['RunKPIs']; children: (branch: Json, branchId: string, alternativeId: string) => ReactNode}) {
   const available = Object.entries(kpis.items).flatMap(([key, item]) => item?.schema === 'zavoz.business-kpis.v1' ? [[key, item] as const] : []);
   const [selected, setSelected] = useState('milp');
   const [selectedBranch, setSelectedBranch] = useState('');
@@ -122,7 +124,7 @@ function BranchPicker({ kpis, children }: {kpis: Schema['RunKPIs']; children: (b
   return <><div className="sec-toolbar">
     <Select label="Вариант" value={alternative} options={available.map(([key]) => [key, named(key)])} onChange={setSelected} />
     <Select label="Ветвь сценария" value={active} options={branchNames.map((key) => [key, named(key)])} onChange={setSelectedBranch} />
-  </div>{children(record(branch[active]), active)}</>;
+  </div>{children(record(branch[active]), active, alternative)}</>;
 }
 function ScopedMetrics({ children }: {children: (data: CheckedMetrics) => ReactNode}) {
   const { run, kpis, alternatives, matched, runId } = useRunMetrics();
@@ -132,6 +134,7 @@ function ScopedMetrics({ children }: {children: (data: CheckedMetrics) => ReactN
   const metrics = kpis.data && {
     ...kpis.data,
     items: Object.fromEntries(Object.entries(kpis.data.items).filter(([id]) => available.has(id))),
+    verifiedAlternatives: variants.filter((item) => available.has(item.id)),
     baselineRejected: variants.some((item) => item.run_id === runId && item.id === 'fixed' && item.status === 'rejected'),
   };
   return <QueryState query={run}>{!matched ? <Hint>Расчёт выполнен для других исходных данных.</Hint>
@@ -139,8 +142,20 @@ function ScopedMetrics({ children }: {children: (data: CheckedMetrics) => ReactN
     : <QueryState query={kpis}><QueryState query={alternatives}>{metrics && children(metrics)}</QueryState></QueryState>}</QueryState>;
 }
 
+function useSyntheticYanaDraft() {
+  const { corridor, context, profile, cases } = useWorkspace();
+  const version = cases.find(row => row.id === corridor.snapshot_id)?.version ?? '';
+  return context.legacy_yana && profile.organization_id === 'lorp' && corridor.provenance === 'SYNTHETIC' &&
+    (version.startsWith('yana-demo-1:') || version.startsWith('depth-stress-v1:'));
+}
+function slotDraft(vehicle: string, leg: Json, enabled: boolean, cargo?: number) {
+  const capacity=number(leg.capacity), snapshotDraft=number(leg.draft_cm);
+  if (!enabled || leg.mode !== 'river' || capacity === undefined || snapshotDraft === undefined) return undefined;
+  return demoSlotDraft(vehicle, capacity, snapshotDraft, cargo ?? capacity);
+}
 function VesselDetail({ vehicle, close }: {vehicle: string; close: () => void}) {
   const { corridor } = useWorkspace();
+  const syntheticDraft = useSyntheticYanaDraft();
   const details = useApiQuery<Schema['Vessel']>(corridor ? `/snapshots/${url(corridor.snapshot_id)}/fleet/${url(vehicle)}` : null);
   return <Card title={`Ресурс ${vehicle}`} action={<button className="button small" onClick={close}>Свернуть</button>}>
     <QueryState query={details}>{details.data && <>
@@ -148,13 +163,15 @@ function VesselDetail({ vehicle, close }: {vehicle: string; close: () => void}) 
         ['Тип', named(details.data.mode)], ['Фактическая позиция', details.data.actual_position === null ? none : named(record(details.data.actual_position).node)],
         ['Фактическая загрузка', n(details.data.actual_load_t, 'т')], ['Фактический простой', n(details.data.actual_idle_hours, 'ч')],
       ]}/>
-      <Table label="Плановые плечи ресурса" headings={['Плечо', 'Участок', 'Интервал, тик', 'Мощность', 'Осадка / лимит', 'Наличие в сценарии']}>
+      <Table label="Плановые плечи ресурса" headings={['Плечо', 'Участок', 'Интервал, тик', 'Мощность', syntheticDraft ? 'Расч. осадка при мощности / лимит' : 'Осадка / лимит', 'Наличие в сценарии']}>
         {records(details.data.candidates).map((leg) => {
           const slot = str(leg.id) ?? '';
+          const estimate = slotDraft(vehicle, leg, syntheticDraft);
           return <tr key={slot}><th scope="row">{slot}</th><td>{named(leg.origin)} → {named(leg.target)}</td><td>{n(leg.depart)}–{n(leg.arrive)}</td><td>{n(leg.capacity, 'т')}</td>
-            <td>{n(leg.draft_cm, 'см')} / {n(leg.allowed_cm, 'см')}</td><td>{slot in (corridor?.excluded_slots ?? {}) ? named(corridor?.excluded_slots[slot]) : leg.status === 'confirmed' ? 'Подтверждён в модели' : named(leg.status)}</td></tr>;
+            <td>{n(estimate ?? leg.draft_cm, 'см')} / {n(leg.allowed_cm, 'см')}{estimate !== undefined && estimate !== leg.draft_cm && <small className="sec-row-caption">Осадка в снимке: {n(leg.draft_cm, 'см')}</small>}{syntheticDraft && estimate === undefined && <small className="sec-row-caption">Параметр снимка; кривая не подтверждена</small>}</td><td>{slot in (corridor?.excluded_slots ?? {}) ? named(corridor?.excluded_slots[slot]) : leg.status === 'confirmed' ? 'Подтверждён в модели' : named(leg.status)}</td></tr>;
         })}
       </Table>
+      {syntheticDraft && <Hint>Расчётная осадка при мощности плеча использует синтетическую кривую, не измерение. Параметр осадки и лимит снимка остаются неизменными; для пересчёта ограничений используйте стресс-снимок из «Прогнозов». Плановая осадка по фактическому объёму модели приведена ниже.</Hint>}
       <Hint>Параметры слота из снимка <Id value={details.data.snapshot_id} />. Позиция судна и полный цикл рейса не подтверждены.</Hint>
     </>}</QueryState>
   </Card>;
@@ -174,9 +191,31 @@ function FleetExperiment() {
   </Card>;
 }
 
+function PlanDraftTable({resources, alternative, branchId}: {resources: {id:string;data:Json}[]; alternative: Schema['Alternative'] | undefined; branchId:string}) {
+  const evaluation=record(alternative?.independent.evaluation);
+  const branch=record(record(evaluation.branches)[branchId]);
+  const loads=record(branch.leg_load), capacities=record(branch.leg_capacity);
+  const activated=new Set(list(branch.activated_legs));
+  const rows=resources.flatMap(resource=>records(resource.data.candidates).flatMap(leg=>{
+    const id=str(leg.id);
+    if(!id || leg.mode!=='river' || !activated.has(id)) return [];
+    const cargo=number(loads[id]), capacity=number(capacities[id]);
+    const estimate=cargo===undefined || capacity===undefined || cargo>capacity ? undefined : slotDraft(resource.id,leg,true,cargo);
+    return [{id,resource:resource.id,leg,cargo,capacity,estimate}];
+  }));
+  if(!rows.length) return <Hint>Нет данных о задействованных речных плечах выбранного проверенного плана.</Hint>;
+  return <><h3>Расчётная осадка по плечам выбранного плана</h3>
+    <Table label="Плановая осадка по плечам" headings={['Ресурс','Плечо','Груз по плану','Мощность в ветви','Расч. осадка','Лимит снимка']}>
+      {rows.map(row=><tr key={row.id}><th scope="row">{row.resource}</th><td>{row.id}</td><td>{n(row.cargo,'т')}</td><td>{n(row.capacity,'т')}</td><td>{n(row.estimate,'см')}</td><td>{n(row.leg.allowed_cm,'см')}</td></tr>)}
+    </Table>
+    <Hint>Груз и мощность по каждому плечу взяты из независимой проверки выбранной ветви и варианта. Осадка — синтетическая оценка по загрузке, не измерение и не новый навигационный допуск. Неиспользованные плечи не показаны.</Hint>
+  </>;
+}
+
 function FleetList() {
   const { corridor, context } = useWorkspace();
   const fleet = useSnapshotFacts('vehicles');
+  const syntheticDraft = useSyntheticYanaDraft();
   const [selected, setSelected] = useState('');
   const [sorted, setSorted] = useState('identifier');
   const resources = (fleet.data?.items ?? []).slice().sort((a, b) => sorted === 'slots'
@@ -185,12 +224,12 @@ function FleetList() {
   return <div className="sec-grid">
     <Card title="Суда и ресурсы" note="Вместимость и осадка зависят от слота." action={<Select label="Сортировка" value={sorted} options={[[ 'identifier', 'По ID' ], [ 'slots', 'По числу слотов' ]]} onChange={setSorted} />}>
       <QueryState query={fleet}>
-        <Table label="Ресурсы снимка" headings={['ID ресурса', 'Тип', 'Вместимость слота', 'Осадка', 'Слоты', 'Подтверждены', 'Фактическая загрузка']}>
+        <Table label="Ресурсы снимка" headings={['ID ресурса', 'Тип', 'Вместимость слота', syntheticDraft ? 'Расч. осадка при мощности' : 'Осадка', 'Слоты', 'Подтверждены', 'Фактическая загрузка']}>
           {resources.map((row) => {
             const legs = records(row.data.candidates);
             const available = corridor?.confirmed_slots.filter((slot) => slot.data.vehicle === row.id).length;
             return <tr key={row.id}><th scope="row"><button className="sec-link sec-resource" onClick={() => setSelected(row.id)} aria-expanded={select === row.id}><Ship size={15} aria-hidden="true"/>{row.id}</button></th>
-              <td>{named(row.data.mode)}</td><td>{span(legs.map((leg) => leg.capacity), 'т')}</td><td>{span(legs.map((leg) => leg.draft_cm), 'см')}</td>
+              <td>{named(row.data.mode)}</td><td>{span(legs.map((leg) => leg.capacity), 'т')}</td><td>{span(legs.map((leg) => slotDraft(row.id, leg, syntheticDraft) ?? leg.draft_cm), 'см')}</td>
               <td>{legs.length}</td><td>{n(available)}</td><td>{n(row.data.actual_load_t, 'т')}</td></tr>;
           })}
         </Table>
@@ -198,9 +237,12 @@ function FleetList() {
     </Card>
     {select && <VesselDetail vehicle={select} close={() => setSelected('')} />}
     <Card title="Загрузка по проверенному плану" note="Речные плечи с назначенным судном.">
-      <ScopedMetrics>{(metrics) => <BranchPicker kpis={metrics}>{(branch) => <Table label="Модельная загрузка флота" headings={['Ресурс', 'Тонны на плечах', 'Эффективная вместимость', 'Загрузка', 'Движение, тик']}>
-        {entries(branch.vessels).map(([id, row]) => <tr key={id}><th scope="row">{id}</th><td>{n(row.cargo_t, 'т')}</td><td>{n(row.effective_capacity_t, 'т')}</td><td>{fraction(row.load_factor)}</td><td>{n(row.movement_ticks)}</td></tr>)}
-      </Table>}</BranchPicker>}</ScopedMetrics>
+      <ScopedMetrics>{(metrics) => <BranchPicker kpis={metrics}>{(branch, branchId, alternativeId) => <>
+        <Table label="Модельная загрузка флота" headings={['Ресурс', 'Тонны на плечах', 'Эффективная вместимость', 'Загрузка', 'Движение, тик']}>
+          {entries(branch.vessels).map(([id, row]) => <tr key={id}><th scope="row">{id}</th><td>{n(row.cargo_t, 'т')}</td><td>{n(row.effective_capacity_t, 'т')}</td><td>{fraction(row.load_factor)}</td><td>{n(row.movement_ticks)}</td></tr>)}
+        </Table>
+        {syntheticDraft && <PlanDraftTable resources={resources.map(row=>({id:row.id,data:row.data}))} alternative={metrics.verifiedAlternatives.find(row=>row.id===alternativeId)} branchId={branchId}/>}
+      </>}</BranchPicker>}</ScopedMetrics>
     </Card>
     {context.legacy_yana && <FleetExperiment />}
   </div>;
@@ -428,6 +470,7 @@ export function Economics() {
   const initial = interpretInputs(scenarios.data?.inputs);
   return <div className="sec-grid">
     <h1>Экономика перевозок</h1>
+    <Stage9Economics/>
     <EconomicsV2/>
     {initial && scenarios.data ? <EconomyForm key={profile.organization_id} initial={initial} demo={scenarios.data} />
       : <Card title="Финансовые допущения"><QueryState query={scenarios}><Hint warning>Сервис не предоставил совместимые входы для калькулятора.</Hint></QueryState></Card>}
@@ -617,7 +660,7 @@ function LorpRetrospective() {
         <Facts items={[[ 'Внешний прогноз до ограничения', n(publicForecast.calendar_days_before_restriction, 'календарных дн.') ]]} />
       </QueryState></details>
     </Card>
-    <Card title="Сроки реакции" note="Модельное сравнение сроков реакции.">
+    <Card title="Сроки реакции" note="События из бюллетеней. Объёмы и расходы заданы моделью.">
       <QueryState query={overview}>
         <Table label="Ранняя и поздняя реакция" headings={['Сценарий', 'Модельный срез', 'Расходы', 'Недоотпуск']}>
           {entries(overview.data?.modelled_replay).map(([id, row]) => {
@@ -628,7 +671,7 @@ function LorpRetrospective() {
         <Facts items={[[ 'Дополнительные расходы ранней реакции', n(record(overview.data?.effect).additional_cost_rub, '₽') ], [ 'Предотвращённый недоотпуск', n(record(overview.data?.effect).prevented_shortage_t, 'т') ]]} />
       </QueryState>
       {selected && <QueryState query={slice}><Facts items={[[ 'Расходы на выбранном срезе', n(simulated.cost, '₽') ], [ 'Недоотпуск на выбранном срезе', n(simulated.shortage, 'т') ]]} /></QueryState>}
-      <Hint>Предупреждение из бюллетеня. Допуск к проходу оформляется отдельно.</Hint>
+      <Hint>Заблаговременность относится к внешнему бюллетеню. Допуск к проходу оформляется отдельно.</Hint>
     </Card>
     <Card title="Политики прогноза">
       <QueryState query={policies}><CaseRows entries={entries(record(policies.data?.replays)[selected])} snapshotCases={policies.data?.snapshot_cases} activeDate={selected} /></QueryState>
@@ -694,7 +737,7 @@ export function Sources() {
         <details className="sec-details"><summary>Происхождение остатков</summary><OriginFacts label="Свидетельства по остаткам" data={sources.data?.stocks_provenance} /></details>
       </QueryState>
     </Card>
-    <Card title="Гидропосты и данные наблюдений" note="Уровень в сантиметрах от нуля каждого поста.">
+    <Card title="Гидропосты и данные наблюдений" note="Уровень в сантиметрах от нуля поста. Для сравнения постов нужно привести уровни к общей отметке.">
       <QueryState query={stations}>
         <Table label="Доступные гидропосты" headings={['Гидропост', 'Источник', 'Датум', 'Применимость', 'Происхождение', 'Состояние']}>
           {(stations.data?.items ?? []).map((station) => <tr key={`${station.station_id}/${station.source_id}`}><th scope="row">{station.label}</th><td>{station.source_id}</td><td>{station.vertical_datum}</td>

@@ -179,3 +179,36 @@ python -m pytest -q
 ```
 
 Команды запускаются из корня проекта. Для клиента используйте `npm run api:types`, `npm run build` и `npm run e2e` из `frontend/`. [Демонстрация](docs/STAGE7_DEMO.md) · [Экономика](docs/STAGE7_ECONOMICS.md) · [Пилот](docs/STAGE7_PILOT_2027.md) · [Факты для защиты](docs/STAGE7_PITCH_FACTS.md).
+
+## Этап 7.1. Конкурсная сборка
+
+Проверенная среда демонстрации — Python 3.12 и Chromium. Из чистой распаковки:
+
+```bash
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-stage4.txt
+python -m zavoz.service init-tenants --organization lorp --organization demo_river_b \
+  --tenant-tokens .local/stage71/roles.json
+python -m zavoz.service serve-tenants --port 8765 \
+  --tenant-tokens .local/stage71/roles.json --state-dir .local/stage71/db
+```
+
+Во втором терминале выполните `cd frontend && npm ci && npm run build && npm run preview`. Откройте `http://127.0.0.1:4173`. Токены каждой роли хранятся в локальном файле, созданном командой инициализации. После установки зависимостей понадобятся только локальный API и комплектная геометрия.
+
+Сценарии показа используют бюджет 72 000 ₽ для ЛОРП и 4 720 ₽ для Б. Согласование выполняет отдельная роль. [Сценарий показа](docs/STAGE7_DEMO.md) · [Сверка ТЗ](docs/STAGE7_1_REQUIREMENTS_AUDIT.md) · [Вопросы жюри](docs/STAGE7_1_JURY_QA.md).
+
+## Этап 9. Архив Яны и теневой пилот
+
+После запуска проекта в профиле ЛОРП откройте «Прогнозы» и выберите пост и горизонт 1–3 суток в публичном архиве Яны. Для примера среза 22.09.2026 выберите Усть-Куйгу и локальный тренд. В «Сценариях» раскройте сравнение реки и автоперевозки, а в «Экономике» откройте расчёт на 90 дней и 12 месяцев.
+
+```bash
+python -m research.stage9_acquire --verify
+python -m research.stage9_backtest --output research/results_stage9/backtest.json
+python -m research.stage9_multimodal > research/results_stage9/multimodal.json
+python -m zavoz.economics_stage9
+```
+
+Для экспериментальной проверки бустинга и логистической регрессии используйте версии из `requirements-stage5-research.txt`. Публичный replay воды доступен с базовыми моделями без этих зависимостей. Пилот, модельные перевозки и фактические наблюдения имеют разные отметки происхождения.
+
+[Критерии кейса](STAGE9_CASE_CRITERIA_MATRIX.md) · [Формулы и числовой пример](STAGE9_MATHEMATICAL_MODELS.md) · [Материалы защиты](STAGE9_FINAL_PRESENTATION_CONTENT.md)

@@ -208,6 +208,7 @@ function Layout({initialDraft,endForApproval}:{initialDraft:string|null;endForAp
           runId,setRunId:trackRun,draftId,setDraftId:trackDraft,knownRuns,knownDrafts}}>
           <div className="context-strip"><CalendarDays size={15}/><span>Срез {formatDate(selected.as_of)}</span>
 
+            <details className="context-version"><summary>Версия конфигурации</summary><code>{info.configuration_version}</code></details>
             {!info.legacy_yana && <span className="tag tone-info">Синтетический перевозчик</span>}
           </div>
           <Routes>

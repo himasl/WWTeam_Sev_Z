@@ -23,10 +23,15 @@ from ..corridor import load
 from ..codec import decode
 from ..domain import InvalidInput
 from ..economics_stage7 import compare_verified_plans, demo_report as economics_report
+from ..economics_stage9 import pilot_economics
 from ..forecast_products import ForecastProducts
+from ..forecast_stage9 import END as STAGE9_END, GAUGES as STAGE9_GAUGES, START as STAGE9_START
+from ..stage9_products import archived_trajectory
 from ..navigation_forecast import NavigationArchive, published_forecast
 from ..navigation_stage51 import ice_status
 from ..risk_stage51 import conditional_outcomes
+from ..stage93_corridor import corridor_closure_report
+from ..stage93_replay import rolling_depth_replay
 from . import contracts as dto
 from .contracts import SnapshotId
 from .history import SIGNALS, LegacyReplayUnavailable, read_history, select_history
@@ -35,6 +40,7 @@ from .profiles import EconomicInputs, LOCAL_ID, compile_cases, legacy_profile
 from .priority import inventory, prepare
 from ..stage7_cases import verified_budget
 from .store import Conflict, Missing, Store
+from .stage91 import Stage91Input, prepare_depth_run
 from .work import KINDS, UNAVAILABLE, ingest, seed, seed_hardening
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -57,7 +63,9 @@ class BodyLimit:
         if scope["type"] != "http" or scope["method"] != "POST":
             await self.app(scope,receive,send)
             return
-        limit = UPLOAD_BYTES if get_route_path(scope) == PREFIX+"/snapshots" else COMMAND_BYTES
+        limit = UPLOAD_BYTES if get_route_path(scope) in {
+            PREFIX+"/snapshots", PREFIX+"/stage91/prepare"
+        } else COMMAND_BYTES
         body = bytearray()
         while True:
             message = await receive()
@@ -318,6 +326,62 @@ def create_app(*, db_path=None, data_dir=None, tokens=None, workers=1, queue_cap
     def stations(request: Request, user=Depends(principal)) -> dto.StationList:
         return {"context": profile_context(request), "items": request.app.state.profile_products.stations()}
 
+    @app.get(PREFIX+"/stage9/trajectory", tags=["forecasts"])
+    def stage9_trajectory(
+            station_id: Annotated[str, Query(pattern=LOCAL_ID)] = "yana-ust-kuyga",
+            horizon_days: Annotated[int, Query(ge=1, le=3)] = 3,
+            as_of: date | None = None, user=Depends(require_yana)) -> dto.JsonObject:
+        if station_id not in STAGE9_GAUGES:
+            raise Missing("stage 9 gauge is not in the catalogue")
+        if as_of is not None and not STAGE9_START <= as_of <= STAGE9_END:
+            raise InvalidInput("stage 9 archive cut is outside 01.01.2024–05.12.2026")
+        try:
+            return archived_trajectory(data_dir, station_id, as_of, horizon_days)
+        except FileNotFoundError as error:
+            raise Missing("stage 9 observation catalogue is not installed") from error
+
+    @app.get(PREFIX+"/stage93/corridor-closure", tags=["forecasts"])
+    def stage93_corridor_closure(
+            vessel_class: Literal["demo-main", "tz-empty", "tz-loaded"] = "demo-main",
+            user=Depends(require_yana)) -> dto.JsonObject:
+        path = data_dir / "stage9_1/rech22_depth_width_202609.csv"
+        try:
+            return corridor_closure_report(path, vessel_class)
+        except FileNotFoundError as error:
+            raise Missing("Stage 9.3 RECH-22 depth bulletins are unavailable") from error
+
+    @app.get(PREFIX+"/stage93/rolling-replay", tags=["forecasts"])
+    def stage93_rolling_replay(
+            decision_date: date,
+            vessel_class: Literal["demo-main", "tz-empty", "tz-loaded"] = "demo-main",
+            show_after: bool = False,
+            user=Depends(require_yana)) -> dto.JsonObject:
+        path = data_dir / "stage9_1/rech22_depth_width_202609.csv"
+        try:
+            return rolling_depth_replay(path, decision_date, vessel_class, show_after=show_after)
+        except FileNotFoundError as error:
+            raise Missing("Stage 9.3 RECH-22 depth bulletins are unavailable") from error
+
+    @app.get(PREFIX+"/stage9/economics", tags=["economics"])
+    def stage9_economics(
+            realization: Annotated[float | None, Query(ge=0, le=1)] = None,
+            annual_active_days: Annotated[int | None, Query(ge=1, le=305)] = None,
+            user=Depends(require_yana)) -> dto.JsonObject:
+        return pilot_economics(realization=realization, annual_active_days=annual_active_days)
+
+    @app.get(PREFIX+"/stage9/multimodal-replay", tags=["retrospective"])
+    def stage9_replay(user=Depends(require_yana)) -> dto.JsonObject:
+        path = ROOT / "research/results_stage9/multimodal.json"
+        if not path.is_file():
+            raise Missing("stage 9 replay has not been built")
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    @app.post(PREFIX+"/stage91/prepare", tags=["forecasts"], status_code=201)
+    def stage91_prepare(body: Stage91Input, user=Depends(roles(*WRITE))) -> dto.JsonObject:
+        if not profile.legacy_yana:
+            raise Missing("Yana scenario unavailable for this profile")
+        return prepare_depth_run(store, body, user[0])
+
     @app.get(PREFIX+"/forecast-registry", tags=["forecasts"])
     def forecast_registry(request: Request, as_of: date | None = None,
                           user=Depends(principal)) -> dto.RegistryResponse:
@@ -337,7 +401,7 @@ def create_app(*, db_path=None, data_dir=None, tokens=None, workers=1, queue_cap
             source_id: Annotated[str, Query(pattern=LOCAL_ID)],
             target: Annotated[str, Query(pattern=LOCAL_ID)],
             vertical_datum: Annotated[str, Query(pattern=LOCAL_ID)],
-            horizon_days: Annotated[int, Query(ge=1, le=7)],
+            horizon_days: Annotated[int, Query(ge=1, le=3)] = 3,
             unit: Annotated[str, Query(pattern=LOCAL_ID)] = "cm",
             as_of: date | None = None,
             model_id: Annotated[str | None, Query(pattern=LOCAL_ID)] = None,

@@ -77,3 +77,6 @@
   .geo-panel-compact .geo-canvas-wrap { height: 15rem; }
 }
 .hydro-panel-actions { margin-left:auto; display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: .45rem .75rem; }
+.hydro-import .geo-panel-heading { align-items: center; margin-bottom: 0; }
+.hydro-import .hydro-filters { margin-top: .65rem; }
+.hydro-file-name { overflow-wrap: anywhere; }

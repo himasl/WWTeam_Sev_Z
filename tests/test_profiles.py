@@ -136,6 +136,17 @@ def test_shared_public_post_does_not_share_private_products(local_data, tmp_path
         request(client, f"/snapshots/{snapshot_a}", org=ALT, token=OTHER, status=404)
 
 
+def test_forecast_selection_accepts_only_one_to_three_day_horizons(local_data, tmp_path):
+    query = {"station_id": "demo-gauge", "source_id": "shared-synthetic", "unit": "cm",
+             "vertical_datum": "demo-gauge-datum", "target": "water_level"}
+    with TestClient(tenant(local_data, tmp_path)) as client:
+        assert request(client, "/forecast-selection", params=query)["horizon_days"] == 3
+        for horizon in (1, 2, 3):
+            request(client, "/forecast-selection", params=query | {"horizon_days": horizon})
+        for horizon in (0, 4, 5, 7):
+            request(client, "/forecast-selection", params=query | {"horizon_days": horizon}, status=422)
+
+
 def test_midnight_cut_and_closed_slots(local_data, tmp_path):
     with TestClient(tenant(local_data, tmp_path)) as client:
         case = request(client, "/corridor/early")

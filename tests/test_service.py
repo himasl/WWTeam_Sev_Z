@@ -393,3 +393,157 @@ def test_import_accepts_exported_kernel_fixtures(client, fixture):
     key = import_snapshot(client, raw)
     saved = client.get("/api/v1/snapshots/"+key, headers=auth("analyst")).json()
     assert saved["payload"] == raw
+
+
+def test_stage91_prepares_immutable_forecast_driven_snapshot_and_runs_pipeline(client):
+    key = client.get("/api/v1/corridor/early", headers=auth("analyst")).json()["snapshot_id"]
+    route = "/api/v1/stage91/prepare"
+    body = {
+        "base_snapshot_id": key, "network": "multimodal", "cut": "2026-09-22",
+        "horizon_days": 3, "model": "local_drift", "ice": "open_water", "clearance_cm": 10,
+        "readings": [{"station": station, "date": f"2026-09-{day}", "depth_cm": depth}
+                     for station in ("severny", "ust-kuiga")
+                     for day, depth in ((20, 170), (21, 160), (22, 150))],
+    }
+    assert client.post(route, headers=auth("analyst"), json=body).status_code == 403
+    preview = client.post(route, headers=auth("dispatcher"), json=body)
+    assert preview.status_code == 201, preview.text
+    preview = preview.json()
+    forecast = client.get("/api/v1/forecasts/" + preview["forecast_id"], headers=auth("analyst"))
+    assert forecast.status_code == 200, forecast.text
+    assert forecast.json()["forecast"]["schema"] == "zavoz.stage91.depth-stress.v1"
+    assert preview["original_plan"]["delivered_t"] == 10
+    assert preview["snapshot_id"] != key
+    assert preview["constraint_mode"] == "dated_slots"
+    assert not preview["operationally_authorized"]
+    river = lambda item: next(row for row in item["restrictions"] if row["leg"] == "river")
+    assert river(preview)["capacity_t"] == 1
+    later = client.post(route, headers=auth("dispatcher"), json=body | {"horizon_days": 1}).json()
+    assert later["snapshot_id"] != preview["snapshot_id"]
+    assert later["constraint_mode"] == "dated_slots"
+    assert river(later)["capacity_t"] == 0
+    legacy = client.post(route, headers=auth("dispatcher"),
+                         json=body | {"horizon_days": 1, "static_scenario": True}).json()
+    assert legacy["constraint_mode"] == "static_minimum"
+    assert river(legacy)["capacity_t"] == 5
+    assert client.post(route, headers=auth("dispatcher"), json=body).json()["snapshot_id"] == preview["snapshot_id"]
+    assert client.post(route, headers=auth("dispatcher"), json=body | {"readings": [
+        *body["readings"], {"station": "severny", "date": "2026-09-23", "depth_cm": 200}
+    ]}).status_code == 422
+    ice = client.post(route, headers=auth("dispatcher"), json=body | {"ice": "freeze_up"}).json()
+    assert river(ice)["reason"] == "ice_outside_vessel_envelope"
+    snapshot = client.get("/api/v1/snapshots/" + preview["snapshot_id"], headers=auth("analyst")).json()
+    assert snapshot["payload"] == preview["snapshot"]
+    assert client.post("/api/v1/snapshots", headers=auth("dispatcher"), json=snapshot["payload"]).status_code == 422
+    assert "hydrology-stress" not in {row["scope"] for row in client.get(
+        "/api/v1/corridors", headers=auth("analyst")).json()["cases"]}
+    assert client.get("/api/v1/corridor/early", headers=auth("analyst")).json()["snapshot_id"] == key
+
+    job = run_job(client, ice["snapshot_id"])
+    assert wait_for(client, job)["status"] == "verified"
+    kpis = client.get(job + "/kpis", headers=auth("analyst")).json()["items"]
+    assert kpis["milp"]["expected"]["delivered_t"]["value"] == 8
+    assert kpis["milp"]["expected"]["shortage_t"]["value"] == 2
+    assert kpis["milp"]["expected"]["transport_cost_rub"]["value"] == 55_200
+    assert client.get(job+"/alternatives/milp/verification", headers=auth("analyst")).json()[
+        "independent"]["physically_feasible"]
+
+
+def test_stage93_corridor_closure_uses_real_bulletins_and_preserves_profile_limits(client):
+    demo = client.get(
+        "/api/v1/stage93/corridor-closure?vessel_class=demo-main",
+        headers=auth("analyst"),
+    )
+    assert demo.status_code == 200
+    demo_report = demo.json()
+    assert demo_report["first_load_restriction_date"] == "2026-09-20"
+    assert demo_report["first_closure_date"] == "2026-09-25"
+    assert demo_report["rows"][0]["depth_type"] == "факт; бюллетень РЕЧ-22"
+
+    tz = client.get(
+        "/api/v1/stage93/corridor-closure?vessel_class=tz-empty",
+        headers=auth("analyst"),
+    )
+    assert tz.status_code == 200
+    tz_report = tz.json()
+    assert tz_report["first_closure_date"] == "2026-09-15"
+    assert all(row["capacity_t"] is None for row in tz_report["rows"])
+
+
+def test_stage93_replay_filters_future_bulletins_and_keeps_after_facts_separate(client):
+    endpoint = "/api/v1/stage93/rolling-replay?decision_date=2026-09-22&vessel_class=demo-main"
+    response = client.get(endpoint, headers=auth("analyst"))
+    assert response.status_code == 200
+    replay = response.json()
+    assert replay["training_through"] == "2026-09-22"
+    assert all(day <= replay["decision_date"] for day in replay["bulletins_used"])
+    assert {row["horizon_days"] for row in replay["forecasts"]} == {1, 2, 3}
+    assert replay["future_facts"] == []
+    assert replay["first_closure_date"] is None
+    assert all(row["bulletin_date"] <= replay["decision_date"] for row in replay["rows"])
+    assert all(row["delivery_risk"]["sample_through"] <= replay["decision_date"]
+               for row in replay["forecasts"])
+    assert all(row["delivery_risk"]["status"] == "few_errors" for row in replay["forecasts"])
+
+    hindsight = client.get(endpoint + "&show_after=true", headers=auth("analyst")).json()
+    assert hindsight["forecasts"] == replay["forecasts"]
+    assert all(row["date"] > replay["decision_date"] for row in hindsight["future_facts"])
+
+    completed = client.get(endpoint.replace("2026-09-22", "2026-09-30"),
+                           headers=auth("analyst")).json()
+    assert all(row["delivery_risk"]["status"] == "estimated" for row in completed["forecasts"])
+    assert all(row["delivery_risk"]["n"] >= 10 for row in completed["forecasts"])
+    tz = client.get(endpoint.replace("demo-main", "tz-empty"),
+                    headers=auth("analyst")).json()
+    assert all(row["delivery_risk"]["status"] == "threshold_unknown"
+               and row["delivery_risk"]["probability"] is None for row in tz["forecasts"])
+
+
+def test_stage91_calendar_and_legacy_static_modes_change_demo_milp(client):
+    base = client.get("/api/v1/corridor/early", headers=auth("analyst")).json()["snapshot_id"]
+    body = {
+        "base_snapshot_id": base,
+        "network": "multimodal",
+        "cut": "2026-09-22",
+        "horizon_days": 1,
+        "model": "local_drift",
+        "ice": "open_water",
+        "clearance_cm": 10,
+        "readings": [
+            {"station": station, "date": f"2026-09-{day}", "depth_cm": depth}
+            for station in ("severny", "ust-kuiga")
+            for day, depth in ((20, 170), (21, 160), (22, 150))
+        ],
+    }
+
+    def run_mode(static_scenario):
+        prepared = client.post(
+            "/api/v1/stage91/prepare",
+            headers=auth("dispatcher"),
+            json=body | {"static_scenario": static_scenario},
+        )
+        assert prepared.status_code == 201, prepared.text
+        prepared = prepared.json()
+        run = run_job(client, prepared["snapshot_id"], budget=12)
+        assert wait_for(client, run)["status"] == "verified"
+        kpis = client.get(run + "/kpis", headers=auth("analyst")).json()["items"]["milp"]["expected"]
+        report = client.get(run + "/result", headers=auth("analyst")).json()["report"]
+        return (
+            prepared,
+            {key: kpis[key]["value"] for key in ("delivered_t", "shortage_t", "transport_cost_rub")},
+            report["changes"],
+        )
+
+    dated, dated_kpis, dated_changes = run_mode(False)
+    static, static_kpis, static_changes = run_mode(True)
+    assert dated["constraint_mode"] == "dated_slots"
+    assert static["constraint_mode"] == "static_minimum"
+    assert dated["restrictions"] != static["restrictions"]
+    assert dated_kpis != static_kpis
+    for changes in (dated_changes, static_changes):
+        assert changes
+        explanations = [change["stage91_explanation"] for change in changes]
+        assert all(item["status"] == "available" for item in explanations)
+        counterfactual = explanations[0]["rejected_alternative"]["counterfactual"]
+        assert counterfactual["type"].startswith("модель; повторный MILP")
+        assert counterfactual["shortage_t"] is not None

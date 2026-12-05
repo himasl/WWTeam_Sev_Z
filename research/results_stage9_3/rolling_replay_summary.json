@@ -1,0 +1,54 @@
+{
+  "stage": "9.3",
+  "ukc_cm": 10.0,
+  "vessel": "demo-main synthetic d(q)=100+1.5q, 0-40 t",
+  "decision_dates": [
+    "2026-09-17",
+    "2026-09-30"
+  ],
+  "actual_first_load_restriction": "2026-09-20",
+  "actual_first_closure": "2026-09-25",
+  "trend_first_restriction_warning": "2026-09-18",
+  "trend_first_closure_warning": "2026-09-24",
+  "trend_restriction_lead_days": 2,
+  "trend_closure_lead_days": 1,
+  "forecast_error_cm": {
+    "persistence_h1": {
+      "n": 13,
+      "mae_cm": 7.69,
+      "bias_cm": -7.69
+    },
+    "persistence_h2": {
+      "n": 12,
+      "mae_cm": 15.42,
+      "bias_cm": -15.42
+    },
+    "persistence_h3": {
+      "n": 11,
+      "mae_cm": 23.64,
+      "bias_cm": -23.64
+    },
+    "trend_h1": {
+      "n": 13,
+      "mae_cm": 9.23,
+      "bias_cm": 0.0
+    },
+    "trend_h2": {
+      "n": 12,
+      "mae_cm": 17.08,
+      "bias_cm": 0.42
+    },
+    "trend_h3": {
+      "n": 11,
+      "mae_cm": 25.23,
+      "bias_cm": 1.59
+    }
+  },
+  "notes": [
+    "Только бюллетени с bulletin_date <= дня решения; часовой пояс публикации в источнике не указан.",
+    "Глубина коридора = минимум двух плеч; это не метрики прогноза уровня РЕЧ-22 и не метрики ГМВО.",
+    "16 точек: иллюстрация, не валидация и не оценка частоты ложных тревог.",
+    "Persistence по построению не предупреждает заранее.",
+    "Демо-судно и запас под килем - допущения; MILP здесь не запускается."
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "schema": "zavoz.stage9.source-facts.v1",
+  "start_date": "2024-01-01",
+  "end_date": "2026-12-05",
+  "dimension_unit_source_url": "https://xn--80adbch2buek4ak3i.xn--p1ai/uploads/rasporyajenie_rosmorrechflota_ot_30.12.2025_at-442-r.pdf#page=74",
+  "bulletins": [
+    {
+      "date": "2026-09-21",
+      "publication_time": "12:14:56",
+      "card_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-21-09-2026",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1983&file_id=1723",
+      "sha256": "fe93f45b031d44db81d7fadbc33f69bdc0e474b515decd12a065c0881fdc30e9",
+      "page": 1,
+      "temperature_c": [
+        ["yana-verkhoyansk", "Верхоянск", 4.0],
+        ["yana-batagay", "Батагай", 4.4],
+        ["yana-saydy", "Сайды", 3.0],
+        ["yana-ust-kuyga", "Усть-Куйга", 3.2],
+        ["yana-yubileynaya", "Юбилейный", 4.9],
+        ["yana-nizhneyansk", "Нижнеянск", 5.6]
+      ],
+      "channel_dimensions": [
+        ["yana-ust-kuyga-severny", "Усть-Куйга — Северный", "Куйгинский", 160, 20],
+        ["yana-severny-nizhneyansk", "Северный — Нижнеянск", "Ледяной", 175, 40],
+        ["yana-nizhneyansk-uedey", "Нижнеянск — Уэдей", "8 км", 350, 60],
+        ["yana-uedey-bay", "Уэдей — залив Янский", "прорезь", 325, 30]
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "publication_time": "12:54:24",
+      "card_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-25-09-2026",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2001&file_id=1745",
+      "sha256": "fe0b8b0e655d1104540d02f3a9d0985a2bfd1e2e5154d8d019b31d424f0d7b96",
+      "page": 1,
+      "temperature_c": [
+        ["yana-verkhoyansk", "Верхоянск", 2.8],
+        ["yana-batagay", "Батагай", 3.4],
+        ["yana-saydy", "Сайды", 2.8],
+        ["yana-ust-kuyga", "Усть-Куйга", 3.0],
+        ["yana-yubileynaya", "Юбилейный", 3.6],
+        ["yana-nizhneyansk", "Нижнеянск", 5.5]
+      ],
+      "channel_dimensions": [
+        ["yana-ust-kuyga-severny", "Усть-Куйга — Северный", "Куйгинский", 105, 10],
+        ["yana-severny-nizhneyansk", "Северный — Нижнеянск", "Ледяной", 170, 40],
+        ["yana-nizhneyansk-uedey", "Нижнеянск — Уэдей", "8 км", 290, 60],
+        ["yana-uedey-bay", "Уэдей — залив Янский", "прорезь", 265, 30]
+      ]
+    }
+  ],
+  "road_notices": [
+    {
+      "id": "road-yana-direct-severny",
+      "road": "Яна",
+      "reach": "Усть-Куйга — Северный",
+      "km_from_m": 1129000,
+      "km_to_m": 1253210,
+      "status": "closed",
+      "effective_date": "2025-04-08",
+      "published_date": null,
+      "source_date_basis": "Дата начала запрета в тексте. Отдельная календарная отметка публикации не установлена.",
+      "source_url": "https://t.me/s/gibdd14?after=12860",
+      "item_url": "https://t.me/gibdd14/12866",
+      "source_organization": "КП РС(Я) «Дороги Арктики», репост Госавтоинспекции Якутии",
+      "note": "Причина — наледь. Назван отдельный объезд Усть-Куйга — Казачье в направлении Нижнеянска."
+    },
+    {
+      "id": "road-ust-kuyga-kazachye-kresty",
+      "road": "Усть-Куйга — Казачье — Кресты",
+      "reach": "Усть-Куйга — Усть-Янск",
+      "status": "restricted",
+      "effective_date": "2025-12-25",
+      "published_date": "2026-04-08",
+      "source_date_basis": "Дата в заголовке суточной сводки, точное время выпуска отсутствует.",
+      "source_url": "https://spas-sakha.ru/press-center/prognoz-chs/prognoz-vozmozhnykh-chs-na-08-04-2026-g",
+      "source_organization": "ГБУ РС(Я) «Служба спасения Республики Саха (Якутия)»",
+      "note": "Временное ограничение. Основной проезд указан по дороге «Яна». Числовой предел и дата окончания не указаны."
+    },
+    {
+      "id": "road-yana-ust-kuyga-ust-yansk",
+      "road": "Яна",
+      "reach": "Усть-Куйга — Казачье — Кресты — Усть-Янск",
+      "km_from_m": 1132000,
+      "km_to_m": 1361000,
+      "status": "open",
+      "gross_mass_limit_t": 20,
+      "min_spacing_m": 70,
+      "effective_date": "2026-01-12",
+      "published_date": "2026-01-13",
+      "source_date_basis": "Время публикации указано на странице (16:14), часовой пояс отдельно для отметки не указан.",
+      "source_url": "https://infoyakutia.ru/?action=view&id=47488&module=articles",
+      "source_organization": "«Дороги Арктики» и Минтранс Якутии в публикации ИнфоЯкутии"
+    },
+    {
+      "id": "road-yana-ust-yansk-nizhneyansk",
+      "road": "Яна",
+      "reach": "Усть-Янск — Нижнеянск",
+      "km_from_m": 1361000,
+      "km_to_m": 1463530,
+      "status": "open",
+      "gross_mass_limit_t": 20,
+      "min_spacing_m": 70,
+      "effective_date": "2026-01-12",
+      "published_date": "2026-01-13",
+      "source_date_basis": "Время публикации указано на странице (16:14), часовой пояс отдельно для отметки не указан.",
+      "source_url": "https://infoyakutia.ru/?action=view&id=47488&module=articles",
+      "source_organization": "«Дороги Арктики» и Минтранс Якутии в публикации ИнфоЯкутии"
+    },
+    {
+      "id": "road-yana-topolinoe-nizhneyansk",
+      "road": "Яна",
+      "reach": "Тополиное — Нижнеянск",
+      "status": "open",
+      "reported_limit_t": 30,
+      "effective_date": "2026-04-08",
+      "published_date": "2026-04-08",
+      "source_date_basis": "Дата в заголовке суточной сводки. Срез статуса на эту дату.",
+      "source_url": "https://spas-sakha.ru/press-center/prognoz-chs/prognoz-vozmozhnykh-chs-na-08-04-2026-g",
+      "source_organization": "ГБУ РС(Я) «Служба спасения Республики Саха (Якутия)»",
+      "note": "Сводное описание коридора. Показатель 30 т приведён без явного определения вида массы для этой строки. Момент ввода лимита не указан."
+    },
+    {
+      "id": "road-yana-topolinoe-nizhneyansk",
+      "road": "Яна",
+      "reach": "Тополиное — Нижнеянск",
+      "status": "closed",
+      "effective_date": "2026-04-20",
+      "published_date": "2026-04-29",
+      "source_date_basis": "Дата в заголовке суточной сводки, точное время выпуска отсутствует.",
+      "source_url": "https://spas-sakha.ru/press-center/prognoz-chs/prognoz-vozmozhnykh-chs-na-29-04-2026-g",
+      "source_organization": "ГБУ РС(Я) «Служба спасения Республики Саха (Якутия)»",
+      "note": "Для всех видов транспортных средств."
+    },
+    {
+      "id": "road-ust-kuyga-kazachye",
+      "road": "Усть-Куйга — Казачье — Кресты — Усть-Янск",
+      "reach": "Усть-Куйга — Казачье",
+      "km_from_m": 0,
+      "km_to_m": 94000,
+      "status": "open",
+      "gross_mass_limit_t": 10,
+      "min_spacing_m": 70,
+      "effective_date": "2026-11-27",
+      "published_date": "2026-11-30",
+      "source_date_basis": "Дата репоста Минтранса по доступной архивной копии.",
+      "source_url": "https://mxstat.me/channel/%40id1435245343_gos/post/AaIp-sQhdas",
+      "item_url": "https://max.ru/id1435245343_gos/AaIp-sQhdas",
+      "source_organization": "КП РС(Я) «Дороги Арктики», репост Минтранса Якутии",
+      "note": "Первый участок. Состояние дальнейших плеч в этот день неизвестно."
+    }
+  ]
+}
