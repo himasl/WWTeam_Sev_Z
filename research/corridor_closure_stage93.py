@@ -103,7 +103,7 @@ def trend_warning(known, d0, ukc):
     return None
 
 
-def build_svg(dates, depth_by_reach, corridor, ukc):
+def build_svg(dates, depth_by_reach, corridor, ukc, marks=None):
     W, H, ml, mr, mt, mb = 940, 520, 70, 40, 70, 90
     ymax = 320.0
     n = len(dates)
@@ -139,19 +139,24 @@ def build_svg(dates, depth_by_reach, corridor, ukc):
         o.append('<line x1="%d" y1="%.1f" x2="%d" y2="%.1f" stroke="%s" stroke-width="1.5" stroke-dasharray="6 4"/>' % (ml, Y(v), ml + pw, Y(v), col))
         o.append('<text x="%d" y="%.1f" font-size="11" fill="%s">%s</text>' % (ml + 6, Y(v) - 5, col, esc(label)))
     colors = {REACHES[0]: "#1565c0", REACHES[1]: "#6a1b9a"}
+    base = [(X(i), Y(corridor[d][0])) for i, d in enumerate(dates) if corridor.get(d)]
+    if base:
+        o.append('<polyline fill="none" stroke="#9e9e9e" stroke-opacity="0.45" stroke-width="9" stroke-linejoin="round" points="%s"/>' % " ".join("%.1f,%.1f" % p for p in base))
     for reach in REACHES:
         pts = [(X(i), Y(depth_by_reach[reach][d])) for i, d in enumerate(dates) if depth_by_reach[reach].get(d) is not None]
         if pts:
             o.append('<polyline fill="none" stroke="%s" stroke-width="2" points="%s"/>' % (colors[reach], " ".join("%.1f,%.1f" % p for p in pts)))
             for p in pts:
                 o.append('<circle cx="%.1f" cy="%.1f" r="2.5" fill="%s"/>' % (p[0], p[1], colors[reach]))
-    pts = [(X(i), Y(corridor[d][0])) for i, d in enumerate(dates) if corridor.get(d)]
-    if pts:
-        o.append('<polyline fill="none" stroke="#000" stroke-width="3" stroke-opacity="0.55" points="%s"/>' % " ".join("%.1f,%.1f" % p for p in pts))
+    for md_, mlabel, mcol in (marks or []):
+        if md_ in dates:
+            mx = X(dates.index(md_))
+            o.append('<line x1="%.1f" y1="%d" x2="%.1f" y2="%d" stroke="%s" stroke-width="1.5" stroke-dasharray="2 4"/>' % (mx, mt, mx, mt + ph, mcol))
+            o.append('<text x="%.1f" y="%.1f" font-size="11" fill="%s">%s</text>' % (mx + 5, Y(28), mcol, esc(mlabel)))
     ly = H - 48
     o.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="2"/><text x="%d" y="%d" font-size="12" fill="#111">%s</text>' % (ml, ly, ml + 24, ly, colors[REACHES[0]], ml + 30, ly + 4, esc(SHORT[REACHES[0]])))
     o.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="%s" stroke-width="2"/><text x="%d" y="%d" font-size="12" fill="#111">%s</text>' % (ml + 210, ly, ml + 234, ly, colors[REACHES[1]], ml + 240, ly + 4, esc(SHORT[REACHES[1]])))
-    o.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#000" stroke-opacity="0.55" stroke-width="3"/><text x="%d" y="%d" font-size="12" fill="#111">лимитирующая глубина коридора</text>' % (ml + 430, ly, ml + 454, ly, ml + 460, ly + 4))
+    o.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="#9e9e9e" stroke-opacity="0.6" stroke-width="9"/><text x="%d" y="%d" font-size="12" fill="#111">лимитирующая глубина коридора (подложка)</text>' % (ml + 430, ly, ml + 454, ly, ml + 460, ly + 4))
     o.append('<text x="%d" y="%d" font-size="10" fill="#777">Источник глубин: бюллетени РЕЧ-22 (АЛБВВП). Осадки 220/290 см - ориентиры из ТЗ, 100 см и запас - допущения; перекаты и семантика глубин в бюллетенях различаются.</text>' % (ml, H - 18))
     o.append("</svg>")
     return "\n".join(o)
@@ -251,7 +256,14 @@ def main():
         json.dump(meta, f, ensure_ascii=False, indent=2)
 
     with open(os.path.join(a.out, "corridor_closure.svg"), "w", encoding="utf-8") as f:
-        f.write(build_svg(dates, depth_by_reach, corridor, int(ukc) if ukc == int(ukc) else ukc))
+        dm_ = [x for x in summary_rows if x["id"] == "demo-main"][0]
+        marks_ = []
+        if first_restr:
+            marks_.append((first_restr, "демо-судно: загрузка меньше 40 т с %s" % fmt(first_restr), "#2e7d32"))
+        if dm_["first_closure_date"]:
+            _c = date.fromisoformat(dm_["first_closure_date"])
+            marks_.append((_c, "демо-судно: плечо закрыто с %s" % fmt(_c), "#2e7d32"))
+        f.write(build_svg(dates, depth_by_reach, corridor, int(ukc) if ukc == int(ukc) else ukc, marks_))
 
     def cell_closure(s):
         if not s["first_closure_date"]:
