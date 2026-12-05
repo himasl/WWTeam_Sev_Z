@@ -62,7 +62,7 @@
 ```bash
 python3.12 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r requirements-stage4.txt
+python -m pip install -r requirements.txt
 python -m pytest -q
 python -m research.verify_service --stage5 --stage51
 python -m research.verify_multicarrier --openapi /tmp/zavoz-stage52-openapi.json

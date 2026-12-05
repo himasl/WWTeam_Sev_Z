@@ -1,3 +1,4 @@
+# Pinned dependencies for local runtime, tests, and research.
 annotated-doc==0.0.7
 annotated-types==0.8.0
 anyio==4.16.0
@@ -14,21 +15,24 @@ httpx==0.28.1
 hypothesis==6.140.2
 idna==3.21
 iniconfig==2.3.1
+joblib==1.5.3
 kiwisolver==1.5.1
 matplotlib==3.10.6
 numpy==2.2.6
 packaging==26.4
 pillow==13.0.0
 pluggy==1.7.0
-pydantic==2.12.4
 pydantic-core==2.41.5
+pydantic==2.12.4
 pygments==2.21.0
 pyparsing==3.3.3
 pytest==8.4.2
 python-dateutil==4.0.0
+scikit-learn==1.9.1
 scipy==1.15.3
 sortedcontainers==2.4.0
 starlette==0.50.0
+threadpoolctl==3.6.0
 typing-extensions==4.16.0
 typing-inspection==0.4.5
 tzdata==2026.6
