@@ -6,7 +6,7 @@ from pathlib import Path
 from .domain import InvalidInput
 from .stage93_corridor import (
     DEMO_CLEARANCE_CM, DEMO_D0, DEMO_QMAX, REACHES, SCENARIOS, corridor_rows,
-    demo_max_load, load_series,
+    conservative_forecast_depth, demo_max_load, load_series,
 )
 
 START_DATE = date(2026, 9, 15)
@@ -97,9 +97,43 @@ def _delivery_risk(forecast_depth, method, horizon, vessel_class, errors):
     }
 
 
-def rolling_depth_replay(path: Path, decision_date: date, vessel_class: str, *, show_after=False):
+def historical_uncertainty_margin(
+    corridor,
+    decision_date: date,
+    method: str,
+    horizon: int,
+    *,
+    fallback_cm: float = 10.0,
+):
+    """Use only matured as-of forecast errors; fall back to a stated scenario margin."""
+    if method not in {"trend", "persistence"} or type(horizon) is not int or horizon not in HORIZONS:
+        raise InvalidInput("unsupported forecast method or horizon")
+    conservative_forecast_depth(0, fallback_cm)
+    samples = _backtest_errors(corridor, decision_date)[method, horizon]
+    margin = max((max(0.0, -error) for _, error in samples), default=fallback_cm)
+    sample_through = max((target for target, _ in samples), default=None)
+    return {
+        "uncertainty_margin_cm": margin,
+        "sample_count": len(samples),
+        "sample_through": sample_through.isoformat() if sample_through else None,
+        "basis": "historical maximum forecast overestimate" if samples else "scenario assumption",
+    }
+
+
+def rolling_depth_replay(
+    path: Path,
+    decision_date: date,
+    vessel_class: str,
+    *,
+    show_after=False,
+    uncertainty_margin_cm: float | None = None,
+):
     if not START_DATE <= decision_date <= END_DATE:
         raise InvalidInput("decision date must be between 2026-09-15 and 2026-09-30")
+    if uncertainty_margin_cm is not None:
+        conservative_forecast_depth(0, uncertainty_margin_cm)
+        if vessel_class != "demo-main":
+            raise InvalidInput("forecast uncertainty mode requires the synthetic demo-main profile")
     series, _, _ = load_series(path)
     dates = sorted(set.intersection(*(set(series[reach]) for reach in REACHES)))
     corridor = [
@@ -133,7 +167,7 @@ def rolling_depth_replay(path: Path, decision_date: date, vessel_class: str, *, 
             depth, fallback = _depth_forecast(
                 known, method, (target_date - known[-1][0]).days,
             )
-            forecasts.append({
+            row = {
                 "method": method,
                 "horizon_days": horizon,
                 "target_date": target_date.isoformat(),
@@ -144,7 +178,17 @@ def rolling_depth_replay(path: Path, decision_date: date, vessel_class: str, *, 
                 "delivery_risk": _delivery_risk(
                     depth, method, horizon, vessel_class, errors,
                 ),
-            })
+            }
+            if uncertainty_margin_cm is not None:
+                lower_depth = conservative_forecast_depth(depth, uncertainty_margin_cm)
+                row["robust_capacity"] = {
+                    "uncertainty_margin_cm": uncertainty_margin_cm,
+                    "lower_depth_cm": lower_depth,
+                    "allowed_load_t": demo_max_load(lower_depth),
+                    "under_keel_clearance_cm": DEMO_CLEARANCE_CM,
+                    "type": "сценарное снижение прогноза; запас под килем учитывается отдельно",
+                }
+            forecasts.append(row)
     future_facts = [
         {
             "date": day.isoformat(),

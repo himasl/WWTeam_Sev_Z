@@ -9,6 +9,7 @@ import { canWrite, object, type Schema } from './api'
 import { DEPTH_STATIONS } from './depth-scenario'
 import { DepthRun, type IceInput } from './depth-run'
 import { Stage93Replay, type VesselClass } from './stage93-replay'
+import { ExtendedSeasonDepth } from './extended-season-depth'
 import { formatDate, formatNumber, url, useApiQuery, useWorkspace } from './workspace'
 import './geo-forecast.css'
 
@@ -908,6 +909,7 @@ export function Forecasts({ compact = false }: { compact?: boolean }) {
     {!compact && <HydrologyImport key={libraryKey(profile.organization_id, profile.role)}
       onActive={setFileActive} vesselClass={stage93VesselClass} />}
     {!compact && legacy && !fileActive && <Stage9Archive />}
+    {!compact && legacy && !fileActive && <ExtendedSeasonDepth />}
     {!compact && legacy && <Stage93Replay
       vesselClass={stage93VesselClass} onVesselClassChange={setStage93VesselClass} />}
     {(compact || !fileActive) &&

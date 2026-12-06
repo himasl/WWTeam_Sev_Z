@@ -3,6 +3,8 @@
 import csv
 from datetime import date
 
+from .stage9_transport import conservative_forecast_depth
+
 REACHES = ("Усть-Куйга — Северный", "Северный — Нижнеянск")
 SCENARIOS = (
     {"id": "demo-main", "label": "Демо-судно (синтетика), порожнём 100 см",

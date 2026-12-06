@@ -1,0 +1,151 @@
+record_type,strategy,decision_cut,departure_date,metric,value,unit,provenance,details
+summary,baseline,,,доставлено,0,т,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,Исходный план без системы
+summary,baseline,,,недоотпуск,120,т,MODEL + SYNTHETIC_DEMAND,Исходный план без системы
+summary,baseline,,,расход_прошедших_рейсов,0,RUB,MODEL + SYNTHETIC_TARIFFS,Исходный план без системы
+summary,baseline,,,номинальная_стоимость_плана,240000,RUB,MODEL + SYNTHETIC_TARIFFS,Исходный план без системы
+summary,baseline,,,доставка_рекой,0,т,MODEL + SYNTHETIC,Исходный план без системы
+summary,baseline,,,доставка_авто,0,т,MODEL + SYNTHETIC,Исходный план без системы
+summary,baseline,,,загрузка_всего_доступного_флота,0.0,%,MODEL + SYNTHETIC_CAPACITY,Исходный план без системы
+summary,baseline,,,дополнительные_авторейсы,0,рейс,MODEL + SYNTHETIC,Исходный план без системы
+summary,baseline,,,запланированные_речные_рейсы,3,рейс,SYNTHETIC_PLAN,Исходный план без системы
+summary,baseline,,,запланированные_авторейсы,0,рейс,SYNTHETIC_PLAN,Исходный план без системы
+summary,baseline,,,рейсы_прошли_независимую_проверку,0,рейс,MODEL_ON_PUBLIC_OBSERVATIONS,Исходный план без системы
+summary,baseline,,,рейсы_отклонены_симулятором,3,рейс,MODEL_ON_PUBLIC_OBSERVATIONS,Исходный план без системы
+summary,baseline,,,простой_часы,нет данных,h,UNAVAILABLE,нет календаря/журнала времени
+summary,reactive,,,доставлено,87,т,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,Сильная реактивная эвристика
+summary,reactive,,,недоотпуск,33,т,MODEL + SYNTHETIC_DEMAND,Сильная реактивная эвристика
+summary,reactive,,,расход_прошедших_рейсов,195000,RUB,MODEL + SYNTHETIC_TARIFFS,Сильная реактивная эвристика
+summary,reactive,,,номинальная_стоимость_плана,261000,RUB,MODEL + SYNTHETIC_TARIFFS,Сильная реактивная эвристика
+summary,reactive,,,доставка_рекой,66,т,MODEL + SYNTHETIC,Сильная реактивная эвристика
+summary,reactive,,,доставка_авто,21,т,MODEL + SYNTHETIC,Сильная реактивная эвристика
+summary,reactive,,,загрузка_всего_доступного_флота,36.25,%,MODEL + SYNTHETIC_CAPACITY,Сильная реактивная эвристика
+summary,reactive,,,дополнительные_авторейсы,3,рейс,MODEL + SYNTHETIC,Сильная реактивная эвристика
+summary,reactive,,,запланированные_речные_рейсы,3,рейс,SYNTHETIC_PLAN,Сильная реактивная эвристика
+summary,reactive,,,запланированные_авторейсы,3,рейс,SYNTHETIC_PLAN,Сильная реактивная эвристика
+summary,reactive,,,рейсы_прошли_независимую_проверку,5,рейс,MODEL_ON_PUBLIC_OBSERVATIONS,Сильная реактивная эвристика
+summary,reactive,,,рейсы_отклонены_симулятором,1,рейс,MODEL_ON_PUBLIC_OBSERVATIONS,Сильная реактивная эвристика
+summary,reactive,,,простой_часы,нет данных,h,UNAVAILABLE,нет календаря/журнала времени
+summary,milp,,,доставлено,87,т,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,Trend + MILP
+summary,milp,,,недоотпуск,33,т,MODEL + SYNTHETIC_DEMAND,Trend + MILP
+summary,milp,,,расход_прошедших_рейсов,207000,RUB,MODEL + SYNTHETIC_TARIFFS,Trend + MILP
+summary,milp,,,номинальная_стоимость_плана,273000,RUB,MODEL + SYNTHETIC_TARIFFS,Trend + MILP
+summary,milp,,,доставка_рекой,54,т,MODEL + SYNTHETIC,Trend + MILP
+summary,milp,,,доставка_авто,33,т,MODEL + SYNTHETIC,Trend + MILP
+summary,milp,,,загрузка_всего_доступного_флота,36.25,%,MODEL + SYNTHETIC_CAPACITY,Trend + MILP
+summary,milp,,,дополнительные_авторейсы,3,рейс,MODEL + SYNTHETIC,Trend + MILP
+summary,milp,,,запланированные_речные_рейсы,3,рейс,SYNTHETIC_PLAN,Trend + MILP
+summary,milp,,,запланированные_авторейсы,3,рейс,SYNTHETIC_PLAN,Trend + MILP
+summary,milp,,,рейсы_прошли_независимую_проверку,5,рейс,MODEL_ON_PUBLIC_OBSERVATIONS,Trend + MILP
+summary,milp,,,рейсы_отклонены_симулятором,1,рейс,MODEL_ON_PUBLIC_OBSERVATIONS,Trend + MILP
+summary,milp,,,простой_часы,нет данных,h,UNAVAILABLE,нет календаря/журнала времени
+voyage,baseline,2026-09-20,2026-09-21,known_depth_cm,160.0,cm,FACT,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-20,2026-09-21,forecast_depth_cm,,cm,MODEL_ON_PUBLIC_OBSERVATIONS,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-20,2026-09-21,decision_river_capacity_t,,t,MODEL + SYNTHETIC_VESSEL,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-20,2026-09-21,actual_depth_cm,160.0,cm,FACT,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-20,2026-09-21,actual_river_capacity_t,33,t,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-20,2026-09-21,planned_river_t,40,t,MODEL_PLAN,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-20,2026-09-21,planned_road_t,0,t,MODEL_PLAN,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-20,2026-09-21,accepted_river_t,0,t,INDEPENDENT_SIMULATOR,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-20,2026-09-21,accepted_road_t,0,t,INDEPENDENT_SIMULATOR,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-20,2026-09-21,delivered_t,0,t,INDEPENDENT_SIMULATOR,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-20,2026-09-21,shortage_t,40,t,INDEPENDENT_SIMULATOR,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-20,2026-09-21,simulated_cost_rub,0,RUB,INDEPENDENT_SIMULATOR + SYNTHETIC_TARIFFS,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-21,2026-09-22,known_depth_cm,160.0,cm,FACT,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-21,2026-09-22,forecast_depth_cm,,cm,MODEL_ON_PUBLIC_OBSERVATIONS,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-21,2026-09-22,decision_river_capacity_t,,t,MODEL + SYNTHETIC_VESSEL,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-21,2026-09-22,actual_depth_cm,160.0,cm,FACT,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-21,2026-09-22,actual_river_capacity_t,33,t,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-21,2026-09-22,planned_river_t,40,t,MODEL_PLAN,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-21,2026-09-22,planned_road_t,0,t,MODEL_PLAN,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-21,2026-09-22,accepted_river_t,0,t,INDEPENDENT_SIMULATOR,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-21,2026-09-22,accepted_road_t,0,t,INDEPENDENT_SIMULATOR,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-21,2026-09-22,delivered_t,0,t,INDEPENDENT_SIMULATOR,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-21,2026-09-22,shortage_t,40,t,INDEPENDENT_SIMULATOR,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-21,2026-09-22,simulated_cost_rub,0,RUB,INDEPENDENT_SIMULATOR + SYNTHETIC_TARIFFS,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-22,2026-09-23,known_depth_cm,160.0,cm,FACT,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-22,2026-09-23,forecast_depth_cm,,cm,MODEL_ON_PUBLIC_OBSERVATIONS,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-22,2026-09-23,decision_river_capacity_t,,t,MODEL + SYNTHETIC_VESSEL,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-22,2026-09-23,actual_depth_cm,155.0,cm,FACT,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-22,2026-09-23,actual_river_capacity_t,30,t,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-22,2026-09-23,planned_river_t,40,t,MODEL_PLAN,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-22,2026-09-23,planned_road_t,0,t,MODEL_PLAN,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-22,2026-09-23,accepted_river_t,0,t,INDEPENDENT_SIMULATOR,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-22,2026-09-23,accepted_road_t,0,t,INDEPENDENT_SIMULATOR,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-22,2026-09-23,delivered_t,0,t,INDEPENDENT_SIMULATOR,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-22,2026-09-23,shortage_t,40,t,INDEPENDENT_SIMULATOR,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,baseline,2026-09-22,2026-09-23,simulated_cost_rub,0,RUB,INDEPENDENT_SIMULATOR + SYNTHETIC_TARIFFS,plan_status=fixed_original_plan; river_pass=False; road_pass=
+voyage,reactive,2026-09-20,2026-09-21,known_depth_cm,160.0,cm,FACT,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-20,2026-09-21,forecast_depth_cm,,cm,MODEL_ON_PUBLIC_OBSERVATIONS,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-20,2026-09-21,decision_river_capacity_t,33,t,MODEL + SYNTHETIC_VESSEL,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-20,2026-09-21,actual_depth_cm,160.0,cm,FACT,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-20,2026-09-21,actual_river_capacity_t,33,t,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-20,2026-09-21,planned_river_t,33,t,MODEL_PLAN,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-20,2026-09-21,planned_road_t,7,t,MODEL_PLAN,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-20,2026-09-21,accepted_river_t,33,t,INDEPENDENT_SIMULATOR,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-20,2026-09-21,accepted_road_t,7,t,INDEPENDENT_SIMULATOR,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-20,2026-09-21,delivered_t,40,t,INDEPENDENT_SIMULATOR,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-20,2026-09-21,shortage_t,0,t,INDEPENDENT_SIMULATOR,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-20,2026-09-21,simulated_cost_rub,87000,RUB,INDEPENDENT_SIMULATOR + SYNTHETIC_TARIFFS,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-21,2026-09-22,known_depth_cm,160.0,cm,FACT,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-21,2026-09-22,forecast_depth_cm,,cm,MODEL_ON_PUBLIC_OBSERVATIONS,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-21,2026-09-22,decision_river_capacity_t,33,t,MODEL + SYNTHETIC_VESSEL,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-21,2026-09-22,actual_depth_cm,160.0,cm,FACT,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-21,2026-09-22,actual_river_capacity_t,33,t,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-21,2026-09-22,planned_river_t,33,t,MODEL_PLAN,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-21,2026-09-22,planned_road_t,7,t,MODEL_PLAN,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-21,2026-09-22,accepted_river_t,33,t,INDEPENDENT_SIMULATOR,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-21,2026-09-22,accepted_road_t,7,t,INDEPENDENT_SIMULATOR,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-21,2026-09-22,delivered_t,40,t,INDEPENDENT_SIMULATOR,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-21,2026-09-22,shortage_t,0,t,INDEPENDENT_SIMULATOR,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-21,2026-09-22,simulated_cost_rub,87000,RUB,INDEPENDENT_SIMULATOR + SYNTHETIC_TARIFFS,plan_status=heuristic_strong; river_pass=True; road_pass=True
+voyage,reactive,2026-09-22,2026-09-23,known_depth_cm,160.0,cm,FACT,plan_status=heuristic_strong; river_pass=False; road_pass=True
+voyage,reactive,2026-09-22,2026-09-23,forecast_depth_cm,,cm,MODEL_ON_PUBLIC_OBSERVATIONS,plan_status=heuristic_strong; river_pass=False; road_pass=True
+voyage,reactive,2026-09-22,2026-09-23,decision_river_capacity_t,33,t,MODEL + SYNTHETIC_VESSEL,plan_status=heuristic_strong; river_pass=False; road_pass=True
+voyage,reactive,2026-09-22,2026-09-23,actual_depth_cm,155.0,cm,FACT,plan_status=heuristic_strong; river_pass=False; road_pass=True
+voyage,reactive,2026-09-22,2026-09-23,actual_river_capacity_t,30,t,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,plan_status=heuristic_strong; river_pass=False; road_pass=True
+voyage,reactive,2026-09-22,2026-09-23,planned_river_t,33,t,MODEL_PLAN,plan_status=heuristic_strong; river_pass=False; road_pass=True
+voyage,reactive,2026-09-22,2026-09-23,planned_road_t,7,t,MODEL_PLAN,plan_status=heuristic_strong; river_pass=False; road_pass=True
+voyage,reactive,2026-09-22,2026-09-23,accepted_river_t,0,t,INDEPENDENT_SIMULATOR,plan_status=heuristic_strong; river_pass=False; road_pass=True
+voyage,reactive,2026-09-22,2026-09-23,accepted_road_t,7,t,INDEPENDENT_SIMULATOR,plan_status=heuristic_strong; river_pass=False; road_pass=True
+voyage,reactive,2026-09-22,2026-09-23,delivered_t,7,t,INDEPENDENT_SIMULATOR,plan_status=heuristic_strong; river_pass=False; road_pass=True
+voyage,reactive,2026-09-22,2026-09-23,shortage_t,33,t,INDEPENDENT_SIMULATOR,plan_status=heuristic_strong; river_pass=False; road_pass=True
+voyage,reactive,2026-09-22,2026-09-23,simulated_cost_rub,21000,RUB,INDEPENDENT_SIMULATOR + SYNTHETIC_TARIFFS,plan_status=heuristic_strong; river_pass=False; road_pass=True
+voyage,milp,2026-09-20,2026-09-21,known_depth_cm,160.0,cm,FACT,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-20,2026-09-21,forecast_depth_cm,150.0,cm,MODEL_ON_PUBLIC_OBSERVATIONS,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-20,2026-09-21,decision_river_capacity_t,26,t,MODEL + SYNTHETIC_VESSEL,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-20,2026-09-21,actual_depth_cm,160.0,cm,FACT,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-20,2026-09-21,actual_river_capacity_t,33,t,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-20,2026-09-21,planned_river_t,26,t,MODEL_PLAN,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-20,2026-09-21,planned_road_t,14,t,MODEL_PLAN,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-20,2026-09-21,accepted_river_t,26,t,INDEPENDENT_SIMULATOR,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-20,2026-09-21,accepted_road_t,14,t,INDEPENDENT_SIMULATOR,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-20,2026-09-21,delivered_t,40,t,INDEPENDENT_SIMULATOR,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-20,2026-09-21,shortage_t,0,t,INDEPENDENT_SIMULATOR,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-20,2026-09-21,simulated_cost_rub,94000,RUB,INDEPENDENT_SIMULATOR + SYNTHETIC_TARIFFS,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-21,2026-09-22,known_depth_cm,160.0,cm,FACT,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-21,2026-09-22,forecast_depth_cm,152.5,cm,MODEL_ON_PUBLIC_OBSERVATIONS,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-21,2026-09-22,decision_river_capacity_t,28,t,MODEL + SYNTHETIC_VESSEL,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-21,2026-09-22,actual_depth_cm,160.0,cm,FACT,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-21,2026-09-22,actual_river_capacity_t,33,t,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-21,2026-09-22,planned_river_t,28,t,MODEL_PLAN,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-21,2026-09-22,planned_road_t,12,t,MODEL_PLAN,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-21,2026-09-22,accepted_river_t,28,t,INDEPENDENT_SIMULATOR,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-21,2026-09-22,accepted_road_t,12,t,INDEPENDENT_SIMULATOR,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-21,2026-09-22,delivered_t,40,t,INDEPENDENT_SIMULATOR,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-21,2026-09-22,shortage_t,0,t,INDEPENDENT_SIMULATOR,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-21,2026-09-22,simulated_cost_rub,92000,RUB,INDEPENDENT_SIMULATOR + SYNTHETIC_TARIFFS,plan_status=optimal; river_pass=True; road_pass=True
+voyage,milp,2026-09-22,2026-09-23,known_depth_cm,160.0,cm,FACT,plan_status=optimal; river_pass=False; road_pass=True
+voyage,milp,2026-09-22,2026-09-23,forecast_depth_cm,160.0,cm,MODEL_ON_PUBLIC_OBSERVATIONS,plan_status=optimal; river_pass=False; road_pass=True
+voyage,milp,2026-09-22,2026-09-23,decision_river_capacity_t,33,t,MODEL + SYNTHETIC_VESSEL,plan_status=optimal; river_pass=False; road_pass=True
+voyage,milp,2026-09-22,2026-09-23,actual_depth_cm,155.0,cm,FACT,plan_status=optimal; river_pass=False; road_pass=True
+voyage,milp,2026-09-22,2026-09-23,actual_river_capacity_t,30,t,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,plan_status=optimal; river_pass=False; road_pass=True
+voyage,milp,2026-09-22,2026-09-23,planned_river_t,33,t,MODEL_PLAN,plan_status=optimal; river_pass=False; road_pass=True
+voyage,milp,2026-09-22,2026-09-23,planned_road_t,7,t,MODEL_PLAN,plan_status=optimal; river_pass=False; road_pass=True
+voyage,milp,2026-09-22,2026-09-23,accepted_river_t,0,t,INDEPENDENT_SIMULATOR,plan_status=optimal; river_pass=False; road_pass=True
+voyage,milp,2026-09-22,2026-09-23,accepted_road_t,7,t,INDEPENDENT_SIMULATOR,plan_status=optimal; river_pass=False; road_pass=True
+voyage,milp,2026-09-22,2026-09-23,delivered_t,7,t,INDEPENDENT_SIMULATOR,plan_status=optimal; river_pass=False; road_pass=True
+voyage,milp,2026-09-22,2026-09-23,shortage_t,33,t,INDEPENDENT_SIMULATOR,plan_status=optimal; river_pass=False; road_pass=True
+voyage,milp,2026-09-22,2026-09-23,simulated_cost_rub,21000,RUB,INDEPENDENT_SIMULATOR + SYNTHETIC_TARIFFS,plan_status=optimal; river_pass=False; road_pass=True
+initial_forecast_plan,milp,2026-09-20,2026-09-21,initial_forecast_capacity_and_plan,depth=150.0; river_cap=26,cm;t,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,"только сведения до cut, предварительный план пересчитывается перед новым рейсом"
+initial_forecast_plan,milp,2026-09-20,2026-09-22,initial_forecast_capacity_and_plan,depth=140.0; river_cap=20,cm;t,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,"только сведения до cut, предварительный план пересчитывается перед новым рейсом"
+initial_forecast_plan,milp,2026-09-20,2026-09-23,initial_forecast_capacity_and_plan,depth=130.0; river_cap=13,cm;t,MODEL_ON_PUBLIC_OBSERVATIONS + SYNTHETIC,"только сведения до cut, предварительный план пересчитывается перед новым рейсом"

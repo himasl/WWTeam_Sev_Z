@@ -1,0 +1,73 @@
+reach_id,horizon_days,model,train_n,validation_n,test_n,train_target_end,validation_target_range,test_target_range,status,validation_mae_cm,validation_rmse_cm,test_mae_cm,test_rmse_cm,test_bias_cm_predicted_minus_actual,notes
+adycha-ust-kuyga,1,persistence,42,25,15,2026-07-31,2026-08-03..2026-08-31,2026-09-01..2026-09-16,evaluated,17.2,25.768,1.667,2.887,1.667,single 2026 season; censored >N labels excluded; no cross-season validation
+adycha-ust-kuyga,1,trend,42,25,15,2026-07-31,2026-08-03..2026-08-31,2026-09-01..2026-09-16,evaluated,18.4,26.336,2.611,3.125,-0.611,single 2026 season; censored >N labels excluded; no cross-season validation
+adycha-ust-kuyga,1,ridge_ar,42,25,15,2026-07-31,2026-08-03..2026-08-31,2026-09-01..2026-09-16,evaluated,20.753,26.26,18.745,18.935,18.745,single 2026 season; censored >N labels excluded; no cross-season validation
+adycha-ust-kuyga,1,hist_gradient_boosting,42,25,15,2026-07-31,2026-08-03..2026-08-31,2026-09-01..2026-09-16,evaluated,29.254,35.552,64.487,64.802,64.487,single 2026 season; censored >N labels excluded; no cross-season validation
+adycha-ust-kuyga,2,persistence,41,25,15,2026-07-31,2026-08-03..2026-08-31,2026-09-01..2026-09-16,evaluated,27.2,38.131,3.667,5.0,3.667,single 2026 season; censored >N labels excluded; no cross-season validation
+adycha-ust-kuyga,2,trend,41,25,15,2026-07-31,2026-08-03..2026-08-31,2026-09-01..2026-09-16,evaluated,38.867,50.507,4.444,5.2,-1.111,single 2026 season; censored >N labels excluded; no cross-season validation
+adycha-ust-kuyga,2,ridge_ar,41,25,15,2026-07-31,2026-08-03..2026-08-31,2026-09-01..2026-09-16,evaluated,28.176,35.603,26.023,26.165,26.023,single 2026 season; censored >N labels excluded; no cross-season validation
+adycha-ust-kuyga,2,hist_gradient_boosting,41,25,15,2026-07-31,2026-08-03..2026-08-31,2026-09-01..2026-09-16,evaluated,37.195,43.005,74.1,74.894,74.1,single 2026 season; censored >N labels excluded; no cross-season validation
+adycha-ust-kuyga,3,persistence,40,25,15,2026-07-31,2026-08-03..2026-08-31,2026-09-01..2026-09-16,evaluated,33.8,45.31,6.667,8.944,6.667,single 2026 season; censored >N labels excluded; no cross-season validation
+adycha-ust-kuyga,3,trend,40,25,15,2026-07-31,2026-08-03..2026-08-31,2026-09-01..2026-09-16,evaluated,53.8,72.35,5.667,6.708,-2.0,single 2026 season; censored >N labels excluded; no cross-season validation
+adycha-ust-kuyga,3,ridge_ar,40,25,15,2026-07-31,2026-08-03..2026-08-31,2026-09-01..2026-09-16,evaluated,33.033,41.788,40.724,41.268,40.724,single 2026 season; censored >N labels excluded; no cross-season validation
+adycha-ust-kuyga,3,hist_gradient_boosting,40,25,15,2026-07-31,2026-08-03..2026-08-31,2026-09-01..2026-09-16,evaluated,42.618,50.664,97.441,97.976,97.441,single 2026 season; censored >N labels excluded; no cross-season validation
+batagay-adycha,1,persistence,48,21,16,2026-07-30,2026-08-05..2026-08-28,2026-09-01..2026-09-16,evaluated,13.333,20.237,5.0,12.87,4.375,single 2026 season; censored >N labels excluded; no cross-season validation
+batagay-adycha,1,trend,48,21,16,2026-07-30,2026-08-05..2026-08-28,2026-09-01..2026-09-16,evaluated,17.358,26.28,5.375,11.822,1.812,single 2026 season; censored >N labels excluded; no cross-season validation
+batagay-adycha,1,ridge_ar,48,21,16,2026-07-30,2026-08-05..2026-08-28,2026-09-01..2026-09-16,evaluated,18.343,35.014,15.995,31.269,15.995,single 2026 season; censored >N labels excluded; no cross-season validation
+batagay-adycha,1,hist_gradient_boosting,48,21,16,2026-07-30,2026-08-05..2026-08-28,2026-09-01..2026-09-16,evaluated,21.889,25.817,24.294,29.229,23.536,single 2026 season; censored >N labels excluded; no cross-season validation
+batagay-adycha,2,persistence,47,21,16,2026-07-30,2026-08-05..2026-08-28,2026-09-01..2026-09-16,evaluated,21.905,32.95,9.375,19.121,8.75,single 2026 season; censored >N labels excluded; no cross-season validation
+batagay-adycha,2,trend,47,21,16,2026-07-30,2026-08-05..2026-08-28,2026-09-01..2026-09-16,evaluated,43.039,58.639,9.812,16.238,3.312,single 2026 season; censored >N labels excluded; no cross-season validation
+batagay-adycha,2,ridge_ar,47,21,16,2026-07-30,2026-08-05..2026-08-28,2026-09-01..2026-09-16,evaluated,29.969,53.879,29.172,45.628,29.172,single 2026 season; censored >N labels excluded; no cross-season validation
+batagay-adycha,2,hist_gradient_boosting,47,21,16,2026-07-30,2026-08-05..2026-08-28,2026-09-01..2026-09-16,evaluated,30.929,33.755,36.166,41.15,35.637,single 2026 season; censored >N labels excluded; no cross-season validation
+batagay-adycha,3,persistence,46,21,16,2026-07-30,2026-08-05..2026-08-28,2026-09-01..2026-09-16,evaluated,26.19,38.853,13.438,24.463,12.812,single 2026 season; censored >N labels excluded; no cross-season validation
+batagay-adycha,3,trend,46,21,16,2026-07-30,2026-08-05..2026-08-28,2026-09-01..2026-09-16,evaluated,68.469,88.567,13.469,19.681,3.719,single 2026 season; censored >N labels excluded; no cross-season validation
+batagay-adycha,3,ridge_ar,46,21,16,2026-07-30,2026-08-05..2026-08-28,2026-09-01..2026-09-16,evaluated,30.207,50.286,35.795,46.474,35.795,single 2026 season; censored >N labels excluded; no cross-season validation
+batagay-adycha,3,hist_gradient_boosting,46,21,16,2026-07-30,2026-08-05..2026-08-28,2026-09-01..2026-09-16,evaluated,25.904,32.056,46.019,48.214,46.019,single 2026 season; censored >N labels excluded; no cross-season validation
+nizhneyansk-udey,1,persistence,0,19,27,,2026-08-07..2026-08-31,2026-09-01..2026-09-30,evaluated,9.474,14.51,11.481,20.994,1.111,single 2026 season; censored >N labels excluded; no cross-season validation
+nizhneyansk-udey,1,trend,0,19,27,,2026-08-07..2026-08-31,2026-09-01..2026-09-30,evaluated,14.123,20.373,20.63,29.555,-0.667,single 2026 season; censored >N labels excluded; no cross-season validation
+nizhneyansk-udey,1,ridge_ar,0,19,27,,,,insufficient_train_samples,,,,,,
+nizhneyansk-udey,1,hist_gradient_boosting,0,19,27,,,,insufficient_train_samples,,,,,,
+nizhneyansk-udey,2,persistence,0,19,27,,2026-08-07..2026-08-31,2026-09-01..2026-09-30,evaluated,14.211,18.209,22.222,30.792,2.963,single 2026 season; censored >N labels excluded; no cross-season validation
+nizhneyansk-udey,2,trend,0,19,27,,2026-08-07..2026-08-31,2026-09-01..2026-09-30,evaluated,22.281,29.389,38.519,52.795,2.0,single 2026 season; censored >N labels excluded; no cross-season validation
+nizhneyansk-udey,2,ridge_ar,0,19,27,,,,insufficient_train_samples,,,,,,
+nizhneyansk-udey,2,hist_gradient_boosting,0,19,27,,,,insufficient_train_samples,,,,,,
+nizhneyansk-udey,3,persistence,0,19,27,,2026-08-07..2026-08-31,2026-09-01..2026-09-30,evaluated,11.579,16.543,24.444,31.623,5.185,single 2026 season; censored >N labels excluded; no cross-season validation
+nizhneyansk-udey,3,trend,0,19,27,,2026-08-07..2026-08-31,2026-09-01..2026-09-30,evaluated,22.368,28.308,47.37,63.834,8.741,single 2026 season; censored >N labels excluded; no cross-season validation
+nizhneyansk-udey,3,ridge_ar,0,19,27,,,,insufficient_train_samples,,,,,,
+nizhneyansk-udey,3,hist_gradient_boosting,0,19,27,,,,insufficient_train_samples,,,,,,
+severny-nizhneyansk,1,persistence,15,21,30,2026-07-29,2026-08-03..2026-08-31,2026-09-01..2026-09-30,evaluated,10.952,14.31,7.0,10.083,4.667,single 2026 season; censored >N labels excluded; no cross-season validation
+severny-nizhneyansk,1,trend,15,21,30,2026-07-29,2026-08-03..2026-08-31,2026-09-01..2026-09-30,evaluated,10.017,15.074,6.333,9.152,0.167,single 2026 season; censored >N labels excluded; no cross-season validation
+severny-nizhneyansk,1,ridge_ar,15,21,30,,,,insufficient_train_samples,,,,,,
+severny-nizhneyansk,1,hist_gradient_boosting,15,21,30,,,,insufficient_train_samples,,,,,,
+severny-nizhneyansk,2,persistence,14,21,30,2026-07-29,2026-08-03..2026-08-31,2026-09-01..2026-09-30,evaluated,19.524,23.805,13.833,17.678,9.167,single 2026 season; censored >N labels excluded; no cross-season validation
+severny-nizhneyansk,2,trend,14,21,30,2026-07-29,2026-08-03..2026-08-31,2026-09-01..2026-09-30,evaluated,18.605,26.056,13.0,17.369,0.333,single 2026 season; censored >N labels excluded; no cross-season validation
+severny-nizhneyansk,2,ridge_ar,14,21,30,,,,insufficient_train_samples,,,,,,
+severny-nizhneyansk,2,hist_gradient_boosting,14,21,30,,,,insufficient_train_samples,,,,,,
+severny-nizhneyansk,3,persistence,13,21,30,2026-07-29,2026-08-03..2026-08-31,2026-09-01..2026-09-30,evaluated,26.667,32.071,19.667,24.393,13.667,single 2026 season; censored >N labels excluded; no cross-season validation
+severny-nizhneyansk,3,trend,13,21,30,2026-07-29,2026-08-03..2026-08-31,2026-09-01..2026-09-30,evaluated,27.194,38.253,19.167,24.95,1.667,single 2026 season; censored >N labels excluded; no cross-season validation
+severny-nizhneyansk,3,ridge_ar,13,21,30,,,,insufficient_train_samples,,,,,,
+severny-nizhneyansk,3,hist_gradient_boosting,13,21,30,,,,insufficient_train_samples,,,,,,
+udey-yana-gulf,1,persistence,9,31,30,2026-07-31,2026-08-01..2026-08-31,2026-09-01..2026-09-30,evaluated,33.548,46.089,32.5,44.991,-1.5,single 2026 season; censored >N labels excluded; no cross-season validation
+udey-yana-gulf,1,trend,9,31,30,2026-07-31,2026-08-01..2026-08-31,2026-09-01..2026-09-30,evaluated,44.516,61.168,48.0,61.661,-2.667,single 2026 season; censored >N labels excluded; no cross-season validation
+udey-yana-gulf,1,ridge_ar,9,31,30,,,,insufficient_train_samples,,,,,,
+udey-yana-gulf,1,hist_gradient_boosting,9,31,30,,,,insufficient_train_samples,,,,,,
+udey-yana-gulf,2,persistence,8,31,30,2026-07-31,2026-08-01..2026-08-31,2026-09-01..2026-09-30,evaluated,49.677,59.446,41.167,52.273,-3.167,single 2026 season; censored >N labels excluded; no cross-season validation
+udey-yana-gulf,2,trend,8,31,30,2026-07-31,2026-08-01..2026-08-31,2026-09-01..2026-09-30,evaluated,79.194,97.91,64.833,88.001,-9.167,single 2026 season; censored >N labels excluded; no cross-season validation
+udey-yana-gulf,2,ridge_ar,8,31,30,,,,insufficient_train_samples,,,,,,
+udey-yana-gulf,2,hist_gradient_boosting,8,31,30,,,,insufficient_train_samples,,,,,,
+udey-yana-gulf,3,persistence,7,31,30,2026-07-31,2026-08-01..2026-08-31,2026-09-01..2026-09-30,evaluated,48.065,56.383,44.833,60.67,0.833,single 2026 season; censored >N labels excluded; no cross-season validation
+udey-yana-gulf,3,trend,7,31,30,2026-07-31,2026-08-01..2026-08-31,2026-09-01..2026-09-30,evaluated,91.532,111.571,95.083,123.367,1.75,single 2026 season; censored >N labels excluded; no cross-season validation
+udey-yana-gulf,3,ridge_ar,7,31,30,,,,insufficient_train_samples,,,,,,
+udey-yana-gulf,3,hist_gradient_boosting,7,31,30,,,,insufficient_train_samples,,,,,,
+ust-kuyga-severny,1,persistence,16,20,30,2026-07-28,2026-08-03..2026-08-31,2026-09-01..2026-09-30,evaluated,12.25,21.708,11.167,15.572,5.167,single 2026 season; censored >N labels excluded; no cross-season validation
+ust-kuyga-severny,1,trend,16,20,30,2026-07-28,2026-08-03..2026-08-31,2026-09-01..2026-09-30,evaluated,16.381,23.187,12.333,16.993,-0.5,single 2026 season; censored >N labels excluded; no cross-season validation
+ust-kuyga-severny,1,ridge_ar,16,20,30,,,,insufficient_train_samples,,,,,,
+ust-kuyga-severny,1,hist_gradient_boosting,16,20,30,,,,insufficient_train_samples,,,,,,
+ust-kuyga-severny,2,persistence,15,20,30,2026-07-28,2026-08-03..2026-08-31,2026-09-01..2026-09-30,evaluated,24.25,35.725,20.333,24.597,10.333,single 2026 season; censored >N labels excluded; no cross-season validation
+ust-kuyga-severny,2,trend,15,20,30,2026-07-28,2026-08-03..2026-08-31,2026-09-01..2026-09-30,evaluated,32.512,43.206,22.0,29.155,-2.0,single 2026 season; censored >N labels excluded; no cross-season validation
+ust-kuyga-severny,2,ridge_ar,15,20,30,,,,insufficient_train_samples,,,,,,
+ust-kuyga-severny,2,hist_gradient_boosting,15,20,30,,,,insufficient_train_samples,,,,,,
+ust-kuyga-severny,3,persistence,14,20,30,2026-07-28,2026-08-03..2026-08-31,2026-09-01..2026-09-30,evaluated,31.5,44.721,29.833,33.653,16.5,single 2026 season; censored >N labels excluded; no cross-season validation
+ust-kuyga-severny,3,trend,14,20,30,2026-07-28,2026-08-03..2026-08-31,2026-09-01..2026-09-30,evaluated,45.393,59.523,31.917,40.766,-2.25,single 2026 season; censored >N labels excluded; no cross-season validation
+ust-kuyga-severny,3,ridge_ar,14,20,30,,,,insufficient_train_samples,,,,,,
+ust-kuyga-severny,3,hist_gradient_boosting,14,20,30,,,,insufficient_train_samples,,,,,,

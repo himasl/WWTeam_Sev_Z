@@ -49,6 +49,12 @@ class Stage91Input(BaseModel):
     static_scenario: bool = False
     ice: Literal["unknown", "open_water", "freeze_up", "temperature_scenario"]
     road_availability: Literal["road", "winter", "closed"] = "road"
+    uncertainty_margin_cm: Annotated[
+        float, Field(
+            strict=True, ge=0, le=100000, allow_inf_nan=False,
+            description="Forecast-depth planning margin; physical under-keel clearance is applied separately. 0 preserves prior behavior.",
+        )
+    ] = 0.0
     ice_readings: Annotated[list[IceReading], Field(max_length=42)] = Field(default_factory=list)
     clearance_cm: Annotated[int, Field(strict=True, ge=1, le=1000)]
     readings: Annotated[list[DepthReading], Field(min_length=1, max_length=2400)]
@@ -187,7 +193,13 @@ def _explanation_inputs(problem, body, river, points, gates, anchor):
             "threshold_depth_cm": threshold,
             "threshold_source": "модель; синтетическая кривая осадки и запас под килём",
             "allowed_load_t": gate["capacity_t"],
-            "allowed_load_source": "модель; Stage 9.1 адаптер ограничений",
+            "uncertainty_margin_cm": body.uncertainty_margin_cm,
+            "uncertainty_margin_source": "request scenario value (0 disables adjustment); calibration is not verified",
+            "planning_depth_cm": (
+                None if trigger is None else
+                max(0.0, trigger.fairway_depth_cm - body.uncertainty_margin_cm)
+            ),
+            "allowed_load_source": "модель; Stage 9.1 адаптер ограничений; опциональный запас неопределённости прогноза",
             "original_capacity_t": leg.capacity,
             "original_draft_cm": leg.draft_cm,
             "original_allowed_cm": leg.allowed_cm,
@@ -237,7 +249,8 @@ def prepare_depth_run(store, body, actor):
     anchor = body.cut - (problem.as_of // 3) * DAY
     revised, gates = tighten(problem, cut=body.cut, anchor=anchor, points=tuple(points),
                              river=river, road=road, static_scenario=body.static_scenario,
-                             allow_uncalibrated_ice_scenario=body.ice == "temperature_scenario")
+                             allow_uncalibrated_ice_scenario=body.ice == "temperature_scenario",
+                             uncertainty_margin_cm=body.uncertainty_margin_cm)
     # The separate run scope must not implicitly move the selected planning scenario or stale its drafts.
     context = {"map": None, "preflight": preflight(revised), "base_snapshot_id": base["id"],
                "forecast_id": store.put_forecast(forecast), "provenance": "SYNTHETIC",
@@ -245,6 +258,8 @@ def prepare_depth_run(store, body, actor):
                    "explicit static worst-depth sensitivity"
                    if body.static_scenario else "dated slot-specific depth forecast"
                ),
+               "uncertainty_margin_cm": body.uncertainty_margin_cm,
+               "uncertainty_margin_source": "request scenario value (0 disables adjustment); calibration is not verified",
                "stage91_restrictions": gates,
                "stage91_explanation_inputs": _explanation_inputs(
                    problem, body, river, points, gates, anchor,
@@ -256,4 +271,7 @@ def prepare_depth_run(store, body, actor):
     return {"snapshot_id": key, "forecast_id": context["forecast_id"], "restrictions": gates,
             "constraint_mode": "static_minimum" if body.static_scenario else "dated_slots",
             "original_plan": _metrics(problem), "data_sha256": data_id, "trajectories": trajectories,
-            "ice_trajectories": ice_trajectories, "snapshot": payload, "operationally_authorized": False}
+            "ice_trajectories": ice_trajectories, "snapshot": payload,
+            "uncertainty_margin_cm": body.uncertainty_margin_cm,
+            "uncertainty_margin_source": "request scenario value (0 disables adjustment); calibration is not verified",
+            "operationally_authorized": False}

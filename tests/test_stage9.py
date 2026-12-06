@@ -112,6 +112,34 @@ def test_open_ice_does_not_open_closed_winter_road_and_respects_gross_mass():
     assert {gate["leg"]: gate["capacity_t"] for gate in gates}["road"] == 6
 
 
+def test_forecast_uncertainty_margin_reduces_milp_capacity_separately_from_ukc():
+    river, road = envelopes()
+    base = schedule()
+    forecast = (point(fairway_depth_cm=160.0),)
+
+    standard, standard_gates = tighten(
+        base, anchor=CUT, cut=CUT, points=forecast, river=river, road=road,
+    )
+    robust, robust_gates = tighten(
+        base, anchor=CUT, cut=CUT, points=forecast, river=river, road=road,
+        uncertainty_margin_cm=10,
+    )
+
+    assert next(row for row in standard_gates if row["leg"] == "river")["capacity_t"] == 9
+    assert next(row for row in robust_gates if row["leg"] == "river")["capacity_t"] == 7
+    assert next(leg for leg in robust.legs if leg.id == "river").allowed_cm == 140
+    assert river["river"].vessel.under_keel_cm == 10
+    assert next(leg for leg in standard.legs if leg.id == "river").capacity == 9
+
+
+def test_forecast_uncertainty_margin_must_be_finite_and_nonnegative():
+    river, road = envelopes()
+    for margin in (-1, float("inf"), float("nan")):
+        with pytest.raises(InvalidInput, match="forecast depth and uncertainty margin"):
+            tighten(schedule(), anchor=CUT, cut=CUT, points=(point(),), river=river,
+                    road=road, uncertainty_margin_cm=margin)
+
+
 def test_a_forecast_cannot_supply_a_missing_authorized_draft():
     river, road = envelopes()
     base = schedule()
