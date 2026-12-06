@@ -27,6 +27,7 @@ from ..economics_stage9 import pilot_economics
 from ..forecast_products import ForecastProducts
 from ..forecast_stage9 import END as STAGE9_END, GAUGES as STAGE9_GAUGES, START as STAGE9_START
 from ..stage9_products import archived_trajectory
+from ..stage9_extended_depth import extended_depth_trajectory
 from ..navigation_forecast import NavigationArchive, published_forecast
 from ..navigation_stage51 import ice_status
 from ..risk_stage51 import conditional_outcomes
@@ -350,15 +351,33 @@ def create_app(*, db_path=None, data_dir=None, tokens=None, workers=1, queue_cap
         except FileNotFoundError as error:
             raise Missing("Stage 9.3 RECH-22 depth bulletins are unavailable") from error
 
+    @app.get(PREFIX+"/stage93/extended-depth-trajectory", tags=["forecasts"])
+    def stage93_extended_depth_trajectory(
+            reach_id: Annotated[str, Query(pattern=r"^[a-z0-9-]{1,64}$")] = "ust-kuyga-severny",
+            as_of: date = date(2026, 10, 11),
+            horizon_days: Annotated[int, Query(ge=1, le=3)] = 3,
+            user=Depends(require_yana)) -> dto.JsonObject:
+        path = data_dir / "stage9_1/rech22_depth_width_2026.csv"
+        try:
+            return extended_depth_trajectory(path, reach_id, as_of, horizon_days)
+        except FileNotFoundError as error:
+            raise Missing("full-season Stage 9.3 RECH-22 depths are unavailable") from error
+
     @app.get(PREFIX+"/stage93/rolling-replay", tags=["forecasts"])
     def stage93_rolling_replay(
             decision_date: date,
             vessel_class: Literal["demo-main", "tz-empty", "tz-loaded"] = "demo-main",
             show_after: bool = False,
+            uncertainty_margin_cm: Annotated[
+                float | None, Query(ge=0, le=100000, allow_inf_nan=False)
+            ] = None,
             user=Depends(require_yana)) -> dto.JsonObject:
         path = data_dir / "stage9_1/rech22_depth_width_202609.csv"
         try:
-            return rolling_depth_replay(path, decision_date, vessel_class, show_after=show_after)
+            return rolling_depth_replay(
+                path, decision_date, vessel_class, show_after=show_after,
+                uncertainty_margin_cm=uncertainty_margin_cm,
+            )
         except FileNotFoundError as error:
             raise Missing("Stage 9.3 RECH-22 depth bulletins are unavailable") from error
 

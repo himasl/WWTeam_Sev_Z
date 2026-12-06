@@ -1,0 +1,35 @@
+scenario,strategy,decision_date,departure_date,metric,value,unit,provenance,status_or_method
+demo_single_slot_2026,no_system_original_plan,2026-09-18,2026-09-21,planned_cargo,40,t,SYNTHETIC,original_plan_as_is
+demo_single_slot_2026,no_system_original_plan,2026-09-18,2026-09-21,forecast_depth_at_departure,,cm,UNAVAILABLE,forecast_not_used
+demo_single_slot_2026,no_system_original_plan,2026-09-18,2026-09-21,actual_depth,160,cm,FACT,RECH-22_Kuyginsky
+demo_single_slot_2026,no_system_original_plan,2026-09-18,2026-09-21,synthetic_draft,160,cm,SYNTHETIC,100_plus_1.5_times_40
+demo_single_slot_2026,no_system_original_plan,2026-09-18,2026-09-21,usable_depth_after_clearance,150,cm,MODEL_ON_PUBLIC_OBSERVATIONS,actual_depth_minus_synthetic_10_cm_clearance
+demo_single_slot_2026,no_system_original_plan,2026-09-18,2026-09-21,passes_actual_depth_check,false,boolean,MODEL_ON_PUBLIC_OBSERVATIONS,150_less_than_160
+demo_single_slot_2026,no_system_original_plan,2026-09-18,2026-09-21,delivered,0,t,MODEL,failed_synthetic_trip
+demo_single_slot_2026,no_system_original_plan,2026-09-18,2026-09-21,shortage,40,t,MODEL_SYNTHETIC,40_t_synthetic_demand
+demo_single_slot_2026,no_system_original_plan,2026-09-18,2026-09-21,nominal_plan_cost,80000,RUB,MODEL,40_times_synthetic_2000_rub_per_t
+demo_single_slot_2026,no_system_original_plan,2026-09-18,2026-09-21,actual_carrier_cost,нет данных,RUB,UNAVAILABLE,no_invoices_or_voyage_records
+demo_single_slot_2026,no_system_original_plan,2026-09-18,2026-09-21,waiting_hours,нет данных,h,UNAVAILABLE,no_time_log_or_calendar_mapping
+demo_single_slot_2026,no_system_original_plan,2026-09-18,2026-09-21,shortage_at_housing_utilities,нет данных,t,UNAVAILABLE,destination_category_not_confirmed
+demo_single_slot_2026,forecast_milp,2026-09-18,2026-09-21,trend_forecast,157.5,cm,MODEL_ON_PUBLIC_OBSERVATIONS,18_Sep_plus_3_days
+demo_single_slot_2026,forecast_milp,2026-09-18,2026-09-21,planned_cargo,31,t,MODEL_SYNTHETIC,MILP_single_slot_synthetic_problem
+demo_single_slot_2026,forecast_milp,2026-09-18,2026-09-21,actual_depth,160,cm,FACT,RECH-22_Kuyginsky
+demo_single_slot_2026,forecast_milp,2026-09-18,2026-09-21,synthetic_draft,146.5,cm,SYNTHETIC,100_plus_1.5_times_31
+demo_single_slot_2026,forecast_milp,2026-09-18,2026-09-21,usable_depth_after_clearance,150,cm,MODEL_ON_PUBLIC_OBSERVATIONS,actual_depth_minus_synthetic_10_cm_clearance
+demo_single_slot_2026,forecast_milp,2026-09-18,2026-09-21,passes_actual_depth_check,true,boolean,MODEL_ON_PUBLIC_OBSERVATIONS,150_greater_than_or_equal_to_146.5
+demo_single_slot_2026,forecast_milp,2026-09-18,2026-09-21,delivered,31,t,MODEL,MILP_result_in_synthetic_problem
+demo_single_slot_2026,forecast_milp,2026-09-18,2026-09-21,shortage,9,t,MODEL_SYNTHETIC,40_t_synthetic_demand
+demo_single_slot_2026,forecast_milp,2026-09-18,2026-09-21,nominal_plan_cost,62000,RUB,MODEL,31_times_synthetic_2000_rub_per_t
+demo_single_slot_2026,forecast_milp,2026-09-18,2026-09-21,actual_carrier_cost,нет данных,RUB,UNAVAILABLE,no_invoices_or_voyage_records
+demo_single_slot_2026,forecast_milp,2026-09-18,2026-09-21,waiting_hours,нет данных,h,UNAVAILABLE,no_time_log_or_calendar_mapping
+demo_single_slot_2026,forecast_milp,2026-09-18,2026-09-21,shortage_at_housing_utilities,нет данных,t,UNAVAILABLE,destination_category_not_confirmed
+demo_single_slot_2026,reactive_heuristic,,,delivered,нет данных,t,UNAVAILABLE,not_run_on_same_schedule_and_information_cut
+demo_single_slot_2026,reactive_heuristic,,,shortage,нет данных,t,UNAVAILABLE,not_run_on_same_schedule_and_information_cut
+demo_single_slot_2026,reactive_heuristic,,,nominal_plan_cost,нет данных,RUB,UNAVAILABLE,not_run_on_same_schedule_and_information_cut
+demo_single_slot_2026,reactive_heuristic,,,actual_carrier_cost,нет данных,RUB,UNAVAILABLE,no_invoices_or_voyage_records
+demo_single_slot_2026,reactive_heuristic,,,waiting_hours,нет данных,h,UNAVAILABLE,no_time_log_or_calendar_mapping
+delta_system_minus_no_system,comparison,,,delivered,31,t,MODEL,31_minus_0
+delta_system_minus_no_system,comparison,,,shortage,-31,t,MODEL,9_minus_40
+delta_system_minus_no_system,comparison,,,nominal_plan_cost,-18000,RUB,MODEL,62000_minus_80000_not_actual_savings
+delta_system_minus_no_system,comparison,,,actual_carrier_cost,нет данных,RUB,UNAVAILABLE,not_computable
+delta_system_minus_no_system,comparison,,,waiting_hours,нет данных,h,UNAVAILABLE,not_computable

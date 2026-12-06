@@ -75,6 +75,37 @@ test('импорт гидрологии показывает наблюдени�
   await expect(page.getByLabel('Дата среза')).toBeVisible();
 });
 
+test('расширенный архив управляет плечом, горизонтом и robust-оценкой',async({page,request})=>{
+  await page.goto('/');
+  await login(page,await getAuth(request,'lorp','analyst'));
+  const archiveResponse=page.waitForResponse(response=>response.url().includes('/stage93/extended-depth-trajectory'));
+  await nav(page,'Прогнозы').click();
+  const payload=await (await archiveResponse).json() as {
+    history:{bulletin_date:string;depth_relation:'='|'>'}[];
+  };
+  expect(payload.history[0].bulletin_date).toMatch(/^2026-06-/);
+  expect(payload.history.at(-1)?.bulletin_date).toBe('2026-09-30');
+  expect(payload.history.some(row=>row.depth_relation==='>')).toBe(true);
+  const archive=page.getByRole('region',{name:'Глубины РЕЧ-22 за навигационный сезон'});
+  await expect(archive.getByLabel('Дата решения D')).toHaveValue('2026-09-30');
+  await expect(archive.getByRole('table',{name:'Метрики прогноза глубины за сезон'})).toContainText('MAE');
+  await expect(archive).toContainText('official_rech22_bulletin');
+
+  await archive.getByLabel('Горизонт прогноза').selectOption('1');
+  const forecasts=archive.getByRole('table',{name:'Прогноз глубины и односторонний запас ошибки'});
+  await expect(forecasts).toContainText('D+1');
+  await expect(forecasts).not.toContainText('D+2');
+
+  await archive.getByLabel('Robust: нижняя оценка').check();
+  await expect(archive).toContainText('нижние планировочные оценки прогноза');
+  await archive.getByLabel('Плечо РЕЧ-22').selectOption('severny-nizhneyansk');
+  await expect(archive).toContainText('Северный — Нижнеянск');
+  await expect(archive.locator('figure')).toContainText('Нижняя граница (> N см)');
+  await archive.getByText('Последние опубликованные промеры и источники (до 14 строк)').click();
+  await expect(archive.getByRole('link',{name:'PDF РЕЧ-22'}).first()).toBeVisible();
+  await expect(archive.getByText(/SHA-256/).first()).toBeVisible();
+});
+
 test('Stage 9.1 запускает MILP по сохранённым глубинам без ручного импорта',async({page,request})=>{
   const auth=await getAuth(request,'lorp','dispatcher');
   const other=await getAuth(request,'demo_river_b','dispatcher');
@@ -240,7 +271,7 @@ test('ЛОРП, карта, архивный прогноз, реальный р
   await nav(page,'Прогнозы').click();
   await page.getByLabel('Дата среза').fill('2026-09-21');
   await page.getByLabel('Горизонт',{exact:true}).selectOption('3');
-  await expect(page.getByText('21.09.2026').first()).toBeVisible();
+  await expect(page.getByLabel('Дата среза')).toHaveValue('2026-09-21');
   await expect(page.getByText(/действующ|разрешен|допуск/i).first()).toBeVisible();
   await capture(page,'03-forecast-yana',true);
 

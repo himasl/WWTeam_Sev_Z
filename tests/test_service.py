@@ -484,6 +484,18 @@ def test_stage93_replay_filters_future_bulletins_and_keeps_after_facts_separate(
     assert all(row["delivery_risk"]["sample_through"] <= replay["decision_date"]
                for row in replay["forecasts"])
     assert all(row["delivery_risk"]["status"] == "few_errors" for row in replay["forecasts"])
+    assert all("robust_capacity" not in row for row in replay["forecasts"])
+
+    robust = client.get(
+        endpoint + "&uncertainty_margin_cm=10",
+        headers=auth("analyst"),
+    ).json()
+    robust_trend = next(row for row in robust["forecasts"]
+                        if row["method"] == "trend" and row["horizon_days"] == 1)
+    assert robust_trend["allowed_load_t"] == 33
+    assert robust_trend["robust_capacity"]["lower_depth_cm"] == 150
+    assert robust_trend["robust_capacity"]["allowed_load_t"] == 26
+    assert robust["forecasts"] != replay["forecasts"]
 
     hindsight = client.get(endpoint + "&show_after=true", headers=auth("analyst")).json()
     assert hindsight["forecasts"] == replay["forecasts"]
@@ -547,3 +559,51 @@ def test_stage91_calendar_and_legacy_static_modes_change_demo_milp(client):
         counterfactual = explanations[0]["rejected_alternative"]["counterfactual"]
         assert counterfactual["type"].startswith("модель; повторный MILP")
         assert counterfactual["shortage_t"] is not None
+
+
+def test_stage91_uncertainty_margin_is_opt_in_and_reaches_milp_constraints(client):
+    base = client.get("/api/v1/corridor/early", headers=auth("analyst")).json()["snapshot_id"]
+    body = {
+        "base_snapshot_id": base,
+        "network": "multimodal",
+        "cut": "2026-09-22",
+        "horizon_days": 3,
+        "model": "local_drift",
+        "ice": "open_water",
+        "clearance_cm": 10,
+        "readings": [
+            {"station": station, "date": f"2026-09-{day}", "depth_cm": depth}
+            for station in ("severny", "ust-kuiga")
+            for day, depth in ((20, 170), (21, 160), (22, 150))
+        ],
+    }
+
+    def prepare(extra):
+        response = client.post(
+            "/api/v1/stage91/prepare",
+            headers=auth("dispatcher"),
+            json=body | extra,
+        )
+        assert response.status_code == 201, response.text
+        return response.json()
+
+    standard = prepare({})
+    robust = prepare({"uncertainty_margin_cm": 10})
+    standard_river = next(row for row in standard["restrictions"] if row["leg"] == "river")
+    robust_river = next(row for row in robust["restrictions"] if row["leg"] == "river")
+
+    assert standard["uncertainty_margin_cm"] == 0
+    assert robust["uncertainty_margin_cm"] == 10
+    assert robust["uncertainty_margin_source"].startswith("request scenario value")
+    assert standard_river["capacity_t"] > robust_river["capacity_t"]
+    assert robust_river["capacity_t"] == 0
+
+    robust_run = run_job(client, robust["snapshot_id"], budget=12)
+    assert wait_for(client, robust_run)["status"] == "verified"
+
+    invalid = client.post(
+        "/api/v1/stage91/prepare",
+        headers=auth("dispatcher"),
+        json=body | {"uncertainty_margin_cm": -1},
+    )
+    assert invalid.status_code == 422

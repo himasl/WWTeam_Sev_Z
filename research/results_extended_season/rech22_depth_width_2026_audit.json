@@ -1,0 +1,1269 @@
+{
+  "source_manifest": "/Users/nikita/Documents/ChatGPT/Северный завоз/research/results_stage5_1/bulletin-acquisition.json",
+  "source_index": "https://www.albvvp.ru/activity/sudovoditelyam/north-bulletin/",
+  "requested": [
+    "2026-05-27",
+    "2026-10-11"
+  ],
+  "bulletins_processed": 138,
+  "rows_written": 828,
+  "status_counts": {
+    "not_listed": 261,
+    "parsed": 555,
+    "no_depth_section": 12
+  },
+  "parsed_rows_by_reach": {
+    "batagay-adycha": 94,
+    "adycha-ust-kuyga": 96,
+    "ust-kuyga-severny": 109,
+    "severny-nizhneyansk": 110,
+    "nizhneyansk-udey": 73,
+    "udey-yana-gulf": 73
+  },
+  "csv_sha256": "fcc5b929f53d6e1caec559ccf2151ad5972f7f91551125a24db465f716cb69b0",
+  "parser": "pypdf 7.2.0 text layer; pattern extraction; no OCR",
+  "pdfs": [
+    {
+      "date": "2026-05-27",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1508&file_id=973",
+      "expected_sha256": "894783d3013f02a5fb91efa66292f4c90b9a8b70dd8437d7164914ee9c295c85",
+      "observed_sha256": "894783d3013f02a5fb91efa66292f4c90b9a8b70dd8437d7164914ee9c295c85",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-05-28",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1514&file_id=987",
+      "expected_sha256": "e8038280dc65f60927350e92130835a1b4183591d173bd1ef17d73d612bc1f9d",
+      "observed_sha256": "e8038280dc65f60927350e92130835a1b4183591d173bd1ef17d73d612bc1f9d",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-05-29",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1552&file_id=1030",
+      "expected_sha256": "dd31071e6f8f9d6516e9eec8caba73ad381108070ce6cfe19c079aabfc03b0e6",
+      "observed_sha256": "dd31071e6f8f9d6516e9eec8caba73ad381108070ce6cfe19c079aabfc03b0e6",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-05-30",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1555&file_id=1034",
+      "expected_sha256": "1d57bdc2d0319283526a0c663c574942300e5fec8eabb3af17f5bc6fa238fa67",
+      "observed_sha256": "1d57bdc2d0319283526a0c663c574942300e5fec8eabb3af17f5bc6fa238fa67",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-05-31",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1558&file_id=1037",
+      "expected_sha256": "d4e393a9627aa275545abe218a277210b1f735f2c15da5364f1874c03a746863",
+      "observed_sha256": "d4e393a9627aa275545abe218a277210b1f735f2c15da5364f1874c03a746863",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-01",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1561&file_id=1041",
+      "expected_sha256": "f6d7bc0b0f01fbc856efec5c59920b0c12dfe20dfa064abd3eb965f819b7d475",
+      "observed_sha256": "f6d7bc0b0f01fbc856efec5c59920b0c12dfe20dfa064abd3eb965f819b7d475",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-02",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1564&file_id=1046",
+      "expected_sha256": "3991957a358efbfbcacbf24ee0e40e2caebcf1795c0a6cfef246d10e55bf8858",
+      "observed_sha256": "3991957a358efbfbcacbf24ee0e40e2caebcf1795c0a6cfef246d10e55bf8858",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-03",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1567&file_id=1050",
+      "expected_sha256": "e27c85e01ff19df5b795a1cb03884cf2f67d569b5ff06c476c93b37eafa268e9",
+      "observed_sha256": "e27c85e01ff19df5b795a1cb03884cf2f67d569b5ff06c476c93b37eafa268e9",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-04",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1570&file_id=1056",
+      "expected_sha256": "2d22ec9f631061dad5583fe9f81610aabf3b0a2038ed08f00a8ce1f27bcb97a5",
+      "observed_sha256": "2d22ec9f631061dad5583fe9f81610aabf3b0a2038ed08f00a8ce1f27bcb97a5",
+      "page_count": 1,
+      "depth_section_rows": 2,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-05",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1574&file_id=1063",
+      "expected_sha256": "d78d09f0911eb779e228d679bb4a529ac4d69913aa61f64ed293efb51ceb0aa1",
+      "observed_sha256": "d78d09f0911eb779e228d679bb4a529ac4d69913aa61f64ed293efb51ceb0aa1",
+      "page_count": 1,
+      "depth_section_rows": 2,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-06",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1577&file_id=1067",
+      "expected_sha256": "8db2b213764b4f8d3df3c6e3480d2ea8b58ad53a222a952b0fa2c9f7216c1971",
+      "observed_sha256": "8db2b213764b4f8d3df3c6e3480d2ea8b58ad53a222a952b0fa2c9f7216c1971",
+      "page_count": 1,
+      "depth_section_rows": 1,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-07",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1581&file_id=1070",
+      "expected_sha256": "1f587574c05e7e839e512fac4555647008b35de29fb85c51c5e1f77c66412fe2",
+      "observed_sha256": "1f587574c05e7e839e512fac4555647008b35de29fb85c51c5e1f77c66412fe2",
+      "page_count": 1,
+      "depth_section_rows": 1,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-08",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1584&file_id=1076",
+      "expected_sha256": "03e1e1f7201761f0f2c01f00acba47cc972f6250ef4cd58a04b5142c21f17abf",
+      "observed_sha256": "03e1e1f7201761f0f2c01f00acba47cc972f6250ef4cd58a04b5142c21f17abf",
+      "page_count": 2,
+      "depth_section_rows": 2,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-09",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1587&file_id=1080",
+      "expected_sha256": "864e4963322361671a9e17f5298b57a80ce6bf56c7db9d77d0b4ceb3717703c4",
+      "observed_sha256": "864e4963322361671a9e17f5298b57a80ce6bf56c7db9d77d0b4ceb3717703c4",
+      "page_count": 1,
+      "depth_section_rows": 2,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-10",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1590&file_id=1085",
+      "expected_sha256": "d67aff41bdafc2713846e7aa2a81899a6ae6b6a401ac56031ab8a7e1483077ca",
+      "observed_sha256": "d67aff41bdafc2713846e7aa2a81899a6ae6b6a401ac56031ab8a7e1483077ca",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-11",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1593&file_id=1090",
+      "expected_sha256": "4fc143d14fa153255eab294950950b4b9517cc9eba4d6c4c1e26bd471eb8b930",
+      "observed_sha256": "4fc143d14fa153255eab294950950b4b9517cc9eba4d6c4c1e26bd471eb8b930",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-12",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1597&file_id=1096",
+      "expected_sha256": "c53b1aed7d55c95f90b430a2de1b59e76a83b903bef88809314ff5bbdd2fbdb4",
+      "observed_sha256": "c53b1aed7d55c95f90b430a2de1b59e76a83b903bef88809314ff5bbdd2fbdb4",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-13",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1600&file_id=1099",
+      "expected_sha256": "97fe5adb1f888766d61f5bac031a265c2df9a0cb5afb92555fe940678e815526",
+      "observed_sha256": "97fe5adb1f888766d61f5bac031a265c2df9a0cb5afb92555fe940678e815526",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-14",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1603&file_id=1102",
+      "expected_sha256": "197544865985422e6d79b031e98d21f739bfc80f7c01ff99ec6428ac11b28f4a",
+      "observed_sha256": "197544865985422e6d79b031e98d21f739bfc80f7c01ff99ec6428ac11b28f4a",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-15",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1607&file_id=1107",
+      "expected_sha256": "3ac570a67f56edd605b1e3d5c788977e1a99808654e2e59155a0d7455039ce06",
+      "observed_sha256": "3ac570a67f56edd605b1e3d5c788977e1a99808654e2e59155a0d7455039ce06",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-16",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1610&file_id=1159",
+      "expected_sha256": "b30960842ce7d9b1198b1dfdf2ade92b90799e035fe77d22ccb06ce3a579c7b5",
+      "observed_sha256": "b30960842ce7d9b1198b1dfdf2ade92b90799e035fe77d22ccb06ce3a579c7b5",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-17",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1613&file_id=1166",
+      "expected_sha256": "f960707c0a92442edee2f8c61ff9597ba718cbbaec7de76f3eea6ae58ac49bb2",
+      "observed_sha256": "f960707c0a92442edee2f8c61ff9597ba718cbbaec7de76f3eea6ae58ac49bb2",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-18",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1623&file_id=1199",
+      "expected_sha256": "7c096545f7c4b1544e05f927eea10e8926b41076cf8dcc0413042b449bf79b5d",
+      "observed_sha256": "7c096545f7c4b1544e05f927eea10e8926b41076cf8dcc0413042b449bf79b5d",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-19",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1627&file_id=1207",
+      "expected_sha256": "7de6ad8911d2433a6f03cbd126d7f84c6c20b91705951c1609972987e58ced36",
+      "observed_sha256": "7de6ad8911d2433a6f03cbd126d7f84c6c20b91705951c1609972987e58ced36",
+      "page_count": 2,
+      "depth_section_rows": 3,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-20",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1630&file_id=1214",
+      "expected_sha256": "d3e06947fb9f79c0b39629dc366f9840fdd3b25fe48633adb1451a83d803ba1e",
+      "observed_sha256": "d3e06947fb9f79c0b39629dc366f9840fdd3b25fe48633adb1451a83d803ba1e",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-21",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1633&file_id=1217",
+      "expected_sha256": "9a77e8d7e592e53035a8a73853c2b5d7fde90d7433ddbe9c0db2a26f3ae0ba99",
+      "observed_sha256": "9a77e8d7e592e53035a8a73853c2b5d7fde90d7433ddbe9c0db2a26f3ae0ba99",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-22",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1636&file_id=1225",
+      "expected_sha256": "583803cb4ad8508ff7da7689e9369e27bdf2eabbc869f1a1e8a16e13cb38f731",
+      "observed_sha256": "583803cb4ad8508ff7da7689e9369e27bdf2eabbc869f1a1e8a16e13cb38f731",
+      "page_count": 2,
+      "depth_section_rows": 3,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-23",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1639&file_id=1230",
+      "expected_sha256": "31531b889cecaf48d303e4d5f5d7c30316eb796e510b3f12515e54e05b5a24be",
+      "observed_sha256": "31531b889cecaf48d303e4d5f5d7c30316eb796e510b3f12515e54e05b5a24be",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-24",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1642&file_id=1234",
+      "expected_sha256": "ba57a4343b919d33bb547e2f431e220de7e5e7f0e33468dd955591eaf3d2163b",
+      "observed_sha256": "ba57a4343b919d33bb547e2f431e220de7e5e7f0e33468dd955591eaf3d2163b",
+      "page_count": 2,
+      "depth_section_rows": 2,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-25",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1652&file_id=1248",
+      "expected_sha256": "42719031e1d7af473df0b45c648a3c2540ef5619efc6d65a475de35f61217107",
+      "observed_sha256": "42719031e1d7af473df0b45c648a3c2540ef5619efc6d65a475de35f61217107",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-26",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1658&file_id=1257",
+      "expected_sha256": "e9b498c63e19ff10eb95101d1c7661557d053114d806d1afb441a1708a664533",
+      "observed_sha256": "e9b498c63e19ff10eb95101d1c7661557d053114d806d1afb441a1708a664533",
+      "page_count": 2,
+      "depth_section_rows": 3,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-27",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1672&file_id=1273",
+      "expected_sha256": "f72a02ca4e545ebf8746e524d04174d12670574aa1d0e1ee2c4e1ed7fd107373",
+      "observed_sha256": "f72a02ca4e545ebf8746e524d04174d12670574aa1d0e1ee2c4e1ed7fd107373",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-28",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1676&file_id=1277",
+      "expected_sha256": "dcdd0dbb1ca41fee52f52df9cf20d1486dd448c991db164edf6d19881df416b6",
+      "observed_sha256": "dcdd0dbb1ca41fee52f52df9cf20d1486dd448c991db164edf6d19881df416b6",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-29",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1680&file_id=1280",
+      "expected_sha256": "d3d1048eb9b6d3246a5f33f54c2e256e52d0b76d04562b00aabaf3387a7231ce",
+      "observed_sha256": "d3d1048eb9b6d3246a5f33f54c2e256e52d0b76d04562b00aabaf3387a7231ce",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-06-30",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1683&file_id=1287",
+      "expected_sha256": "a22aeb1fd68488e354acf0f56cf6e326ae56e5b6a1be6b234d2b132f645256c0",
+      "observed_sha256": "a22aeb1fd68488e354acf0f56cf6e326ae56e5b6a1be6b234d2b132f645256c0",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-01",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1689&file_id=1318",
+      "expected_sha256": "d6222f51cda337e4de28266d5886163ae2831288267d45156867209f8934e6ff",
+      "observed_sha256": "d6222f51cda337e4de28266d5886163ae2831288267d45156867209f8934e6ff",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-02",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1692&file_id=1323",
+      "expected_sha256": "f07ee61626d877eda4ed02f8dc211f382065fe64c85a77183d8d96b606228aac",
+      "observed_sha256": "f07ee61626d877eda4ed02f8dc211f382065fe64c85a77183d8d96b606228aac",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-03",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1697&file_id=1335",
+      "expected_sha256": "1bd2592b1d23004121bb910670f5f4295df5fca39532df7d1c4442373a1890cf",
+      "observed_sha256": "1bd2592b1d23004121bb910670f5f4295df5fca39532df7d1c4442373a1890cf",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-04",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1701&file_id=1342",
+      "expected_sha256": "53745157c8be273b91d3ccaa7e84198597af39cd0503d8c0f51171e924721e50",
+      "observed_sha256": "53745157c8be273b91d3ccaa7e84198597af39cd0503d8c0f51171e924721e50",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-05",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1705&file_id=1351",
+      "expected_sha256": "2c3867f8222c00f44f1fff8fb99ee080c222923900d3030e139e10b71ae31991",
+      "observed_sha256": "2c3867f8222c00f44f1fff8fb99ee080c222923900d3030e139e10b71ae31991",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-06",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1708&file_id=1354",
+      "expected_sha256": "eb966b3515887a11a9542fc1ba4133d03839b2a5ac3254e73b248a7bcf479463",
+      "observed_sha256": "eb966b3515887a11a9542fc1ba4133d03839b2a5ac3254e73b248a7bcf479463",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-07",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1711&file_id=1359",
+      "expected_sha256": "2f2192f242654c26e825995f4c9263c34adf02d7ecb66c40040f0592a0d99af3",
+      "observed_sha256": "2f2192f242654c26e825995f4c9263c34adf02d7ecb66c40040f0592a0d99af3",
+      "page_count": 2,
+      "depth_section_rows": 3,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-08",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1713&file_id=1363",
+      "expected_sha256": "7b8ca7e1ace12a31dbd5d0d5feff7e6cdb3a2a1ac39aef9ce3d160ea440ed1c4",
+      "observed_sha256": "7b8ca7e1ace12a31dbd5d0d5feff7e6cdb3a2a1ac39aef9ce3d160ea440ed1c4",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-09",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1718&file_id=1371",
+      "expected_sha256": "ce5ea9406638748ce359b64cfa3a21b51c10883dfe49ce7d7edeedf3871f6bb4",
+      "observed_sha256": "ce5ea9406638748ce359b64cfa3a21b51c10883dfe49ce7d7edeedf3871f6bb4",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-10",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1721&file_id=1376",
+      "expected_sha256": "559c087459fd66236aee14a69aee7d088f23d319cda545435eddb7ae04de6bba",
+      "observed_sha256": "559c087459fd66236aee14a69aee7d088f23d319cda545435eddb7ae04de6bba",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-11",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1725&file_id=1383",
+      "expected_sha256": "1e292cd29d2d0562676a1840a69d266b00b2f6872867a785619c269e105386b3",
+      "observed_sha256": "1e292cd29d2d0562676a1840a69d266b00b2f6872867a785619c269e105386b3",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-12",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1728&file_id=1386",
+      "expected_sha256": "ecc8160c1555a9a2ac955956f422c3ceee4e6448b78f7d9f50a61fb3da7ce5e5",
+      "observed_sha256": "ecc8160c1555a9a2ac955956f422c3ceee4e6448b78f7d9f50a61fb3da7ce5e5",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-13",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1732&file_id=1390",
+      "expected_sha256": "d5fdea729713c2aed2bb3d623d49c5d6886bba030658f49d7d57562f28286c40",
+      "observed_sha256": "d5fdea729713c2aed2bb3d623d49c5d6886bba030658f49d7d57562f28286c40",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-14",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1735&file_id=1396",
+      "expected_sha256": "31bcb6912a1f6859bc1be9c8a90c5910956c7b7d04f8b4189bd7bfb559c1334b",
+      "observed_sha256": "31bcb6912a1f6859bc1be9c8a90c5910956c7b7d04f8b4189bd7bfb559c1334b",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-15",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1738&file_id=1399",
+      "expected_sha256": "029212aec3325f4d1935d48846e9421e024bc11db380784aea7ead317f22c6a6",
+      "observed_sha256": "029212aec3325f4d1935d48846e9421e024bc11db380784aea7ead317f22c6a6",
+      "page_count": 2,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-16",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1741&file_id=1405",
+      "expected_sha256": "705fa1156bb057e3503f129b84495e626bf1ac126cd5889adbace9d2c75b3c5c",
+      "observed_sha256": "705fa1156bb057e3503f129b84495e626bf1ac126cd5889adbace9d2c75b3c5c",
+      "page_count": 2,
+      "depth_section_rows": 3,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-17",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1746&file_id=1417",
+      "expected_sha256": "e0cb6aa6e5ef492228f2647759fe898bbf3390d3d2d427f6a38664279d5454c8",
+      "observed_sha256": "e0cb6aa6e5ef492228f2647759fe898bbf3390d3d2d427f6a38664279d5454c8",
+      "page_count": 2,
+      "depth_section_rows": 3,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-18",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1749&file_id=1420",
+      "expected_sha256": "ece958ac102d789ca9eda682b12401ba71e4ebc1662d0e9ebacd2acf6aa1edc3",
+      "observed_sha256": "ece958ac102d789ca9eda682b12401ba71e4ebc1662d0e9ebacd2acf6aa1edc3",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-19",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1752&file_id=1422",
+      "expected_sha256": "3bff3c6b79f9d0976064063b720383ef01084dcb903f1827e778c5d7654b7510",
+      "observed_sha256": "3bff3c6b79f9d0976064063b720383ef01084dcb903f1827e778c5d7654b7510",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-20",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1756&file_id=1427",
+      "expected_sha256": "b39ebb65f47bded7ef36584881b7512a1586e1c852237880ddd7f690e2250a1a",
+      "observed_sha256": "b39ebb65f47bded7ef36584881b7512a1586e1c852237880ddd7f690e2250a1a",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-21",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1760&file_id=1441",
+      "expected_sha256": "90f0e597b4b929779439514496f417295922b46588d9f4447e0e07807c795ed3",
+      "observed_sha256": "90f0e597b4b929779439514496f417295922b46588d9f4447e0e07807c795ed3",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-22",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1764&file_id=1445",
+      "expected_sha256": "fcffedf2ee49b073e61967499b2233d3d9c7647d3f7d253008e9bf46c589e28d",
+      "observed_sha256": "fcffedf2ee49b073e61967499b2233d3d9c7647d3f7d253008e9bf46c589e28d",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-23",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1767&file_id=1450",
+      "expected_sha256": "dd7fc0ab44e50ad618158f4d797ebf7e1a278db611863f0198686669bf7b8465",
+      "observed_sha256": "dd7fc0ab44e50ad618158f4d797ebf7e1a278db611863f0198686669bf7b8465",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-24",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1771&file_id=1456",
+      "expected_sha256": "0a470b85ce1c1919585774bf6ab03b3188f69e68807c29fd2c7dc93cb8ff3ebb",
+      "observed_sha256": "0a470b85ce1c1919585774bf6ab03b3188f69e68807c29fd2c7dc93cb8ff3ebb",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-25",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1776&file_id=1460",
+      "expected_sha256": "f400556a9ddbf6b1fd4631baebc05d84fbba62dc712784d78f48d875d99bc256",
+      "observed_sha256": "f400556a9ddbf6b1fd4631baebc05d84fbba62dc712784d78f48d875d99bc256",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-26",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1779&file_id=1463",
+      "expected_sha256": "b8f0f4740c62b09f72e3f7723c7af5b87e19804b30e418fd11e8283e64a73b4d",
+      "observed_sha256": "b8f0f4740c62b09f72e3f7723c7af5b87e19804b30e418fd11e8283e64a73b4d",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-27",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1782&file_id=1466",
+      "expected_sha256": "f97f2cd9f8667d914808d9fe7eccfad3cd6c60a0db86dccc95d3f9b7cb5e50e9",
+      "observed_sha256": "f97f2cd9f8667d914808d9fe7eccfad3cd6c60a0db86dccc95d3f9b7cb5e50e9",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-28",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1786&file_id=1472",
+      "expected_sha256": "6cfb27aed137c6330a25b5d0131c16a028949815d408586d229aa3c11e17201e",
+      "observed_sha256": "6cfb27aed137c6330a25b5d0131c16a028949815d408586d229aa3c11e17201e",
+      "page_count": 2,
+      "depth_section_rows": 5,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-29",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1791&file_id=1476",
+      "expected_sha256": "c6d77ddbcd8ccdc4393b0d8d5ecc134be4af37c289d3b2860d2a78624ee50efb",
+      "observed_sha256": "c6d77ddbcd8ccdc4393b0d8d5ecc134be4af37c289d3b2860d2a78624ee50efb",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-30",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1800&file_id=1487",
+      "expected_sha256": "44dcc75bda96edf25bc180a9f8d9c997e0485a607d72cab34b13264e8cf416a1",
+      "observed_sha256": "44dcc75bda96edf25bc180a9f8d9c997e0485a607d72cab34b13264e8cf416a1",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-07-31",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1803&file_id=1492",
+      "expected_sha256": "6e431b2ccfaeaf608970ffeb71b0ad4d84ce8b3ce8129f18c0140568abd0dc17",
+      "observed_sha256": "6e431b2ccfaeaf608970ffeb71b0ad4d84ce8b3ce8129f18c0140568abd0dc17",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-01",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1807&file_id=1498",
+      "expected_sha256": "5a1c80b321a8ac6acf21de8f70c0bd7cc8d535630dfe7f99555555012574c8be",
+      "observed_sha256": "5a1c80b321a8ac6acf21de8f70c0bd7cc8d535630dfe7f99555555012574c8be",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-02",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1810&file_id=1501",
+      "expected_sha256": "de4a5c60d9bb18a82d35a076f425205ca5e498425815b2822b102738fb5ffbb0",
+      "observed_sha256": "de4a5c60d9bb18a82d35a076f425205ca5e498425815b2822b102738fb5ffbb0",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-03",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1814&file_id=1505",
+      "expected_sha256": "1f441a0d187833baf2ce8322d512f2d76da5ed939f29aa0aba1021134e18b90b",
+      "observed_sha256": "1f441a0d187833baf2ce8322d512f2d76da5ed939f29aa0aba1021134e18b90b",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-04",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1817&file_id=1508",
+      "expected_sha256": "a0a39d8a77306ec0e3981a0fe47cde34f38b9d9a0c4e8f73cf598b12dd6335e8",
+      "observed_sha256": "a0a39d8a77306ec0e3981a0fe47cde34f38b9d9a0c4e8f73cf598b12dd6335e8",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-05",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1820&file_id=1513",
+      "expected_sha256": "b05089907a4bb91508fdb319aea25e6a9f671e26fff5481649fa1451eb5a0113",
+      "observed_sha256": "b05089907a4bb91508fdb319aea25e6a9f671e26fff5481649fa1451eb5a0113",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-06",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1823&file_id=1517",
+      "expected_sha256": "3be1c88590c8f8ec8cc30ff45ff3da1bdcb12ee34c35e8812e948d22717b1a4b",
+      "observed_sha256": "3be1c88590c8f8ec8cc30ff45ff3da1bdcb12ee34c35e8812e948d22717b1a4b",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-07",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1826&file_id=1522",
+      "expected_sha256": "973b30bcafa0edd16c3af94c6e20a8d000c7d714638a80953e2e2abb94c3f73b",
+      "observed_sha256": "973b30bcafa0edd16c3af94c6e20a8d000c7d714638a80953e2e2abb94c3f73b",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-08",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1830&file_id=1526",
+      "expected_sha256": "34e405ab192cf15b6b76cd0b0682768f33dca039e7f7a43c87e8e49e4ed24182",
+      "observed_sha256": "34e405ab192cf15b6b76cd0b0682768f33dca039e7f7a43c87e8e49e4ed24182",
+      "page_count": 2,
+      "depth_section_rows": 5,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-09",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1833&file_id=1529",
+      "expected_sha256": "7df92dfc9762d76214d0f05ee6f9cd22f19b9aeaa2f23f93d40d2b930c6ff3fb",
+      "observed_sha256": "7df92dfc9762d76214d0f05ee6f9cd22f19b9aeaa2f23f93d40d2b930c6ff3fb",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-10",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1836&file_id=1534",
+      "expected_sha256": "df1bcce83e078157460706736d3ab1048eb0a0f55126126e5c288cffd855d44e",
+      "observed_sha256": "df1bcce83e078157460706736d3ab1048eb0a0f55126126e5c288cffd855d44e",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-11",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1840&file_id=1537",
+      "expected_sha256": "0a8d6943b5c66330c9f0713d96b5fe335a00d501e6184b87407c808154f03193",
+      "observed_sha256": "0a8d6943b5c66330c9f0713d96b5fe335a00d501e6184b87407c808154f03193",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-12",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1844&file_id=1545",
+      "expected_sha256": "955f644078768d79afe0246e89008cd60e626e6fe9c2a6eb23f88fa950f0945e",
+      "observed_sha256": "955f644078768d79afe0246e89008cd60e626e6fe9c2a6eb23f88fa950f0945e",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-13",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1848&file_id=1548",
+      "expected_sha256": "4da00b244fd3c43f317ced733b51c2a23c24fb5e71a3e80cd64f7f4b86cf7cb2",
+      "observed_sha256": "4da00b244fd3c43f317ced733b51c2a23c24fb5e71a3e80cd64f7f4b86cf7cb2",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-14",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1851&file_id=1551",
+      "expected_sha256": "14a7f1adc896bcc1f81f1abc3ddeb797518e46e973214359db8df0d2a30f2d0c",
+      "observed_sha256": "14a7f1adc896bcc1f81f1abc3ddeb797518e46e973214359db8df0d2a30f2d0c",
+      "page_count": 2,
+      "depth_section_rows": 5,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-15",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1854&file_id=1554",
+      "expected_sha256": "4a0f795f2153b070d2a5ede8e6cbb2db72b71f8ecce3dd93b2b83a989eeed753",
+      "observed_sha256": "4a0f795f2153b070d2a5ede8e6cbb2db72b71f8ecce3dd93b2b83a989eeed753",
+      "page_count": 2,
+      "depth_section_rows": 5,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-16",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1858&file_id=1557",
+      "expected_sha256": "19eb718970fed39e4ca3219ffb1d9ed6eb6504352f71d5324518bb1d8da60d96",
+      "observed_sha256": "19eb718970fed39e4ca3219ffb1d9ed6eb6504352f71d5324518bb1d8da60d96",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-17",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1859&file_id=1559",
+      "expected_sha256": "ed6709cc4434a84b45c19c4c68972a9b84200bf22c80027bb05fc8cdc406af86",
+      "observed_sha256": "ed6709cc4434a84b45c19c4c68972a9b84200bf22c80027bb05fc8cdc406af86",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-18",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1864&file_id=1566",
+      "expected_sha256": "b6a6f2bea1e8680dd0525c163340e203ea9f6eafa587368f915a574762a69e60",
+      "observed_sha256": "b6a6f2bea1e8680dd0525c163340e203ea9f6eafa587368f915a574762a69e60",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-19",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1871&file_id=1577",
+      "expected_sha256": "d5d4ae6744ef741354e35cc48a9c569056f86902bb79c81dae5b8ce403ddb19c",
+      "observed_sha256": "d5d4ae6744ef741354e35cc48a9c569056f86902bb79c81dae5b8ce403ddb19c",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-20",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1874&file_id=1580",
+      "expected_sha256": "ccbd1968beb3fdc4604bd122478ecc9d71de685d56096c03ea85577554250549",
+      "observed_sha256": "ccbd1968beb3fdc4604bd122478ecc9d71de685d56096c03ea85577554250549",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-21",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1877&file_id=1584",
+      "expected_sha256": "de5f718aedcc397f9f7efee912a5a16648bada8a24c7bace6057737f1be83049",
+      "observed_sha256": "de5f718aedcc397f9f7efee912a5a16648bada8a24c7bace6057737f1be83049",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-22",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1881&file_id=1589",
+      "expected_sha256": "3d0b6f3e70c68b16b5cfbf4fb58384a637d73e0abc3d1af7269d9396783c1117",
+      "observed_sha256": "3d0b6f3e70c68b16b5cfbf4fb58384a637d73e0abc3d1af7269d9396783c1117",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-23",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1884&file_id=1592",
+      "expected_sha256": "caf3bccf0796bad55e2df90c989c2e4fc2a696a632a37b9180a2e6e7d7c39e04",
+      "observed_sha256": "caf3bccf0796bad55e2df90c989c2e4fc2a696a632a37b9180a2e6e7d7c39e04",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-24",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1888&file_id=1598",
+      "expected_sha256": "dec895385ba47899fb3ecd1fbf8cec82f7f50b6d4e61b0de8eb0c2b8eb749d8c",
+      "observed_sha256": "dec895385ba47899fb3ecd1fbf8cec82f7f50b6d4e61b0de8eb0c2b8eb749d8c",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-25",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1891&file_id=1601",
+      "expected_sha256": "6877b1eb269e720e68ff6f0ede5615bc0ff1642058edc5ef3c67ff1c7d83d478",
+      "observed_sha256": "6877b1eb269e720e68ff6f0ede5615bc0ff1642058edc5ef3c67ff1c7d83d478",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-26",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1894&file_id=1606",
+      "expected_sha256": "c67f1876945ce404a06b025d3fb1a956a1810de9dfdbe610a184824c40ddedae",
+      "observed_sha256": "c67f1876945ce404a06b025d3fb1a956a1810de9dfdbe610a184824c40ddedae",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-27",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1897&file_id=1611",
+      "expected_sha256": "2d32b470807815ab7994310ed71e7079304a077000dcf31da63f3566529e2a31",
+      "observed_sha256": "2d32b470807815ab7994310ed71e7079304a077000dcf31da63f3566529e2a31",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-28",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1900&file_id=1615",
+      "expected_sha256": "6b774748c288ac7996ba4e84e33823202804e054348dfa804802411742e93381",
+      "observed_sha256": "6b774748c288ac7996ba4e84e33823202804e054348dfa804802411742e93381",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-29",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1903&file_id=1619",
+      "expected_sha256": "5b49fdf998596cd9fa954212cefd9fd7c9b63f54411331d0b60541ed2a5d4218",
+      "observed_sha256": "5b49fdf998596cd9fa954212cefd9fd7c9b63f54411331d0b60541ed2a5d4218",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-30",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1907&file_id=1622",
+      "expected_sha256": "a97d324abd298feb8941bdbcd9a180e045011d1234fa8124fb540b84cc0f6147",
+      "observed_sha256": "a97d324abd298feb8941bdbcd9a180e045011d1234fa8124fb540b84cc0f6147",
+      "page_count": 2,
+      "depth_section_rows": 5,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-08-31",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1910&file_id=1625",
+      "expected_sha256": "658b46c1a0d96a2d8ce8434706af8c80b0154f807872ff340798e6c6f6cc64d8",
+      "observed_sha256": "658b46c1a0d96a2d8ce8434706af8c80b0154f807872ff340798e6c6f6cc64d8",
+      "page_count": 2,
+      "depth_section_rows": 5,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-01",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1913&file_id=1630",
+      "expected_sha256": "592d372ba8e9ddf79e59478b6232c2b6bc07b9b45b5420110d2f9fb1759d39db",
+      "observed_sha256": "592d372ba8e9ddf79e59478b6232c2b6bc07b9b45b5420110d2f9fb1759d39db",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-02",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1919&file_id=1637",
+      "expected_sha256": "af967234c4018edaf3c3faf1767ea3c3bcfa14829a92de0541dcfb08b8a551b2",
+      "observed_sha256": "af967234c4018edaf3c3faf1767ea3c3bcfa14829a92de0541dcfb08b8a551b2",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-03",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1923&file_id=1642",
+      "expected_sha256": "882d6c75aab3f9d98f6b3f3da7993cc191dc5c593bc0c0c79f8350bc3788f6dd",
+      "observed_sha256": "882d6c75aab3f9d98f6b3f3da7993cc191dc5c593bc0c0c79f8350bc3788f6dd",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-04",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1926&file_id=1646",
+      "expected_sha256": "f845b40af44c043e0b2a045cf1cc6c9cbb0bbc81d58faba66a3ca6021243841f",
+      "observed_sha256": "f845b40af44c043e0b2a045cf1cc6c9cbb0bbc81d58faba66a3ca6021243841f",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-05",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1929&file_id=1649",
+      "expected_sha256": "712cb5ef9ac3cf8782c5156c53fdfea7f38f80c2b7a39a299179a0b4d8bf580e",
+      "observed_sha256": "712cb5ef9ac3cf8782c5156c53fdfea7f38f80c2b7a39a299179a0b4d8bf580e",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-06",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1932&file_id=1652",
+      "expected_sha256": "c13f77b5487a7fb86a7ac74b028f74fbfd6cca6aef27179f345f99f3070834da",
+      "observed_sha256": "c13f77b5487a7fb86a7ac74b028f74fbfd6cca6aef27179f345f99f3070834da",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-07",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1935&file_id=1657",
+      "expected_sha256": "5bb0b2fdea1b563596837e7b99fd3426ea92c2fe00c28eb7173fb1f8d4ebc5cd",
+      "observed_sha256": "5bb0b2fdea1b563596837e7b99fd3426ea92c2fe00c28eb7173fb1f8d4ebc5cd",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-08",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1938&file_id=1662",
+      "expected_sha256": "65971c7054e5860ba34f676b86163f485631a1875ef3e18f9cbd428a22d886fe",
+      "observed_sha256": "65971c7054e5860ba34f676b86163f485631a1875ef3e18f9cbd428a22d886fe",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-09",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1942&file_id=1666",
+      "expected_sha256": "be097d86ead4976369df02697b221bd309adfc3a5d34c1084358395c32e3ac8f",
+      "observed_sha256": "be097d86ead4976369df02697b221bd309adfc3a5d34c1084358395c32e3ac8f",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-10",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1945&file_id=1670",
+      "expected_sha256": "07f854604817f54c6b4544a01c04cc2275cac6e26cf25727905b9bc3af410b22",
+      "observed_sha256": "07f854604817f54c6b4544a01c04cc2275cac6e26cf25727905b9bc3af410b22",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-11",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1949&file_id=1676",
+      "expected_sha256": "cfd70404cca67ea9b24c1222426b82d6f9bfabc1dcc91db5d38c886208aeffe4",
+      "observed_sha256": "cfd70404cca67ea9b24c1222426b82d6f9bfabc1dcc91db5d38c886208aeffe4",
+      "page_count": 2,
+      "depth_section_rows": 5,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-12",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1953&file_id=1679",
+      "expected_sha256": "bbf82c47a78a7c4fbd34df950d7e412726d6d621b33326609d9198f0175629fd",
+      "observed_sha256": "bbf82c47a78a7c4fbd34df950d7e412726d6d621b33326609d9198f0175629fd",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-13",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1956&file_id=1682",
+      "expected_sha256": "ca3df57e12656f379bab56b7b9a4e944a6e742922599a232c180561086e00a86",
+      "observed_sha256": "ca3df57e12656f379bab56b7b9a4e944a6e742922599a232c180561086e00a86",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-14",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1959&file_id=1687",
+      "expected_sha256": "ee0a8f8d360bd532370d3260bcf2f6d2bdd5b8c8860364365776a61ea4b30624",
+      "observed_sha256": "ee0a8f8d360bd532370d3260bcf2f6d2bdd5b8c8860364365776a61ea4b30624",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-15",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1963&file_id=1691",
+      "expected_sha256": "24f54c379311d949c833b9fe50fc1ede21075b6f5fc7bc3e02cff2575ed1fb97",
+      "observed_sha256": "24f54c379311d949c833b9fe50fc1ede21075b6f5fc7bc3e02cff2575ed1fb97",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-16",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1967&file_id=1704",
+      "expected_sha256": "f4a147221c2519f3e8fdf5354ffe23fbdb7014510d819b2f969932830c674464",
+      "observed_sha256": "f4a147221c2519f3e8fdf5354ffe23fbdb7014510d819b2f969932830c674464",
+      "page_count": 2,
+      "depth_section_rows": 6,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-17",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1972&file_id=1710",
+      "expected_sha256": "eaac66c662679476bafa07910f5ecdd41d77a257989786ddbceab38c31f84368",
+      "observed_sha256": "eaac66c662679476bafa07910f5ecdd41d77a257989786ddbceab38c31f84368",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-18",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1975&file_id=1715",
+      "expected_sha256": "1b02203f6f230ce23b70ce7b5bf2ae8cbf76f8f636880803e1a86ad0dae7614c",
+      "observed_sha256": "1b02203f6f230ce23b70ce7b5bf2ae8cbf76f8f636880803e1a86ad0dae7614c",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-19",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1978&file_id=1718",
+      "expected_sha256": "7cc030ee0b931892f0142642023a7d0fed9f357e5b3e6799cb1880de7f2ec92b",
+      "observed_sha256": "7cc030ee0b931892f0142642023a7d0fed9f357e5b3e6799cb1880de7f2ec92b",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-20",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1981&file_id=1721",
+      "expected_sha256": "2c9ad19b9039305d6272ba2e549c639c4e2355fbda977e6b50b20fc7b1e67e7d",
+      "observed_sha256": "2c9ad19b9039305d6272ba2e549c639c4e2355fbda977e6b50b20fc7b1e67e7d",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-21",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1983&file_id=1723",
+      "expected_sha256": "fe93f45b031d44db81d7fadbc33f69bdc0e474b515decd12a065c0881fdc30e9",
+      "observed_sha256": "fe93f45b031d44db81d7fadbc33f69bdc0e474b515decd12a065c0881fdc30e9",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-22",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1988&file_id=1728",
+      "expected_sha256": "b61ddf5f9fa4eb162352973ed4227a2ffb6136107911500c0eb28299372870ad",
+      "observed_sha256": "b61ddf5f9fa4eb162352973ed4227a2ffb6136107911500c0eb28299372870ad",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-23",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1991&file_id=1732",
+      "expected_sha256": "cd6a48cccce0090edcf7474b6230f5d6e746fda7d8f06afcef85aad01b54d78b",
+      "observed_sha256": "cd6a48cccce0090edcf7474b6230f5d6e746fda7d8f06afcef85aad01b54d78b",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-24",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=1995&file_id=1737",
+      "expected_sha256": "4a5eb00d915eefca8e8e03ba96a99b44163da1692400454bc52ba678bd447f1c",
+      "observed_sha256": "4a5eb00d915eefca8e8e03ba96a99b44163da1692400454bc52ba678bd447f1c",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-25",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2001&file_id=1745",
+      "expected_sha256": "fe0b8b0e655d1104540d02f3a9d0985a2bfd1e2e5154d8d019b31d424f0d7b96",
+      "observed_sha256": "fe0b8b0e655d1104540d02f3a9d0985a2bfd1e2e5154d8d019b31d424f0d7b96",
+      "page_count": 3,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-26",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2006&file_id=1750",
+      "expected_sha256": "7d017e5c5ec85572f6b1b58e1c178e8e7802578c382452f732a58d39abf9261c",
+      "observed_sha256": "7d017e5c5ec85572f6b1b58e1c178e8e7802578c382452f732a58d39abf9261c",
+      "page_count": 3,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-27",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2010&file_id=1753",
+      "expected_sha256": "7760abfdbe925159bc19fc555678db25d949ddb624be8267bb19cdb5ab463ee9",
+      "observed_sha256": "7760abfdbe925159bc19fc555678db25d949ddb624be8267bb19cdb5ab463ee9",
+      "page_count": 3,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-28",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2013&file_id=1756",
+      "expected_sha256": "9e313da0b8696266f0efb74f3318e90c3ce6f62c91abd77000aa3ac83fe91834",
+      "observed_sha256": "9e313da0b8696266f0efb74f3318e90c3ce6f62c91abd77000aa3ac83fe91834",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-29",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2016&file_id=1759",
+      "expected_sha256": "d8e3773c3bd8641de2053aa9d87102088b0a4ad4ab992c3ce5d6d39cb7a3e646",
+      "observed_sha256": "d8e3773c3bd8641de2053aa9d87102088b0a4ad4ab992c3ce5d6d39cb7a3e646",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-09-30",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2019&file_id=1764",
+      "expected_sha256": "f4fbec4123b15430652fc36167b794d083a7138eed1663271fc2bf54e0b80c75",
+      "observed_sha256": "f4fbec4123b15430652fc36167b794d083a7138eed1663271fc2bf54e0b80c75",
+      "page_count": 2,
+      "depth_section_rows": 4,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-10-01",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2022&file_id=1767",
+      "expected_sha256": "ab037c6e17868b0eb49bbff45b39f5e69f0ef73481e3c8d4dfc4d33db2d7fe07",
+      "observed_sha256": "ab037c6e17868b0eb49bbff45b39f5e69f0ef73481e3c8d4dfc4d33db2d7fe07",
+      "page_count": 2,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-10-02",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2025&file_id=1771",
+      "expected_sha256": "4fc521cfef3365812138f48291f4a03dafdb7a371cef59f1aa2b54061c610a98",
+      "observed_sha256": "4fc521cfef3365812138f48291f4a03dafdb7a371cef59f1aa2b54061c610a98",
+      "page_count": 2,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-10-03",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2026&file_id=1772",
+      "expected_sha256": "5b668b62f515f0a67e18195a2b2be6fd9705be65b718eb5555747a258fa03a51",
+      "observed_sha256": "5b668b62f515f0a67e18195a2b2be6fd9705be65b718eb5555747a258fa03a51",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-10-04",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2031&file_id=1777",
+      "expected_sha256": "01263065f406d8a1e61d16cfcfa6879a8f831c24042dbf70c76ed9678c966fb6",
+      "observed_sha256": "01263065f406d8a1e61d16cfcfa6879a8f831c24042dbf70c76ed9678c966fb6",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-10-05",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2034&file_id=1782",
+      "expected_sha256": "1584052a5c194a094b29faf666c4813b8662611f73a72c6e4ec7f1630606dd03",
+      "observed_sha256": "1584052a5c194a094b29faf666c4813b8662611f73a72c6e4ec7f1630606dd03",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-10-06",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2037&file_id=1785",
+      "expected_sha256": "20e64c20a5e98f0ab5ee2806b21f252437fcf9a17156f6d75b04c3b9f5a876b6",
+      "observed_sha256": "20e64c20a5e98f0ab5ee2806b21f252437fcf9a17156f6d75b04c3b9f5a876b6",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-10-07",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2042&file_id=1788",
+      "expected_sha256": "b1aacf7187face5ad7c714dce04e6e75f5225a80e5eab81449939637a7c75a67",
+      "observed_sha256": "b1aacf7187face5ad7c714dce04e6e75f5225a80e5eab81449939637a7c75a67",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-10-08",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2045&file_id=1791",
+      "expected_sha256": "367de7c420e36753e78cc2f443c8d8098f2c344cb58f971c7c4fc3d8c0f7354f",
+      "observed_sha256": "367de7c420e36753e78cc2f443c8d8098f2c344cb58f971c7c4fc3d8c0f7354f",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-10-09",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2048&file_id=1795",
+      "expected_sha256": "27a54eabea458a7aa9e03717eef745892ed9658579a35fb1c14fa8c267163c83",
+      "observed_sha256": "27a54eabea458a7aa9e03717eef745892ed9658579a35fb1c14fa8c267163c83",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-10-10",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2052&file_id=1800",
+      "expected_sha256": "314651a39bced546088bba274c3386f7459bbb3a09e80092c4c6176abf52fe24",
+      "observed_sha256": "314651a39bced546088bba274c3386f7459bbb3a09e80092c4c6176abf52fe24",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    },
+    {
+      "date": "2026-10-11",
+      "pdf_url": "https://www.albvvp.ru/activity/sudovoditelyam/download.php?element_id=2055&file_id=1803",
+      "expected_sha256": "5047b5b81e594ab65143d59ebb34b81644e033111cdac0c1435461122f178ddc",
+      "observed_sha256": "5047b5b81e594ab65143d59ebb34b81644e033111cdac0c1435461122f178ddc",
+      "page_count": 1,
+      "depth_section_rows": 0,
+      "unparsed_reaches": []
+    }
+  ]
+}

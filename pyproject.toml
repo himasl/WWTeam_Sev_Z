@@ -14,6 +14,8 @@ validation = ["pytest==8.4.2", "hypothesis==6.140.2", "matplotlib==3.10.6"]
 
 service = ["fastapi==0.121.3", "pydantic==2.12.4", "uvicorn==0.38.0", "httpx==0.28.1"]
 
+research = ["pypdf==7.2.0"]
+
 [project.scripts]
 zavoz = "zavoz.__main__:main"
 

@@ -17,6 +17,7 @@ export default defineConfig({
     baseURL:'http://127.0.0.1:'+port,
     viewport:{width:1440,height:900},
     contextOptions:{reducedMotion:'reduce'},
+    video:process.env.ZAVOZ_RECORD_DEMO==='1'?'on':'off',
     trace:'off',
     screenshot:'off',
     serviceWorkers:'block',

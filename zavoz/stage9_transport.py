@@ -2,7 +2,7 @@
 from dataclasses import dataclass, replace
 from datetime import date
 from fractions import Fraction
-from math import ceil, floor
+from math import ceil, floor, isfinite
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -86,11 +86,21 @@ def _draft_at(vessel, cargo):
     raise InvalidInput("cargo exceeds vessel envelope")
 
 
+def conservative_forecast_depth(forecast_depth_cm, uncertainty_margin_cm):
+    """Lower forecast depth for planning without changing physical UKC."""
+    values = (forecast_depth_cm, uncertainty_margin_cm)
+    if any(type(value) not in (int, float) or not isfinite(value) or value < 0
+           for value in values):
+        raise InvalidInput("forecast depth and uncertainty margin must be finite and nonnegative")
+    return max(0.0, forecast_depth_cm - uncertainty_margin_cm)
+
+
 def tighten(problem: Problem, *, cut: date, anchor: date, points: tuple[ForecastPoint, ...],
             river: dict[str, RiverEnvelope], road: dict[str, RoadEnvelope], static_scenario=False,
-            allow_uncalibrated_ice_scenario=False):
-    """Use a dated trajectory or a labelled synthetic static sensitivity scenario."""
+            allow_uncalibrated_ice_scenario=False, uncertainty_margin_cm=0.0):
+    """Apply forecast restrictions; zero margin preserves prior behavior and UKC stays separate."""
     validate(problem)
+    conservative_forecast_depth(0, uncertainty_margin_cm)
     if allow_uncalibrated_ice_scenario and not static_scenario and not points:
         raise InvalidInput("uncalibrated ice states require explicit synthetic forecast points")
     if static_scenario and (problem.provenance != "SYNTHETIC" or any(
@@ -171,7 +181,11 @@ def tighten(problem: Problem, *, cut: date, anchor: date, points: tuple[Forecast
                 elif not leg.allowed_cm or not leg.draft_cm or leg.draft_cm > leg.allowed_cm:
                     reason, cap = "prior_draft_gate", 0
                 else:
-                    limit = max(0, min(leg.allowed_cm, floor(min(row.fairway_depth_cm for row in rows))
+                    planning_depth = min(
+                        conservative_forecast_depth(row.fairway_depth_cm, uncertainty_margin_cm)
+                        for row in rows
+                    )
+                    limit = max(0, min(leg.allowed_cm, floor(planning_depth)
                                        - source.vessel.under_keel_cm))
                     cap = min(leg.capacity, source.vessel.tonnes_at(limit) or 0)
                     draft = _draft_at(source.vessel, cap)
