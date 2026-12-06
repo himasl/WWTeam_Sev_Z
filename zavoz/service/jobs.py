@@ -75,8 +75,13 @@ class Jobs:
                 return
             request = wire({"payload": snapshot["payload"],"context": snapshot["context"],
                             "seconds": seconds}).encode()
-            env = {name:os.environ[name] for name in ("PATH","LANG","LC_ALL","TMPDIR") if name in os.environ}
-            env |= {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"}
+            env = os.environ.copy()
+            env.update({
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "PYTHONUTF8": "1",
+                "PYTHONIOENCODING": "utf-8",
+            })
             with TemporaryFile() as feed:
                 feed.write(request)
                 feed.seek(0)
