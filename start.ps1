@@ -9,6 +9,7 @@ $frontendPidFile = Join-Path $runDir "frontend.pid"
 $roles = Join-Path $root ".local\stage7\roles.json"
 $db = Join-Path $root ".local\stage7\db"
 $backendLog = Join-Path $runDir "backend.log"
+$backendErr = Join-Path $runDir "backend.err.log"
 $frontendLog = Join-Path $runDir "frontend.log"
 $frontendErr = Join-Path $runDir "frontend.err.log"
 $backendPort = 8765
@@ -49,7 +50,7 @@ if (-not $python) { Write-Host "Python environment missing. Run setup.bat first.
 if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { Write-Host "Node.js/npm missing. Run setup.bat after installing Node.js." -ForegroundColor Red; exit 1 }
 
 if (-not $backendAlive) {
-    $backend = Start-Process -FilePath $python -ArgumentList @("-m","zavoz.service","serve-tenants","--port",$backendPort,"--tenant-tokens",$roles,"--state-dir",$db) -WorkingDirectory $root -PassThru -WindowStyle Hidden -RedirectStandardOutput $backendLog -RedirectStandardError $backendLog
+    $backend = Start-Process -FilePath $python -ArgumentList @("-m","zavoz.service","serve-tenants","--port",$backendPort,"--tenant-tokens",$roles,"--state-dir",$db) -WorkingDirectory $root -PassThru -WindowStyle Hidden -RedirectStandardOutput $backendLog -RedirectStandardError $backendErr
     $backend.Id | Set-Content $backendPidFile
 }
 if (-not $frontendAlive) {
