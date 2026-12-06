@@ -37,6 +37,37 @@ jobs:
         run: npm --prefix frontend run typecheck
       - name: Frontend build
         run: npm --prefix frontend run build
+      - name: Windows launch smoke in Unicode path
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $smoke = Join-Path $env:TEMP "Северный завоз"
+          Remove-Item $smoke -Recurse -Force -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force -Path $smoke | Out-Null
+          Copy-Item -Path "${{ github.workspace }}\*" -Destination $smoke -Recurse -Force
+          Push-Location $smoke
+          & cmd.exe /d /c setup.bat
+          if ($LASTEXITCODE -ne 0) { throw "setup.bat failed" }
+          & cmd.exe /d /c start.bat
+          if ($LASTEXITCODE -ne 0) { throw "start.bat failed" }
+          $backendReady = $false
+          $frontendReady = $false
+          for ($i = 0; $i -lt 60; $i++) {
+            try {
+              $backend = Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:8765/health" -TimeoutSec 2
+              $backendReady = $backend.StatusCode -eq 200
+            } catch {}
+            try {
+              $frontend = Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:5173/" -TimeoutSec 2
+              $frontendReady = $frontend.StatusCode -eq 200
+            } catch {}
+            if ($backendReady -and $frontendReady) { break }
+            Start-Sleep -Milliseconds 500
+          }
+          if (-not $backendReady -or -not $frontendReady) { throw "Windows services did not become ready" }
+          & cmd.exe /d /c stop.bat
+          if ($LASTEXITCODE -ne 0) { throw "stop.bat failed" }
+          Pop-Location
 
   playwright:
     name: Playwright Chromium smoke
