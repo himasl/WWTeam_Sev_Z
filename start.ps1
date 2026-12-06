@@ -8,6 +8,9 @@ $backendPidFile = Join-Path $runDir "backend.pid"
 $frontendPidFile = Join-Path $runDir "frontend.pid"
 $roles = Join-Path $root ".local\stage7\roles.json"
 $db = Join-Path $root ".local\stage7\db"
+$backendLog = Join-Path $runDir "backend.log"
+$frontendLog = Join-Path $runDir "frontend.log"
+$frontendErr = Join-Path $runDir "frontend.err.log"
 $backendPort = 8765
 $frontendPort = 5173
 $url = "http://127.0.0.1:$frontendPort"
@@ -46,11 +49,11 @@ if (-not $python) { Write-Host "Python environment missing. Run setup.bat first.
 if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { Write-Host "Node.js/npm missing. Run setup.bat after installing Node.js." -ForegroundColor Red; exit 1 }
 
 if (-not $backendAlive) {
-    $backend = Start-Process -FilePath $python -ArgumentList @("-m","zavoz.service","serve-tenants","--port",$backendPort,"--tenant-tokens",$roles,"--state-dir",$db) -WorkingDirectory $root -PassThru -WindowStyle Hidden
+    $backend = Start-Process -FilePath $python -ArgumentList @("-m","zavoz.service","serve-tenants","--port",$backendPort,"--tenant-tokens",$roles,"--state-dir",$db) -WorkingDirectory $root -PassThru -WindowStyle Hidden -RedirectStandardOutput $backendLog -RedirectStandardError $backendLog
     $backend.Id | Set-Content $backendPidFile
 }
 if (-not $frontendAlive) {
-    $frontend = Start-Process -FilePath "npm.cmd" -ArgumentList @("--prefix","frontend","run","dev","--","--host","127.0.0.1","--port",$frontendPort) -WorkingDirectory $root -PassThru -WindowStyle Hidden
+    $frontend = Start-Process -FilePath "npm.cmd" -ArgumentList @("--prefix","frontend","run","dev","--","--host","127.0.0.1","--port",$frontendPort) -WorkingDirectory $root -PassThru -WindowStyle Hidden -RedirectStandardOutput $frontendLog -RedirectStandardError $frontendErr
     $frontend.Id | Set-Content $frontendPidFile
 }
 
@@ -63,4 +66,10 @@ for ($i = 0; $i -lt 60; $i++) {
     Start-Sleep -Milliseconds 500
 }
 Write-Host "Services did not become ready. Run stop.bat, then setup.bat or start.bat again." -ForegroundColor Red
+foreach ($log in @($backendLog,$frontendLog,$frontendErr)) {
+    if (Test-Path $log) {
+        Write-Host "Log: $log"
+        Get-Content $log -Tail 40 -ErrorAction SilentlyContinue
+    }
+}
 exit 1
