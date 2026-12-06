@@ -1,7 +1,7 @@
+* text=auto
+
 # Preserve source and experiment CSV bytes for checksum verification.
 *.csv -text whitespace=cr-at-eol
-
-* text=auto
 *.bat text eol=crlf
 *.ps1 text eol=crlf
 *.cmd text eol=crlf
