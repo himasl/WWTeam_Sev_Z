@@ -13,7 +13,7 @@ services:
         if [ ! -f /app/.local/stage7/roles.json ]; then
           python -m zavoz.service init-tenants --organization lorp --organization demo_river_b --tenant-tokens /app/.local/stage7/roles.json
         fi
-        exec python -m zavoz.service serve-tenants --port 8765 --tenant-tokens /app/.local/stage7/roles.json --state-dir /app/.local/stage7/db
+        exec python -m zavoz.service serve-tenants --host 0.0.0.0 --port 8765 --tenant-tokens /app/.local/stage7/roles.json --state-dir /app/.local/stage7/db
     volumes:
       - zavoz-local:/app/.local
     expose:
@@ -30,7 +30,7 @@ services:
       dockerfile: Dockerfile.frontend
     environment:
       ZAVOZ_BACKEND_PORT: "8765"
-      ZAVOZ_BACKEND_HOST: zavoz-backend
+      ZAVOZ_BACKEND_HOST: backend
     ports:
       - "4173:4173"
     depends_on:

@@ -30,6 +30,8 @@ def main():
     parser.add_argument("--db", type=Path, default=Path(".local/zavoz.sqlite"))
     parser.add_argument("--tokens", type=Path, default=Path(".local/roles.json"))
     parser.add_argument("--port", type=int, default=8080)
+    parser.add_argument("--host", default="127.0.0.1",
+                        help="network interface for the local API server")
     parser.add_argument("--tenant-tokens", type=Path, default=Path(".local/organization-roles.json"))
     parser.add_argument("--state-dir", type=Path, default=Path(".local/organizations"))
     parser.add_argument("--data-root", type=Path, default=Path("data"))
@@ -78,7 +80,7 @@ def main():
         app = create_app(db_path=args.db)
 
     os.umask(0o077)
-    uvicorn.run(app, host="127.0.0.1", port=args.port, proxy_headers=False,
+    uvicorn.run(app, host=args.host, port=args.port, proxy_headers=False,
                 limit_concurrency=20, timeout_keep_alive=5, access_log=False)
 
 
