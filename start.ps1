@@ -67,7 +67,7 @@ for ($i = 0; $i -lt 60; $i++) {
     Start-Sleep -Milliseconds 500
 }
 Write-Host "Services did not become ready. Run stop.bat, then setup.bat or start.bat again." -ForegroundColor Red
-foreach ($log in @($backendLog,$frontendLog,$frontendErr)) {
+foreach ($log in @($backendLog,$backendErr,$frontendLog,$frontendErr)) {
     if (Test-Path $log) {
         Write-Host "Log: $log"
         Get-Content $log -Tail 40 -ErrorAction SilentlyContinue
