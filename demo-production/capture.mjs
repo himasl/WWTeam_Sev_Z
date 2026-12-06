@@ -3,13 +3,14 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { tmpdir } from 'node:os';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 const require = createRequire(join(project, 'frontend/package.json'));
 const { chromium } = require('playwright');
-const output = resolve(process.env.DEMO_ASSETS ?? '/tmp/zavoz-video-work/assets');
+const output = resolve(process.env.DEMO_ASSETS ?? join(tmpdir(), 'zavoz-video-work', 'assets'));
 const base = process.env.DEMO_URL ?? 'http://127.0.0.1:19373';
-const rolesFile = process.env.DEMO_ROLES ?? '/tmp/zavoz-video-work/roles.json';
+const rolesFile = process.env.DEMO_ROLES ?? join(tmpdir(), 'zavoz-video-work', 'roles.json');
 const replayPath = '/stage9/multimodal-replay';
 
 assert(['localhost', '127.0.0.1'].includes(new URL(base).hostname), 'Local demo server required');

@@ -1,0 +1,17 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    OMP_NUM_THREADS=1
+
+WORKDIR /app
+COPY requirements.txt pyproject.toml ./
+COPY zavoz ./zavoz
+COPY data ./data
+COPY research ./research
+RUN python -m pip install --upgrade pip && \
+    python -m pip install -r requirements.txt
+
+EXPOSE 8765
+CMD ["python","-m","zavoz.service","serve-tenants","--port","8765","--tenant-tokens","/app/.local/stage7/roles.json","--state-dir","/app/.local/stage7/db"]

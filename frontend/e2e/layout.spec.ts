@@ -26,14 +26,23 @@ test('рабочие экраны помещаются, шкала текста 
   await expect(page.getByRole('heading',{name:'Оперативный центр'})).toBeVisible();
 
   const nav=page.getByRole('navigation',{name:'Разделы приложения'});
+  const mobileNav=page.getByRole('navigation',{name:'Быстрая навигация'});
   const main=page.getByRole('main');
   const desktopStyles = new Map<string,string[][]>();
   const screenshots = process.env.ZAVOZ_SCREENSHOTS;
   for (const width of [...widths].reverse()) {
     await page.setViewportSize({width,height:900});
     for (const [section,heading] of sections) {
-      if (width<=550) await page.getByRole('button',{name:'Меню разделов'}).click();
-      await nav.getByRole('link',{name:section,exact:true}).click();
+      if (width<=550) {
+        if (['Флот и рейсы','Экономика','История','Источники данных'].includes(section)) {
+          await mobileNav.getByRole('button',{name:'Ещё',exact:true}).click();
+          await page.getByRole('dialog',{name:'Дополнительные разделы'}).getByRole('link',{name:section,exact:true}).click();
+        } else {
+          await mobileNav.getByRole('link',{name:section==='Оперативный центр'?'Главная':section,exact:true}).click();
+        }
+      } else {
+        await nav.getByRole('link',{name:section,exact:true}).click();
+      }
       await expect(main.getByRole('heading',{level:1,name:heading,exact:true})).toBeVisible();
       const hasSubtitle = section !== 'Карта';
       if (hasSubtitle) await expect(main.getByRole('heading',{level:2}).first()).toBeVisible();

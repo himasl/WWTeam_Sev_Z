@@ -1,0 +1,39 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command:
+      - sh
+      - -c
+      - |
+        mkdir -p /app/.local/stage7
+        if [ ! -f /app/.local/stage7/roles.json ]; then
+          python -m zavoz.service init-tenants --organization lorp --organization demo_river_b --tenant-tokens /app/.local/stage7/roles.json
+        fi
+        exec python -m zavoz.service serve-tenants --port 8765 --tenant-tokens /app/.local/stage7/roles.json --state-dir /app/.local/stage7/db
+    volumes:
+      - zavoz-local:/app/.local
+    expose:
+      - "8765"
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/health', timeout=2).read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    environment:
+      ZAVOZ_BACKEND_PORT: "8765"
+      ZAVOZ_BACKEND_HOST: zavoz-backend
+    ports:
+      - "4173:4173"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  zavoz-local:

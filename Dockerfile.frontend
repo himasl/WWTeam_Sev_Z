@@ -1,0 +1,16 @@
+FROM node:24-alpine AS build
+WORKDIR /app/frontend
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend ./
+RUN npm run build
+
+FROM node:24-alpine
+WORKDIR /app/frontend
+RUN npm install -g vite@7.3.8
+COPY --from=build /app/frontend/dist ./dist
+COPY frontend/vite.config.ts ./vite.config.ts
+ENV ZAVOZ_BACKEND_PORT=8765
+ENV ZAVOZ_BACKEND_HOST=zavoz-backend
+EXPOSE 4173
+CMD ["vite","preview","--host","0.0.0.0","--port","4173"]

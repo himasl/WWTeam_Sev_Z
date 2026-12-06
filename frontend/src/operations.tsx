@@ -70,7 +70,10 @@ export function Operations() {
   ];
   return <>
     <div className="page-heading ops-heading">
-      <h1>Оперативный центр</h1>
+      <div>
+        <h1>Оперативный центр</h1>
+        <p className="ops-purpose">Прогнозируем глубину рек и предлагаем корректировки перевозок, чтобы населённые пункты вовремя получали топливо.</p>
+      </div>
       {corridor.provenance==='SYNTHETIC' && <Status tone="neutral">Модельные данные</Status>}
     </div>
     <div className="kpi-grid">
@@ -102,7 +105,7 @@ export function Operations() {
           {changed ? <div className="recommendation-note"><b>Перераспределить объём</b><p>{names[string(changed.site)]||string(changed.site)} · {formatNumber(changed.before_t,'т')} → {formatNumber(changed.after_t,'т')}</p></div> :
            variant ? <div className="recommendation-note">{shortage&&shortage>0?'Дефицит сохраняется. Проверьте резерв.':'Сравните проверенные варианты.'}</div> :
            <div className="recommendation-note">{risk?'Сравните, сколько груза прибудет в срок.':'Рассчитайте варианты для этого сценария.'}</div>}
-          <Link className="button primary wide" to="/planning"><Layers3 size={17}/>Открыть сценарии<ArrowRight size={16}/></Link>
+          <Link className="button primary wide" to="/planning"><Layers3 size={17}/>Рассчитать варианты<ArrowRight size={16}/></Link>
         </Panel>
       </div>
     </div>

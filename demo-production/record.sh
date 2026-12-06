@@ -10,10 +10,18 @@ case "${1:-montage}" in
 esac
 cd "$root"
 work=$(mktemp -d)
-assets=${DEMO_ASSETS:-/tmp/zavoz-video-work/assets}
+assets=${DEMO_ASSETS:-"${TMPDIR:-/tmp}/zavoz-video-work/assets"}
 backend=${DEMO_BACKEND_PORT:-19365}
 frontend=${DEMO_FRONTEND_PORT:-19373}
-python=${ZAVOZ_PYTHON:-"$root/.venv/bin/python"}
+if [[ -n ${ZAVOZ_PYTHON:-} ]]; then
+  python=$ZAVOZ_PYTHON
+elif [[ -x "$root/.venv/bin/python" ]]; then
+  python="$root/.venv/bin/python"
+elif [[ -x "$root/.venv/Scripts/python.exe" ]]; then
+  python="$root/.venv/Scripts/python.exe"
+else
+  python=$(command -v python3 || command -v python)
+fi
 umask 077
 
 cleanup() {

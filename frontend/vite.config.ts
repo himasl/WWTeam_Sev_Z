@@ -2,7 +2,8 @@ import { defineConfig } from 'vite';
 
 const backendPort = Number(process.env.ZAVOZ_BACKEND_PORT || 8765);
 if (!Number.isInteger(backendPort) || backendPort < 1 || backendPort > 65535) throw new Error('Invalid local API port');
-const target = 'http://127.0.0.1:' + backendPort;
+const backendHost = process.env.ZAVOZ_BACKEND_HOST || '127.0.0.1';
+const target = `http://${backendHost}:${backendPort}`;
 const proxy = {
   '/api/v1': {target},
   '/organizations': {target},
