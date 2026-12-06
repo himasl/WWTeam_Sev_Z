@@ -2,7 +2,6 @@
 
 from contextlib import asynccontextmanager
 from datetime import date
-import fcntl
 from hashlib import sha256
 from hmac import compare_digest
 import json
@@ -36,6 +35,7 @@ from ..stage93_replay import rolling_depth_replay
 from . import contracts as dto
 from .contracts import SnapshotId
 from .history import SIGNALS, LegacyReplayUnavailable, read_history, select_history
+from .file_lock import exclusive_lock
 from .jobs import Jobs
 from .profiles import EconomicInputs, LOCAL_ID, compile_cases, legacy_profile
 from .priority import inventory, prepare
@@ -195,33 +195,32 @@ def create_app(*, db_path=None, data_dir=None, tokens=None, workers=1, queue_cap
     async def lifespan(app):
         app.state.identities = identities(tokens, os.environ.get("ZAVOZ_TOKENS_FILE"))
         db_path.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
-        with db_path.with_suffix(db_path.suffix+".lock").open("a") as lock:
-            try:
-                fcntl.flock(lock.fileno(),fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError as exc:
-                raise RuntimeError("database is already served by another process") from exc
-            from .tenancy import bind_database, verify_database_owner
+        try:
+            with exclusive_lock(db_path.with_suffix(db_path.suffix+".lock")):
+                from .tenancy import bind_database, verify_database_owner
 
-            if profile.legacy_yana:
-                verify_database_owner(db_path, profile.organization_id)
-            else:
-                bind_database(db_path, profile.organization_id)
-            store.migrate()
-            store.recover()
-            from .products import ProfileProducts
+                if profile.legacy_yana:
+                    verify_database_owner(db_path, profile.organization_id)
+                else:
+                    bind_database(db_path, profile.organization_id)
+                store.migrate()
+                store.recover()
+                from .products import ProfileProducts
 
-            if profile.legacy_yana:
-                seed_legacy(app)
-                app.state.profile_products = ProfileProducts(profile, app.state.hardened_products)
-            else:
-                app.state.profile_products = ProfileProducts(profile)
-                dataset, cases = compile_cases(profile)
-                app.state.default_cut, app.state.archive = app.state.profile_products.seed(store, dataset, cases)
-            app.state.jobs = Jobs(store, workers, queue_capacity)
-            try:
-                yield
-            finally:
-                app.state.jobs.close()
+                if profile.legacy_yana:
+                    seed_legacy(app)
+                    app.state.profile_products = ProfileProducts(profile, app.state.hardened_products)
+                else:
+                    app.state.profile_products = ProfileProducts(profile)
+                    dataset, cases = compile_cases(profile)
+                    app.state.default_cut, app.state.archive = app.state.profile_products.seed(store, dataset, cases)
+                app.state.jobs = Jobs(store, workers, queue_capacity)
+                try:
+                    yield
+                finally:
+                    app.state.jobs.close()
+        except BlockingIOError as exc:
+            raise RuntimeError("database is already served by another process") from exc
 
     def seed_legacy(app):
         app.state.navigation_archive = NavigationArchive(data_dir)

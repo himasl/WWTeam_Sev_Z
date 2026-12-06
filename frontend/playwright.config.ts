@@ -22,14 +22,15 @@ export default defineConfig({
     screenshot:'off',
     serviceWorkers:'block',
   },
-  projects:[{name:'chromium',use:{...devices['Desktop Chrome'],viewport:{width:1440,height:900},
-    launchOptions:{executablePath:process.env.ZAVOZ_CHROMIUM||undefined,
-      args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader']}}}],
+  projects:[
+    {name:'chromium',use:{...devices['Desktop Chrome'],viewport:{width:1440,height:900},
+      launchOptions:{executablePath:process.env.ZAVOZ_CHROMIUM||undefined,
+        args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader']}}},
+    {name:'mobile-chromium',use:{...devices['Pixel 7']}},
+    {name:'mobile-webkit',use:{...devices['iPhone 13']}},
+  ],
   webServer:external?undefined:[
-    {command:[
-      '${ZAVOZ_PYTHON:-python} -m zavoz.service init-tenants --organization lorp --organization demo_river_b --tenant-tokens "$ZAVOZ_TEST_DIR/roles.json"',
-      '${ZAVOZ_PYTHON:-python} -m zavoz.service serve-tenants --port 18765 --tenant-tokens "$ZAVOZ_TEST_DIR/roles.json" --state-dir "$ZAVOZ_TEST_DIR/db"',
-    ].join(' && '),cwd:'..',url:'http://127.0.0.1:18765/health',timeout:45000,
+    {command:'node scripts/start-e2e-backend.mjs',cwd:'.',url:'http://127.0.0.1:18765/health',timeout:45000,
       env:{OPENBLAS_NUM_THREADS:'1',OMP_NUM_THREADS:'1',PYTHONDONTWRITEBYTECODE:'1',ZAVOZ_TEST_DIR:dir}},
     {command:'npm run preview -- --port '+port,url:'http://127.0.0.1:'+port,timeout:45000,
       env:{ZAVOZ_BACKEND_PORT:'18765'}},

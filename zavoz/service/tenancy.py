@@ -1,7 +1,6 @@
 """Mount one existing dispatcher application and SQLite store per trusted organization."""
 
 from contextlib import AsyncExitStack, ExitStack, asynccontextmanager, closing
-import fcntl
 from hashlib import sha256
 import json
 import os
@@ -17,6 +16,7 @@ from starlette.datastructures import Headers
 from starlette.routing import Mount, Router
 
 from .contracts import ErrorDetail
+from .file_lock import exclusive_lock
 from .profiles import LOCAL_ID
 
 TOKEN = re.compile(r"[A-Za-z0-9._~+/-]+={0,2}")
@@ -129,9 +129,8 @@ def bind_database(path, organization_id, *, adopt_legacy=False):
         if adopt_legacy:
             if not path.is_file():
                 raise ValueError("legacy LORP database copy must exist")
-            lock = stack.enter_context(Path(f"{path}.lock").open("a"))
             try:
-                fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                stack.enter_context(exclusive_lock(Path(f"{path}.lock")))
             except BlockingIOError as exc:
                 raise ValueError("legacy LORP database is still served by another process") from exc
         connection = stack.enter_context(closing(sqlite3.connect(path)))

@@ -43,6 +43,7 @@ async function capture(page:Page,name:string,fullPage=false){
   await page.screenshot({path:join(artifacts,name+'.png'),fullPage,animations:'disabled'});
 }
 const nav=(page:Page,name:string)=>page.getByRole('navigation',{name:'Разделы приложения'}).getByRole('link',{name,exact:true});
+const mobileNav=(page:Page,name:string)=>page.getByRole('navigation',{name:'Быстрая навигация'}).getByRole('link',{name,exact:true});
 
 test('импорт гидрологии показывает наблюдения и локальный прогноз',async({page,request})=>{
   await page.goto('/');
@@ -182,8 +183,7 @@ test('этап 9: прогноз Яны, модельный план и экон
   await page.goto('/');
   await login(page,auth);
   await page.setViewportSize({width:390,height:844});
-  await page.getByRole('button',{name:'Меню разделов'}).click();
-  await nav(page,'Прогнозы').click();
+  await mobileNav(page,'Прогнозы').click();
   const forecastHorizon=page.getByLabel('Горизонт',{exact:true});
   await expect(forecastHorizon).toHaveValue('3');
   expect(await forecastHorizon.locator('option').evaluateAll(options=>options.map(option=>(option as HTMLOptionElement).value))).toEqual(['1','2','3']);
@@ -217,12 +217,11 @@ test('этап 9: прогноз Яны, модельный план и экон
   await archive.getByLabel('Показатель архива').selectOption('ice');
   await expect(archive.getByText(/Прогноз льда недоступен/)).toBeVisible();
   expect(await page.locator('body').evaluate(body=>body.scrollWidth)).toBe(390);
-  await page.getByRole('button',{name:'Меню разделов'}).click();
-  await nav(page,'Сценарии').click();
+  await mobileNav(page,'Сценарии').click();
   await page.getByText('Яна 2026 · сравнение реки и автоперевозки',{exact:true}).click();
   await expect(page.getByRole('table',{name:'Сравнение планов Яны'})).toContainText(/55\s*200/);
-  await page.getByRole('button',{name:'Меню разделов'}).click();
-  await nav(page,'Экономика').click();
+  await page.getByRole('navigation',{name:'Быстрая навигация'}).getByRole('button',{name:'Ещё',exact:true}).click();
+  await page.getByRole('dialog',{name:'Дополнительные разделы'}).getByRole('link',{name:'Экономика',exact:true}).click();
   await page.getByText('Пилот ЛОРП · 90 дней и 12 месяцев',{exact:true}).click();
   const economics=page.getByRole('table',{name:'Эффект пилота и годового внедрения'});
   await expect(economics).toContainText(/224\s*250/);
@@ -411,9 +410,8 @@ test('визуальные размеры и клавиатура',async({page,r
     await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(0);
     await capture(page,`01-dashboard-${width}`,width<600);
   }
-  await page.getByRole('button',{name:'Меню разделов'}).click();
-  await nav(page,'Карта').focus();
-  await expect(nav(page,'Карта')).toBeFocused();
+  await mobileNav(page,'Карта').focus();
+  await expect(mobileNav(page,'Карта')).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading',{name:'Карта коридора',exact:true})).toBeVisible();
 });

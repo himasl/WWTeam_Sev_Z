@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Activity, CalendarDays, ChevronDown, Coins, Database, History as HistoryIcon, Layers3, LayoutGrid, LogOut, Map as MapIcon, Ship, SlidersHorizontal, UserRound, Waves } from 'lucide-react';
+import { Activity, CalendarDays, ChevronDown, Coins, Database, History as HistoryIcon, Layers3, LayoutGrid, LogOut, Map as MapIcon, MoreHorizontal, Ship, SlidersHorizontal, UserRound, Waves, X } from 'lucide-react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { ApiError, canWrite, discoverProfile, formatDate, formatNumber, roleNames, url } from './api';
 import type {Schema} from './api';
@@ -101,8 +101,8 @@ function Login({onLogin,notice,resume}:{onLogin:(session:Session)=>void;notice:s
   return <main className="login-layout">
     <div className="login-product">
       <Brand/>
-      <div className="login-copy"><h1>Планирование северного завоза</h1><p>Рабочая область диспетчера</p></div>
-      <span className="login-footer">Локальное демо</span>
+      <div className="login-copy"><h1>Планирование северного завоза</h1><p>Прогнозируем изменение глубины рек и предлагаем корректировки перевозок, чтобы населённые пункты вовремя получали топливо.</p></div>
+      <span className="login-footer">Защищённый локальный демо-доступ</span>
     </div>
     <div className="login-main">
       <form className="panel login-form" onSubmit={event=>{event.preventDefault();void connect();}}>
@@ -143,6 +143,7 @@ function Layout({initialDraft,endForApproval}:{initialDraft:string|null;endForAp
     cases.find(item=>item.scope==='early')?.scope ?? cases[0]?.scope ?? '';
   const corridor=useApiQuery<Schema['Corridor']>(caseId?'/corridor/'+url(caseId):null);
   const [navExpanded,expandNav]=useState(false);
+  const [mobileMore,setMobileMore]=useState(false);
   const scopeSnapshot=useRef<string|null>(null);
   useLayoutEffect(()=>{
     scopeSnapshot.current=corridor.data?.snapshot_id??null;
@@ -190,6 +191,22 @@ function Layout({initialDraft,endForApproval}:{initialDraft:string|null;endForAp
         <button className="logout" onClick={exit} title="Сменить токен" aria-label="Сменить токен"><LogOut size={18}/><span>Сменить токен</span></button>
       </div>
     </aside>
+    <nav className="mobile-bottom-nav" aria-label="Быстрая навигация">
+      <NavLink to="/" end><LayoutGrid size={20}/><span>Главная</span></NavLink>
+      <NavLink to="/map"><MapIcon size={20}/><span>Карта</span></NavLink>
+      <NavLink to="/forecasts"><Activity size={20}/><span>Прогнозы</span></NavLink>
+      <NavLink to="/planning"><Layers3 size={20}/><span>Сценарии</span></NavLink>
+      <button type="button" aria-expanded={mobileMore} aria-haspopup="dialog" onClick={()=>setMobileMore(value=>!value)}><MoreHorizontal size={20}/><span>Ещё</span></button>
+    </nav>
+    {mobileMore && <div className="mobile-more-backdrop" role="presentation" onClick={()=>setMobileMore(false)}>
+      <div className="mobile-more-sheet" role="dialog" aria-modal="true" aria-label="Дополнительные разделы" onClick={event=>event.stopPropagation()}>
+        <div className="mobile-more-title"><b>Дополнительно</b><button type="button" className="icon-button" aria-label="Закрыть" onClick={()=>setMobileMore(false)}><X size={18}/></button></div>
+        {[['/fleet','Флот и рейсы',Ship],['/economics','Экономика',Coins],['/history','История',HistoryIcon],['/sources','Источники данных',Database]].map(([to,label,Icon])=>{
+          const Destination=Icon as typeof Ship;
+          return <Link key={String(to)} to={String(to)} onClick={()=>setMobileMore(false)}><Destination size={19}/><span>{String(label)}</span></Link>;
+        })}
+      </div>
+    </div>}
     <div className="main-shell">
       <header className="context-bar">
         <div className="context-item carrier"><small>Перевозчик</small><strong title={subtitle}>{subtitle}</strong></div>
