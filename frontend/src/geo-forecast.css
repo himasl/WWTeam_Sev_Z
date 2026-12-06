@@ -1,4 +1,5 @@
-.geo-panel, .hydro-panel { min-width: 0; align-self: stretch; }
+.geo-panel, .hydro-panel { min-width: 0; max-width: 100%; align-self: stretch; }
+.hydro-panel { overflow: hidden; }
 .geo-panel-heading { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: .65rem; margin-bottom: .85rem; }
 .geo-panel-heading .panel-title { margin: 0; }
 .geo-panel-heading > div { min-width: 0; }
@@ -50,6 +51,7 @@
 .hydro-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .65rem; }
 .hydro-field { display: grid; gap: .28rem; color: var(--muted, #52615a); font-size: var(--type-caption); font-weight: 650; }
 .hydro-field :is(select, input) { width: 100%; min-width: 0; color: var(--text, #24352e); font: inherit; font-size: var(--type-input); font-weight: 500; }
+.hydro-field select { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .hydro-pinned, .hydro-note { color: var(--muted, #52615a); font-size: var(--type-small); margin: .6rem 0 0; line-height: 1.5; }
 .hydro-metadata, .hydro-compact-meta { display: flex; gap: .3rem .8rem; flex-wrap: wrap; align-items: center; color: var(--muted, #52615a); font-size: var(--type-small); }
 .hydro-metadata { margin: .65rem 0; }

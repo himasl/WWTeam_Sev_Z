@@ -5,10 +5,15 @@ import json
 import os
 from pathlib import Path
 from secrets import token_urlsafe
+import sys
 
 import uvicorn
 
 from .api import ROLES, create_app
+
+for stream in (sys.stdout, sys.stderr):
+    if hasattr(stream, "reconfigure"):
+        stream.reconfigure(encoding="utf-8", errors="replace")
 
 
 def _write_credentials(path, credentials):
